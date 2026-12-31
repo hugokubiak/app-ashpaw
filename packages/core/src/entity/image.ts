@@ -38,10 +38,15 @@ export type ImageOptions = {
   readonly keepLighterOriginal?: boolean;
 };
 
+/** Une information sur l'auteur, son appareil ou son lieu, ou le profil de couleur converti. */
+export type MetadataKind = "location" | "device" | "date" | "author" | "color-profile";
+
 export type CompressedImage = {
   /** `original` : le résultat n'était pas plus léger, `bytes` est le fichier de départ. */
   readonly kept: "result" | "original";
   readonly bytes: Uint8Array<ArrayBuffer>;
   readonly before: ImageFacts & { readonly size: number };
   readonly after: ImageFacts & { readonly size: number };
+  /** Vide quand l'original est rendu : il garde tout. */
+  readonly removedMetadata: readonly MetadataKind[];
 };

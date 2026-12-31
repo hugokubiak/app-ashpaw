@@ -59,6 +59,15 @@ describe("jamais plus lourd", () => {
     expect(after).toEqual(before);
   });
 
+  test("un original rendu garde ses métadonnées, et le résultat ne prétend pas le contraire", async () => {
+    const small = await sharp(readFixture("metadata.jpg"))
+      .keepExif()
+      .webp({ quality: 1 })
+      .toBuffer();
+    const result = await compressImage(new Uint8Array(small), "quality");
+    expect(result).toMatchObject({ ok: true, value: { kept: "original", removedMetadata: [] } });
+  });
+
   test("ce choix se désactive", async () => {
     const { kept, before, after } = await compress("already-small.webp", "balanced", {
       keepLighterOriginal: false,
@@ -102,7 +111,8 @@ describe("orientation", () => {
 describe("métadonnées et couleurs", () => {
   test("aucune métadonnée ne reste", async () => {
     expect((await sharp(readFixture("metadata.jpg")).metadata()).exif).toBeDefined();
-    const { bytes } = await compress("metadata.jpg");
+    const { bytes, removedMetadata } = await compress("metadata.jpg");
+    expect(removedMetadata).toEqual(["location", "device", "date", "author"]);
     const metadata = await sharp(bytes).metadata();
     for (const field of ["exif", "icc", "xmp", "iptc"] as const) {
       expect(metadata[field]).toBeUndefined();
