@@ -3,6 +3,7 @@
 // Sections : 1. Imports · 2. Dto des surcharges · 3. Types sûrs · 4. Constantes du domaine
 
 // ─── 1. Imports ───
+import { MAX_WEBP_SIDE } from "./limits.js";
 import type { Mode } from "./mode.js";
 
 // ─── 2. Dto des surcharges ───
@@ -61,8 +62,7 @@ export const VIDEO_PRESETS: Readonly<Record<Mode, VideoPreset>> = {
 export const OVERRIDE_RANGES = {
   quality: { min: 0, max: 100 },
   effort: { min: 0, max: 6 },
-  // 16383 : plus grand côté possible d'un fichier WebP.
-  maxDimension: { min: 1, max: 16_383 },
-  maxShortSide: { min: 2, max: 16_383 },
+  maxDimension: { min: 1, max: MAX_WEBP_SIDE },
+  maxShortSide: { min: 2, max: MAX_WEBP_SIDE },
   audioBitrate: { min: 32_000, max: 320_000 },
 } as const;

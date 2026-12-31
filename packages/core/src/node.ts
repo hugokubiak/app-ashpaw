@@ -1,3 +1,2 @@
 // Entrée Node du moteur : engine/node/.
-// TODO: exporter l'encodeur sharp.
-export {};
+export { compressImage } from "./engine/node/compress-image.js";
