@@ -26,6 +26,12 @@ export function dedupeNames(names: readonly string[]): readonly string[] {
   });
 }
 
+/** `ashpaw-2026-12-31.zip`, à la date locale de l'utilisateur. */
+export function archiveName(now: Date): string {
+  const pad = (value: number): string => String(value).padStart(2, "0");
+  return `ashpaw-${String(now.getFullYear())}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}.zip`;
+}
+
 // ─── 5. Fonctions privées ───
 /** Un point en tête de nom n'annonce pas une extension : `.photo` n'en a pas. */
 function splitExtension(name: string): { readonly stem: string; readonly extension: string } {

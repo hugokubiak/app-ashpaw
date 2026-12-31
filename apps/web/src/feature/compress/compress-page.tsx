@@ -8,6 +8,7 @@ import {
   answerAnimations,
   chooseMode,
   clearAll,
+  downloadAll,
   downloadFile,
   recompressAll,
   removeFile,
@@ -39,6 +40,18 @@ export function CompressPage() {
     void addFiles(files);
   };
 
+  const downloadButton = (
+    <Button
+      icon="download"
+      isInverted
+      onClick={() => {
+        void downloadAll();
+      }}
+    >
+      {fr.compress.downloadAll}
+    </Button>
+  );
+
   return (
     <div className={styles["page"]}>
       <header className={styles["header"]}>
@@ -49,7 +62,12 @@ export function CompressPage() {
             {isEmpty ? null : ` · ${fr.compress.counts(queue.totalCount, queue.doneCount)}`}
           </p>
         </div>
-        {isEmpty ? null : <Button onClick={clearAll}>{fr.compress.clear}</Button>}
+        <div className={styles["actions"]}>
+          {isEmpty ? null : <Button onClick={clearAll}>{fr.compress.clear}</Button>}
+          {queue.total === null ? null : (
+            <div className={styles["onComputer"]}>{downloadButton}</div>
+          )}
+        </div>
       </header>
       <ModeSwitcher mode={mode} onChange={chooseMode} />
       {outdatedCount === 0 ? null : (
@@ -71,6 +89,7 @@ export function CompressPage() {
           </div>
         </div>
       </div>
+      {queue.total === null ? null : <div className={styles["onPhone"]}>{downloadButton}</div>}
       {animationNames.length === 0 ? null : (
         <AnimationDialog names={animationNames} onAnswer={answerAnimations} />
       )}
