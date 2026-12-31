@@ -1,10 +1,12 @@
 import type { FileView } from "@ashpaw/core";
+import { Link } from "react-router";
 import { Badge } from "../../shared/ui/badge";
 import { Gauge } from "../../shared/ui/gauge";
 import { IconButton } from "../../shared/ui/icon-button";
 import { StatusDot } from "../../shared/ui/status-dot";
 import { WeightBar } from "../../shared/ui/weight-bar";
 import { codeToMessage, fr, statusToText } from "../../texts/fr";
+import { classNames } from "../../utils/class-names.utils";
 import { statusTone } from "../../utils/status.utils";
 import styles from "./file-row.module.css";
 
@@ -19,9 +21,15 @@ export function FileRow({ file, onDownload, onRemove }: FileRowProps) {
   return (
     <li className={styles["row"]}>
       <div className={styles["heading"]}>
-        <span className={styles["name"]} title={name}>
-          {name}
-        </span>
+        {result === null ? (
+          <span className={styles["name"]} title={name}>
+            {name}
+          </span>
+        ) : (
+          <Link to={`/compresser/${id}`} className={classNames(styles["name"], styles["link"])}>
+            {name}
+          </Link>
+        )}
         <Badge>{conversion}</Badge>
       </div>
       <div className={styles["status"]}>

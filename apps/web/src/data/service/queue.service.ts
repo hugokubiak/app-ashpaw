@@ -6,8 +6,11 @@
 import {
   DEFAULT_MODE,
   MAX_FILES,
+  MODES,
   SNIFF_LENGTH,
+  applyTrial,
   archiveName,
+  buildComparisonView,
   buildQueueView,
   changeMode,
   countFrames,
@@ -17,12 +20,16 @@ import {
   isOutdated,
   restartJob,
   sniffKind,
+  type ComparisonView,
+  type CompressedImage,
   type FileJob,
   type FileReject,
+  type JobOutcome,
   type MediaKind,
   type Mode,
   type QueueView,
   type Result,
+  type Trials,
 } from "@ashpaw/core";
 import { create } from "zustand";
 import { LOCALE, fr } from "../../texts/fr";
@@ -36,17 +43,28 @@ type QueueState = {
   readonly jobs: readonly FileJob[];
   /** GIF animés, gardés à part tant que l'utilisateur n'a pas répondu. */
   readonly animations: readonly FileJob[];
+  /** Adresses des images à comparer, par fichier. */
+  readonly previews: Readonly<Record<string, Preview>>;
+  /** Résultats dans les autres modes, par fichier. */
+  readonly trials: Readonly<Record<string, Trials>>;
 };
+
+export type Preview = { readonly before: string; readonly after: string };
 
 const useQueueStore = create<QueueState>()(() => ({
   mode: DEFAULT_MODE,
   jobs: [],
   animations: [],
+  previews: {},
+  trials: {},
 }));
 
 // Les fichiers et les résultats ne s'affichent pas : ils restent hors du store.
 const sources = new Map<string, File>();
 const results = new Map<string, Blob>();
+const trialResults = new Map<string, Blob>();
+/** Fichier ouvert dans la comparaison : ses autres modes sont essayés quand la file est vide. */
+let comparedId: string | null = null;
 let lastId = 0;
 let isRunning = false;
 
@@ -70,7 +88,41 @@ export function useAnimationNames(): readonly string[] {
   return animations.map(({ name }) => name);
 }
 
+export function useComparison(
+  id: string,
+): { readonly view: ComparisonView; readonly preview: Preview } | null {
+  const { jobs, trials, previews } = useQueueStore();
+  const view = buildComparisonView(jobs, id, trials[id] ?? {}, LOCALE);
+  const preview = previews[id];
+  return view === null || preview === undefined ? null : { view, preview };
+}
+
 // ─── 4. Actions ───
+/** Essaie les deux autres modes sur ce fichier, une fois la file traitée. */
+export function openComparison(id: string): void {
+  comparedId = id;
+  void runQueue();
+}
+
+export function closeComparison(): void {
+  comparedId = null;
+}
+
+/** Garde pour ce seul fichier le résultat d'un autre mode, déjà calculé. */
+export function chooseTrial(id: string, mode: Mode): void {
+  const { jobs, trials } = useQueueStore.getState();
+  const job = jobs.find((candidate) => candidate.id === id);
+  const outcome = trials[id]?.[mode];
+  const blob = trialResults.get(trialKey(id, mode));
+  const previous = results.get(id);
+  if (job?.status.kind !== "finished" || previous === undefined || blob === undefined) return;
+  if (outcome === undefined || outcome === "failed") return;
+  // Le résultat remplacé devient un essai : revenir en arrière est immédiat.
+  setTrial(id, job.mode, job.status.outcome, previous);
+  setResult(id, blob);
+  updateJob(applyTrial(job, mode, outcome));
+}
+
 export async function addFiles(files: readonly File[]): Promise<void> {
   const inspected = await Promise.all(files.map(inspect));
   const { jobs, animations, mode } = useQueueStore.getState();
@@ -116,8 +168,7 @@ export function removeFile(id: string): void {
 }
 
 export function clearAll(): void {
-  sources.clear();
-  results.clear();
+  for (const id of [...sources.keys()]) forget(id);
   useQueueStore.setState({ jobs: [], animations: [] });
   stopEngine();
 }
@@ -131,10 +182,11 @@ export function chooseMode(mode: Mode): void {
 
 /** Recompresse dans le mode choisi les fichiers terminés dans un autre. */
 export function recompressAll(): void {
+  const { jobs: before, mode: chosen } = useQueueStore.getState();
+  for (const job of before) if (isOutdated(job, chosen)) forgetResults(job.id);
   useQueueStore.setState(({ jobs, mode }) => ({
     jobs: jobs.map((job) => {
       if (!isOutdated(job, mode)) return job;
-      results.delete(job.id);
       return restartJob(job, mode);
     }),
   }));
@@ -186,33 +238,88 @@ async function inspect(file: File): Promise<InspectedFile> {
 async function runQueue(): Promise<void> {
   if (isRunning) return;
   isRunning = true;
-  for (let job = nextJob(); job !== undefined; job = nextJob()) await runJob(job);
+  for (let task = nextTask(); task !== null; task = nextTask()) await task();
   isRunning = false;
 }
 
-const nextJob = (): FileJob | undefined =>
-  useQueueStore.getState().jobs.find(({ status }) => status.kind === "waiting");
+/** Les fichiers en attente d'abord, puis les essais de la comparaison ouverte. */
+function nextTask(): (() => Promise<void>) | null {
+  const { jobs, trials } = useQueueStore.getState();
+  const waiting = jobs.find(({ status }) => status.kind === "waiting");
+  if (waiting !== undefined) return () => runJob(waiting);
+  const compared = jobs.find(({ id }) => id === comparedId);
+  if (compared?.status.kind !== "finished") return null;
+  const tried = trials[compared.id] ?? {};
+  const mode = MODES.find((other) => other !== compared.mode && tried[other] === undefined);
+  return mode === undefined ? null : () => runTrial(compared, mode);
+}
+
+async function runTrial(job: FileJob, mode: Mode): Promise<void> {
+  try {
+    const finished = await compress(job, mode);
+    if (finished === null) return;
+    if (finished.result.ok && finished.job.status.kind === "finished") {
+      setTrial(job.id, mode, finished.job.status.outcome, toBlob(job, finished.result.value));
+    } else {
+      setTrial(job.id, mode, "failed");
+    }
+  } catch (error) {
+    if (!(error instanceof EngineStoppedError)) setTrial(job.id, mode, "failed");
+  }
+}
+
+/** `null` si le fichier a été retiré pendant la lecture, ou pendant le travail. */
+async function compress(job: FileJob, mode: Mode) {
+  const file = sources.get(job.id);
+  if (file === undefined) return null;
+  const bytes = await readBytes(file);
+  if (!sources.has(job.id)) return null;
+  const result = await compressImage(bytes, mode);
+  return sources.has(job.id) ? { result, job: finishJob(job, result) } : null;
+}
 
 async function runJob(job: FileJob): Promise<void> {
-  const file = sources.get(job.id);
-  if (file === undefined) return;
   updateJob({ ...job, status: { kind: "running", progress: null } });
   try {
-    const bytes = await readBytes(file);
-    // Le fichier a pu être retiré pendant la lecture, ou pendant le travail.
-    if (!sources.has(job.id)) return;
-    const result = await compressImage(bytes, job.mode);
-    if (!sources.has(job.id)) return;
-    if (result.ok) {
-      const type = result.value.kept === "result" ? `image/${job.output}` : file.type;
-      results.set(job.id, new Blob([result.value.bytes], { type }));
-    }
-    updateJob(finishJob(job, result));
+    const finished = await compress(job, job.mode);
+    if (finished === null) return;
+    if (finished.result.ok) setResult(job.id, toBlob(job, finished.result.value));
+    updateJob(finished.job);
   } catch (error) {
     if (error instanceof EngineStoppedError) return;
     const kind = error instanceof DOMException ? "unreadable" : "crashed";
     updateJob(finishJob(job, err({ kind })));
   }
+}
+
+const toBlob = (job: FileJob, { kept, bytes }: CompressedImage): Blob =>
+  new Blob([bytes], {
+    type: kept === "result" ? `image/${job.output}` : (sources.get(job.id)?.type ?? ""),
+  });
+
+const trialKey = (id: string, mode: Mode): string => `${id}/${mode}`;
+
+function setResult(id: string, blob: Blob): void {
+  const file = sources.get(id);
+  if (file === undefined) return;
+  revokePreview(id);
+  results.set(id, blob);
+  const preview = { before: URL.createObjectURL(file), after: URL.createObjectURL(blob) };
+  useQueueStore.setState(({ previews }) => ({ previews: { ...previews, [id]: preview } }));
+}
+
+function setTrial(id: string, mode: Mode, outcome: JobOutcome | "failed", blob?: Blob): void {
+  if (blob !== undefined) trialResults.set(trialKey(id, mode), blob);
+  useQueueStore.setState(({ trials }) => ({
+    trials: { ...trials, [id]: { ...trials[id], [mode]: outcome } },
+  }));
+}
+
+function revokePreview(id: string): void {
+  const preview = useQueueStore.getState().previews[id];
+  if (preview === undefined) return;
+  URL.revokeObjectURL(preview.before);
+  URL.revokeObjectURL(preview.after);
 }
 
 /** Sans effet si le fichier a été retiré. */
@@ -224,7 +331,17 @@ function updateJob(job: FileJob): void {
 
 function forget(id: string): void {
   sources.delete(id);
+  forgetResults(id);
+}
+
+function forgetResults(id: string): void {
+  revokePreview(id);
   results.delete(id);
+  for (const mode of MODES) trialResults.delete(trialKey(id, mode));
+  useQueueStore.setState(({ previews, trials }) => ({
+    previews: Object.fromEntries(Object.entries(previews).filter(([key]) => key !== id)),
+    trials: Object.fromEntries(Object.entries(trials).filter(([key]) => key !== id)),
+  }));
 }
 
 const readBytes = async (blob: Blob): Promise<Uint8Array<ArrayBuffer>> =>

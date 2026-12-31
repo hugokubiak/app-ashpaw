@@ -7,6 +7,7 @@ import {
   formatMegapixels,
   type FileReject,
   type MediaKind,
+  type MetadataKind,
   type Mode,
   type ViewStatus,
 } from "@ashpaw/core";
@@ -76,6 +77,34 @@ export const fr = {
     animationAccept: "continuer",
     animationRefuse: "ne pas les ajouter",
   },
+  compare: {
+    back: "retour à la liste",
+    subtitle: (position: number, count: number) =>
+      `comparer l'original et le résultat · ${String(position)} sur ${String(count)}`,
+    previous: "fichier précédent",
+    next: "fichier suivant",
+    original: "original",
+    slider: "séparation entre l'original et le résultat",
+    zoom: "zoom",
+    hint: "glisse le curseur · ← → au clavier · molette pour zoomer",
+    hintZoomed: "glisse pour te déplacer · maj + flèches au clavier",
+    hintTouch: "glisse le curseur · deux doigts pour zoomer",
+    details: "détails",
+    dimensions: "dimensions",
+    weight: "poids",
+    gain: "gain",
+    mode: "mode",
+    format: "format",
+    removed: "métadonnées supprimées",
+    nothingRemoved: "aucune métadonnée dans l'original",
+    otherModes: "essayer un autre mode",
+    current: "mode actuel",
+    try: "essayer",
+    tryMode: (mode: Mode) => `essayer ${fr.modes.names[mode]}`,
+    pending: "calcul…",
+    failed: "échec",
+    onlyThisFile: "ne change que ce fichier.",
+  },
   toasts: { label: "messages", dismiss: "fermer" },
   placeholder: "cet écran arrive bientôt.",
 } as const;
@@ -121,6 +150,16 @@ export function codeToMessage(error: FileReject): string {
       return `image trop grande pour ton appareil (${formatMegapixels(error.megapixels, LOCALE)} Mpx, maximum ${String(error.max)})`;
   }
 }
+
+const METADATA: Readonly<Record<MetadataKind, string>> = {
+  location: "position GPS",
+  device: "modèle de l'appareil",
+  date: "date de prise de vue",
+  author: "nom de l'auteur",
+  "color-profile": "profil de couleur converti en sRGB",
+};
+
+export const metadataToText = (kind: MetadataKind): string => METADATA[kind];
 
 // ─── 4. Fonctions privées ───
 function plural(count: number, one: string, many: string): string {

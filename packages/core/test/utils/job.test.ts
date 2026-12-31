@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
+  applyTrial,
   changeMode,
   createJob,
   err,
@@ -56,7 +57,7 @@ test("finishJob garde les faits du résultat, pas ses octets", () => {
 test("changer de mode ne touche que les fichiers en attente", () => {
   const finished = finishJob(waiting, ok(image));
   expect(changeMode(waiting, "quality").mode).toBe("quality");
-  expect(changeMode(finished, "quality")).toBe(finished);
+  expect(changeMode(finished, "quality")).toEqual(finished);
   expect(isOutdated(finished, "quality")).toBe(true);
   expect(isOutdated(finished, "balanced")).toBe(false);
   expect(isOutdated(waiting, "quality")).toBe(false);
@@ -64,4 +65,13 @@ test("changer de mode ne touche que les fichiers en attente", () => {
     mode: "quality",
     status: { kind: "waiting" },
   });
+});
+
+test("un mode choisi pour un seul fichier n'est pas signalé, jusqu'au prochain changement", () => {
+  const finished = finishJob(waiting, ok(image));
+  if (finished.status.kind !== "finished") throw new Error("pas de résultat");
+  const tried = applyTrial(finished, "performance", { ...finished.status.outcome, size: 20 });
+  expect(tried).toMatchObject({ mode: "performance", status: { outcome: { size: 20 } } });
+  expect(isOutdated(tried, "balanced")).toBe(false);
+  expect(isOutdated(changeMode(tried, "quality"), "quality")).toBe(true);
 });

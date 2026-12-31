@@ -1,4 +1,5 @@
 .row {
+  position: relative;
   display: grid;
   grid-template:
     "heading action" auto
@@ -28,6 +29,31 @@
   font-weight: 600;
 }
 
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Toute la ligne ouvre la comparaison, sauf son bouton. */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0 -10px;
+  border-radius: var(--radius-control);
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 2px solid var(--text);
+}
+
 .status {
   grid-area: status;
 }
@@ -52,6 +78,7 @@
 }
 
 .action {
+  position: relative;
   grid-area: action;
 }
 

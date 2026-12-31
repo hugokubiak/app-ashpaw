@@ -15,11 +15,15 @@ import {
   addFiles,
   answerAnimations,
   chooseMode,
+  chooseTrial,
   clearAll,
+  closeComparison,
   downloadFile,
   recompressAll,
+  openComparison,
   removeFile,
   useAnimationNames,
+  useComparison,
   useOutdatedCount,
   useQueueView,
 } from "../../src/data/service/queue.service";
@@ -78,7 +82,15 @@ const queue = () => renderHook(() => useQueueView()).result;
 const statuses = (view: ReturnType<typeof queue>) =>
   view.current.files.map(({ name, status }) => `${name} ${status}`);
 
+let lastUrl = 0;
+
 beforeEach(async () => {
+  // jsdom ne sait pas créer ces adresses.
+  URL.createObjectURL = () => {
+    lastUrl += 1;
+    return `blob:${String(lastUrl)}`;
+  };
+  URL.revokeObjectURL = () => undefined;
   vi.mocked(engine.compressImage).mockReset().mockResolvedValue(lighter());
   act(() => {
     clearAll();
@@ -220,14 +232,86 @@ describe("GIF animés", () => {
   });
 });
 
+describe("comparaison", () => {
+  test("essaie les autres modes après la file, et n'en change qu'un fichier", async () => {
+    const calls = holdEngine();
+    const view = queue();
+    await act(() => addFiles([png("a.png"), png("b.png")]));
+    await waitFor(() => {
+      expect(calls).toHaveLength(1);
+    });
+    const id = view.current.files[0]?.id ?? "";
+    const comparison = renderHook(() => useComparison(id)).result;
+    const outdated = renderHook(() => useOutdatedCount()).result;
+    expect(comparison.current).toBeNull();
+    act(() => {
+      openComparison(id);
+      calls[0]?.answer(lighter());
+    });
+    await waitFor(() => {
+      expect(calls).toHaveLength(2);
+    });
+    act(() => {
+      calls[1]?.answer(lighter());
+    });
+    await waitFor(() => {
+      expect(calls.map(({ mode }) => mode)).toEqual(["balanced", "balanced", "quality"]);
+    });
+    act(() => {
+      calls[2]?.answer(lighter(8));
+    });
+    await waitFor(() => {
+      expect(calls).toHaveLength(4);
+    });
+    act(() => {
+      calls[3]?.fail(new Error("mémoire pleine"));
+    });
+    await waitFor(() => {
+      expect(comparison.current?.view.choices.map(({ status }) => status)).toEqual([
+        "ready",
+        "current",
+        "failed",
+      ]);
+    });
+
+    const before = comparison.current?.preview;
+    act(() => {
+      chooseTrial(id, "quality");
+    });
+    expect(comparison.current?.view.choices.map(({ status }) => status)).toEqual([
+      "current",
+      "ready",
+      "failed",
+    ]);
+    expect(comparison.current?.preview.after).not.toBe(before?.after);
+    expect(view.current.files.map(({ mode }) => mode)).toEqual(["quality", "balanced"]);
+    // Ce choix est volontaire : aucune proposition de recompresser.
+    expect(outdated.current).toBe(0);
+    act(closeComparison);
+  });
+
+  test("retirer le fichier ferme sa comparaison et libère ses images", async () => {
+    const revoke = vi.spyOn(URL, "revokeObjectURL");
+    const view = queue();
+    await act(() => addFiles([png("a.png")]));
+    const id = view.current.files[0]?.id ?? "";
+    const comparison = renderHook(() => useComparison(id)).result;
+    await waitFor(() => {
+      expect(comparison.current).not.toBeNull();
+    });
+    const preview = comparison.current?.preview;
+    act(() => {
+      removeFile(id);
+    });
+    expect(comparison.current).toBeNull();
+    expect(revoke.mock.calls.flat()).toEqual([preview?.before, preview?.after]);
+  });
+});
+
 test("télécharger donne le bon nom, puis libère l'adresse", async () => {
   vi.useFakeTimers({ toFake: ["setTimeout"] });
-  const createUrl = vi.fn<(blob: Blob) => string>(() => "blob:test");
-  const revokeUrl = vi.fn<(url: string) => void>();
-  vi.stubGlobal(
-    "URL",
-    Object.assign(URL, { createObjectURL: createUrl, revokeObjectURL: revokeUrl }),
-  );
+  const createUrl = vi.spyOn(URL, "createObjectURL");
+  const revokeUrl = vi.spyOn(URL, "revokeObjectURL");
   const names: string[] = [];
   vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (
     this: HTMLAnchorElement,
@@ -241,8 +325,10 @@ test("télécharger donne le bon nom, puis libère l'adresse", async () => {
   });
   downloadFile(view.current.files[0]?.id ?? "");
   expect(names).toEqual(["photo.webp"]);
-  expect(createUrl.mock.calls[0]?.[0]).toMatchObject({ type: "image/webp", size: 4 });
+  expect(createUrl.mock.lastCall?.[0]).toMatchObject({ type: "image/webp", size: 4 });
+  const url: unknown = createUrl.mock.results.at(-1)?.value;
+  expect(revokeUrl).not.toHaveBeenCalledWith(url);
   vi.runAllTimers();
-  expect(revokeUrl).toHaveBeenCalledWith("blob:test");
+  expect(revokeUrl).toHaveBeenCalledWith(url);
   vi.useRealTimers();
 });

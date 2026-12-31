@@ -1,0 +1,97 @@
+.facts {
+  margin: 0;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--stroke);
+}
+
+.value {
+  margin: 0;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.heading {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.removed,
+.choices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.removed li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 13px;
+}
+
+.removed svg {
+  flex: none;
+  color: var(--success);
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: 1fr 64px 54px 84px;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius-small);
+  font-size: 13px;
+}
+
+.choice > :last-child {
+  justify-self: end;
+}
+
+.current {
+  background: var(--bg-surface-2);
+}
+
+.strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gain {
+  color: var(--success);
+  white-space: nowrap;
+}
+
+.try {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-small);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--bg-surface-3);
+}
+
+.try:hover {
+  background: var(--bg-surface-2);
+}
+
+.download {
+  display: grid;
+  margin-top: 6px;
+}
+
+.fileName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

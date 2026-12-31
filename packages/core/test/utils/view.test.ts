@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
+  buildComparisonView,
   buildFileView,
   buildQueueView,
   type FileJob,
@@ -16,6 +17,7 @@ const job = (changes: Partial<FileJob>): FileJob => ({
   name: "photo.png",
   size: 1_000_000,
   mode: "balanced",
+  hasOwnMode: false,
   format: "png",
   output: "webp",
   status: { kind: "waiting" },
@@ -33,6 +35,11 @@ const finished = (size: number, changes: Partial<JobOutcome> = {}): JobStatus =>
     ...changes,
   },
 });
+
+const outcomeOf = (status: JobStatus): JobOutcome => {
+  if (status.kind !== "finished") throw new Error("pas de résultat");
+  return status.outcome;
+};
 
 const failed = (error: FileReject): JobStatus => ({ kind: "failed", error });
 
@@ -168,4 +175,39 @@ test("un résultat plus lourd, quand l'utilisateur l'a voulu, ne dépasse pas la
   const { result } = buildFileView(job({ size: 100, status: finished(171) }), "fr");
   expect(plain(result?.weight.gain)).toBe("+71 %");
   expect(result?.weight.ratio).toBe(1);
+});
+
+describe("buildComparisonView", () => {
+  test("donne les trois modes, et les voisins comparables seulement", () => {
+    const view = buildComparisonView(
+      QUEUE.map((item, index) => ({ ...item, id: String(index) })),
+      "1",
+      { quality: { ...outcomeOf(finished(2_000_000)) }, performance: "failed" },
+      "fr",
+    );
+    expect(view).toMatchObject({ position: 2, count: 3, previousId: "0", nextId: "4" });
+    expect(view?.choices.map(({ mode, status }) => [mode, status])).toEqual([
+      ["quality", "ready"],
+      ["balanced", "current"],
+      ["performance", "failed"],
+    ]);
+    expect(plain(view?.choices[0]?.weight ?? undefined)).toBe("2 Mo");
+    expect(plain(view?.choices[0]?.gain ?? undefined)).toBe("\u221223 %");
+  });
+
+  test("un mode pas encore essayé est en attente", () => {
+    const view = buildComparisonView([job({ status: finished(10) })], "1", {}, "fr");
+    expect(view?.choices[0]).toEqual({
+      mode: "quality",
+      status: "pending",
+      weight: null,
+      gain: null,
+    });
+    expect(view).toMatchObject({ previousId: null, nextId: null });
+  });
+
+  test("un fichier absent ou sans résultat ne se compare pas", () => {
+    expect(buildComparisonView([job({})], "1", {}, "fr")).toBeNull();
+    expect(buildComparisonView([], "1", {}, "fr")).toBeNull();
+  });
 });
