@@ -12,6 +12,7 @@ import { sniffKind } from "../utils/detect.js";
 import { listMetadata } from "../utils/exif.js";
 import { planImage, planOutput, planRoute } from "../utils/plan.js";
 import { err, ok, type Result } from "../utils/result.js";
+import { stripMetadata } from "../utils/strip-metadata.js";
 
 // ─── 2. Types d'un moteur ───
 export type OpenedImage = {
@@ -51,14 +52,28 @@ export async function runImage(
   if (!encoded.ok) return encoded;
 
   const before = { ...facts, size: bytes.length };
-  const kept = planOutput(bytes.length, encoded.value.length, keepLighterOriginal);
-  if (kept === "original") return ok({ kept, bytes, before, after: before, removedMetadata: [] });
+  const metadata = listMetadata(bytes, format);
+  // Un original rendu tel quel garderait sa position GPS : il est nettoyé, sans réencodage.
+  // S'il ne peut pas l'être, le résultat est rendu, même plus lourd.
+  const original = stripMetadata(bytes, format);
+  if (
+    original !== null &&
+    planOutput(original.length, encoded.value.length, keepLighterOriginal) === "original"
+  ) {
+    const left = listMetadata(original, format);
+    return ok({
+      kept: "original",
+      bytes: original,
+      before,
+      after: { ...facts, size: original.length },
+      removedMetadata: metadata.filter((kind) => !left.includes(kind)),
+    });
+  }
   const after = {
     width: plan.width,
     height: plan.height,
     frames: plan.keepAnimation ? facts.frames : 1,
     size: encoded.value.length,
   };
-  const removedMetadata = listMetadata(bytes, format);
-  return ok({ kept, bytes: encoded.value, before, after, removedMetadata });
+  return ok({ kept: "result", bytes: encoded.value, before, after, removedMetadata: metadata });
 }

@@ -59,13 +59,17 @@ describe("jamais plus lourd", () => {
     expect(after).toEqual(before);
   });
 
-  test("un original rendu garde ses métadonnées, et le résultat ne prétend pas le contraire", async () => {
-    const small = await sharp(readFixture("metadata.jpg"))
-      .keepExif()
-      .webp({ quality: 1 })
-      .toBuffer();
+  test("un original rendu est nettoyé, mais garde son orientation", async () => {
+    const exif = readFixture("metadata.jpg");
+    const small = await sharp(exif).keepMetadata().webp({ quality: 1 }).toBuffer();
     const result = await compressImage(new Uint8Array(small), "quality");
-    expect(result).toMatchObject({ ok: true, value: { kept: "original", removedMetadata: [] } });
+    if (!result.ok) throw new Error(result.error.kind);
+    const { kept, bytes, before, after, removedMetadata } = result.value;
+    expect(kept).toBe("original");
+    expect(removedMetadata).toEqual(["location", "device", "date", "author"]);
+    expect(after.size).toBeLessThan(before.size);
+    expect((await sharp(bytes).metadata()).orientation).toBe(6);
+    expect(new TextDecoder("latin1").decode(bytes)).not.toContain("Fixture");
   });
 
   test("ce choix se désactive", async () => {
