@@ -163,12 +163,15 @@ export default defineConfig(
     extends: [reactHooks.configs.flat.recommended],
     rules: {
       ...imports(...WEB_ALWAYS, CORE_BROWSER),
-      ...bannedGlobals(["fetch", "Worker"], "Réservé à data/api."),
+      ...bannedGlobals(
+        ["fetch", "Worker"],
+        "Le site n'envoie rien, et seul data/api crée un Worker.",
+      ),
     },
   },
   {
     files: ["apps/web/src/data/api/**/*.ts"],
-    rules: { "no-restricted-globals": "off", "no-restricted-properties": "off" },
+    rules: bannedGlobals(["fetch"], "Le site n'envoie rien : aucun fichier ne quitte l'appareil."),
   },
   {
     files: ["apps/web/src/data/api/engine.worker.ts"],
