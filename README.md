@@ -25,11 +25,11 @@
 
 Every tool reads the same presets, defined in one place. A given file in a given mode gives the same result in the browser and in Node, within 2 %.
 
-| Mode | Images (WebP) | Videos (H.264) |
-| --- | --- | --- |
-| Quality | q 90, original size | CRF 20, original resolution |
+| Mode               | Images (WebP)       | Videos (H.264)              |
+| ------------------ | ------------------- | --------------------------- |
+| Quality            | q 90, original size | CRF 20, original resolution |
 | Balanced (default) | q 78, original size | CRF 24, original resolution |
-| Performance | q 60, 1920 px max | CRF 28, 1080p max |
+| Performance        | q 60, 1920 px max   | CRF 28, 1080p max           |
 
 Rules that hold everywhere: never heavier than the original (the original is kept instead) • never upscaled • EXIF orientation applied • all metadata removed, GPS included • transparency kept • animated GIFs stay animated outside the browser.
 

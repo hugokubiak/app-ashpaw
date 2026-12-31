@@ -13,10 +13,26 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "tsc -b && npm run build -w apps/web"
+    "build": "tsc -b && npm run build -w apps/web",
+    "typecheck": "tsc -b",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:browser": "playwright test --pass-with-no-tests",
+    "check:style": "node scripts/check-style.mjs",
+    "verify": "npm run check:style && npm run format:check && npm run typecheck && npm run lint && npm run test"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
-    "typescript": "~6.0.3"
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,0 +1,9 @@
+# Fichiers générés
+dist/
+coverage/
+playwright-report/
+test-results/
+package-lock.json
+
+# Corpus de test
+packages/core/test/fixtures/

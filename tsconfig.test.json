@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "node_modules/.cache/tsc/test",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node", "vite/client"]
+  },
+  "include": ["*.config.ts", "test", "packages/*/test", "apps/*/test"],
+  "exclude": ["test/lint-fixtures"],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/input" },
+    { "path": "packages/vite-plugin" },
+    { "path": "packages/cli" },
+    { "path": "apps/api" },
+    { "path": "apps/web/tsconfig.app.json" }
+  ]
+}

@@ -17,6 +17,10 @@
       "default": "./dist/index.js"
     }
   },
+  "scripts": {
+    "typecheck": "tsc -b",
+    "test": "vitest run --root ../.. --project @ashpaw/vite-plugin"
+  },
   "dependencies": {
     "@ashpaw/core": "0.0.0"
   }

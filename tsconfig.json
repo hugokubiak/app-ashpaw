@@ -1,11 +1,26 @@
 {
   "files": [],
   "references": [
-    { "path": "packages/core" },
-    { "path": "packages/input" },
-    { "path": "packages/vite-plugin" },
-    { "path": "packages/cli" },
-    { "path": "apps/api" },
-    { "path": "apps/web" }
+    {
+      "path": "packages/core"
+    },
+    {
+      "path": "packages/input"
+    },
+    {
+      "path": "packages/vite-plugin"
+    },
+    {
+      "path": "packages/cli"
+    },
+    {
+      "path": "apps/api"
+    },
+    {
+      "path": "apps/web"
+    },
+    {
+      "path": "tsconfig.test.json"
+    }
   ]
 }
