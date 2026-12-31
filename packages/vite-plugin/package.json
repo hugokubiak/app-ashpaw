@@ -1,6 +1,6 @@
 {
   "name": "@ashpaw/vite-plugin",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Vite plugin that converts imported images to WebP at build time.",
   "type": "module",
   "license": "MIT",
@@ -23,6 +23,6 @@
     "test": "vitest run --root ../.. --project @ashpaw/vite-plugin"
   },
   "dependencies": {
-    "@ashpaw/core": "0.0.0"
+    "@ashpaw/core": "0.0.1"
   }
 }

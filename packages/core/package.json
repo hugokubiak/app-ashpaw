@@ -1,6 +1,6 @@
 {
   "name": "@ashpaw/core",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Compression engine of Ashpaw: presets, plans and encoders for the browser and Node.",
   "type": "module",
   "license": "MIT",

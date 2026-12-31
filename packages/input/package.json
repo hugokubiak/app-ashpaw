@@ -1,6 +1,6 @@
 {
   "name": "@ashpaw/input",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Compresses images in the browser before a form sends them.",
   "type": "module",
   "license": "MIT",
@@ -23,6 +23,6 @@
     "test": "vitest run --root ../.. --project @ashpaw/input"
   },
   "dependencies": {
-    "@ashpaw/core": "0.0.0"
+    "@ashpaw/core": "0.0.1"
   }
 }

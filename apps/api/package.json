@@ -1,6 +1,6 @@
 {
   "name": "@ashpaw/api",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -12,6 +12,6 @@
     "test": "vitest run --root ../.. --project @ashpaw/api"
   },
   "dependencies": {
-    "@ashpaw/core": "0.0.0"
+    "@ashpaw/core": "0.0.1"
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@ashpaw/web",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -15,7 +15,7 @@
     "test": "vitest run --root ../.. --project @ashpaw/web"
   },
   "dependencies": {
-    "@ashpaw/core": "0.0.0",
+    "@ashpaw/core": "0.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

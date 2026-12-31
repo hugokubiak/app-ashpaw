@@ -1,6 +1,6 @@
 {
   "name": "@ashpaw/cli",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Command line tool that compresses images.",
   "type": "module",
   "license": "MIT",
@@ -27,6 +27,6 @@
     "test": "vitest run --root ../.. --project @ashpaw/cli"
   },
   "dependencies": {
-    "@ashpaw/core": "0.0.0"
+    "@ashpaw/core": "0.0.1"
   }
 }

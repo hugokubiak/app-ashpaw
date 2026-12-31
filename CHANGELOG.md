@@ -4,6 +4,8 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon 
 
 ## [Unreleased]
 
+## [0.0.1] - 2026-12-31
+
 ### Added
 
 - Squelette du monorepo : paquets `core`, `input`, `vite-plugin` et `cli`, applications `web` et `api`, configuration TypeScript partagée.
