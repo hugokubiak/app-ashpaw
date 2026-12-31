@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { formatBytes, formatDimensions, formatGain } from "../../src/index";
+import { formatBytes, formatDimensions, formatGain, formatMegapixels } from "../../src/index";
 
 /** Les espaces insécables se lisent mal dans un test. */
 const plain = (text: string): string => text.replaceAll(/[\u00a0\u202f]/g, " ");
@@ -41,6 +41,14 @@ test.each([
   [0, 0, "0 %"],
 ])("de %i à %i : %s", (before, after, expected) => {
   expect(plain(formatGain(before, after, "fr"))).toBe(expected);
+});
+
+test.each([
+  [61, "61"],
+  [50.01, "50,1"],
+  [3600, "3 600"],
+])("%d mégapixels : %s", (megapixels, expected) => {
+  expect(plain(formatMegapixels(megapixels, "fr"))).toBe(expected);
 });
 
 test("dimensions", () => {

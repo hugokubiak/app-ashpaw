@@ -11,6 +11,7 @@ import type {
   FileResultView,
   FileView,
   QueueView,
+  TowerView,
   ViewStatus,
   WeightView,
 } from "../entity/view.js";
@@ -19,6 +20,9 @@ import { formatBytes, formatDimensions, formatGain } from "./format.js";
 
 // ─── 2. Constantes locales ───
 const ARROW = " → ";
+const MAX_TOWERS = 5;
+/** Un fichier minuscule reste visible à côté d'un énorme. */
+const MIN_TOWER = 0.02;
 /** Ces refus viennent du format, pas du fichier : réessayer ne servirait à rien. */
 const UNSUPPORTED: readonly FileReject["kind"][] = [
   "refused-format",
@@ -47,6 +51,7 @@ export function buildQueueView(jobs: readonly FileJob[], locale: string): QueueV
             ...buildWeightView(before, after, locale),
             saved: formatBytes(Math.max(0, before - after), locale),
           },
+    towers: buildTowers(jobs),
   };
 }
 
@@ -73,6 +78,21 @@ export function buildFileView(
 }
 
 // ─── 5. Fonctions privées ───
+function buildTowers(jobs: readonly FileJob[]): readonly TowerView[] {
+  const shown = jobs.filter(({ status }) => status.kind !== "failed");
+  const heaviest = new Set(shown.toSorted((a, b) => b.size - a.size).slice(0, MAX_TOWERS));
+  const tallest = Math.max(1, ...shown.map(({ size }) => size));
+  const height = (size: number): number => Math.max(MIN_TOWER, Math.min(1, size / tallest));
+  return shown
+    .filter((job) => heaviest.has(job))
+    .map(({ id, name, size, status }) => ({
+      id,
+      name,
+      before: height(size),
+      after: status.kind === "finished" ? height(status.outcome.size) : null,
+    }));
+}
+
 function viewStatus(status: JobStatus): ViewStatus {
   switch (status.kind) {
     case "waiting":

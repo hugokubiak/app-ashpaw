@@ -6,15 +6,19 @@
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import styles from "./app.module.css";
+import { dismissToast, useToasts } from "./data/service/toast.service";
+import { CompressPage } from "./feature/compress/compress-page";
 import { HOME, SCREENS } from "./feature/navigation/screens";
 import { Sidebar } from "./feature/navigation/sidebar";
 import { TabBar } from "./feature/navigation/tab-bar";
 import { PlaceholderPage } from "./feature/placeholder/placeholder-page";
+import { ToastList } from "./feature/toasts/toast-list";
 import { fr } from "./texts/fr";
 
 // ─── 2. Composant ───
 export function App() {
   const { pathname } = useLocation();
+  const toasts = useToasts();
   const screen = SCREENS.find(({ path }) => pathname.startsWith(path));
   const title = screen === undefined ? fr.appName : `${screen.label} · ${fr.appName}`;
 
@@ -28,12 +32,17 @@ export function App() {
       <main className={styles["main"]}>
         <Routes>
           {SCREENS.map(({ path, label }) => (
-            <Route key={path} path={`${path}/*`} element={<PlaceholderPage title={label} />} />
+            <Route
+              key={path}
+              path={`${path}/*`}
+              element={path === HOME ? <CompressPage /> : <PlaceholderPage title={label} />}
+            />
           ))}
           <Route path="*" element={<Navigate to={HOME} replace />} />
         </Routes>
       </main>
       <TabBar />
+      <ToastList toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

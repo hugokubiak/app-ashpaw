@@ -217,7 +217,10 @@ function save(blob: Blob, name: string): void {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
   link.download = name;
+  // Firefox ignore le clic sur un lien absent de la page.
+  document.body.append(link);
   link.click();
+  link.remove();
   // Le navigateur lit l'adresse après le clic : la libérer aussitôt annulerait l'enregistrement.
   setTimeout(() => {
     URL.revokeObjectURL(link.href);

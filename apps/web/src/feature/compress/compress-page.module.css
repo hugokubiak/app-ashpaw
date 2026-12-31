@@ -1,0 +1,72 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.columns {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Sur téléphone, une seule colonne : dépôt, gain, fichiers, confidentialité. */
+.mainColumn,
+.sideColumn {
+  display: contents;
+}
+
+.files {
+  order: 1;
+}
+
+.privacy {
+  order: 2;
+}
+
+@media (width >= 840px) {
+  .page {
+    gap: 18px;
+  }
+
+  .columns {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .mainColumn,
+  .sideColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mainColumn {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .sideColumn {
+    flex: 0 1 var(--side-column-width);
+    min-width: 280px;
+  }
+}

@@ -1,6 +1,19 @@
-// Tous les textes de l'interface.
+// Tous les textes de l'interface, et la traduction des codes du moteur.
+//
+// Sections : 1. Imports · 2. Textes · 3. Codes du moteur · 4. Fonctions privées
+
+// ─── 1. Imports ───
+import {
+  formatMegapixels,
+  type FileReject,
+  type MediaKind,
+  type Mode,
+  type ViewStatus,
+} from "@ashpaw/core";
+
 export const LOCALE = "fr";
 
+// ─── 2. Textes ───
 export const fr = {
   appName: "Ashpaw",
   navigation: {
@@ -12,9 +25,104 @@ export const fr = {
     updates: "nouveautés",
     about: "à propos",
   },
+  modes: {
+    label: "mode de compression",
+    names: { quality: "qualité", balanced: "équilibré", performance: "performance" },
+    descriptions: {
+      quality: "presque aucune différence avec l'original",
+      balanced: "le bon compromis pour un site web ou un partage",
+      performance: "le plus léger, 1920 pixels au plus",
+    },
+  } satisfies { label: string } & Record<"names" | "descriptions", Record<Mode, string>>,
   compress: {
-    tooManyFiles: (max: number) =>
-      `${String(max)} fichiers maximum. les autres n'ont pas été ajoutés.`,
+    title: "compresser",
+    privacy: "tes fichiers restent sur ton appareil",
+    counts: (total: number, done: number) =>
+      `${plural(total, "fichier", "fichiers")} · ${plural(done, "terminé", "terminés")}`,
+    clear: "tout effacer",
+    dropTitle: "glisse tes images ici",
+    dropHint: (max: number) =>
+      `ou clique pour les choisir · ctrl+v marche aussi · ${String(max)} fichiers maximum`,
+    dropTitleTouch: "choisir des photos",
+    dropHintTouch: (max: number) => `${String(max)} maximum`,
+    choose: "choisir des fichiers",
+    files: "fichiers",
+    progress: (done: number, total: number) =>
+      `${plural(done, "terminé", "terminés")} sur ${String(total)}`,
+    download: (name: string) => `télécharger ${name}`,
+    cancel: (name: string) => `annuler ${name}`,
+    remove: (name: string) => `retirer ${name}`,
+    gain: "gain",
+    gainNote: "fichiers terminés",
+    saved: "économisés",
+    before: "avant",
+    after: "après",
+    whereTitle: "où vont tes fichiers",
+    whereSubject: "images",
+    whereText: "traitées ici, rien n'est envoyé",
+    outdated: (count: number) =>
+      count === 1
+        ? "1 fichier est compressé dans un autre mode."
+        : `${String(count)} fichiers sont compressés dans un autre mode.`,
+    recompress: (mode: Mode) => `recompresser en ${fr.modes.names[mode]}`,
+    tooManyFiles: (max: number) => `${String(max)} fichiers maximum. les autres sont ignorés.`,
+    animationTitle: "animation perdue dans le navigateur",
+    animationText: (names: readonly string[]) =>
+      names.length === 1
+        ? `${names[0] ?? ""} est animé. seule sa première image sera gardée.`
+        : `${String(names.length)} gif sont animés. seule leur première image sera gardée.`,
+    animationAccept: "continuer",
+    animationRefuse: "ne pas les ajouter",
   },
+  toasts: { label: "messages", dismiss: "fermer" },
   placeholder: "cet écran arrive bientôt.",
 } as const;
+
+// ─── 3. Codes du moteur ───
+export const statusToText = (status: ViewStatus): string => {
+  switch (status) {
+    case "waiting":
+      return "en attente";
+    case "running":
+      return "compression…";
+    case "done":
+      return "terminé";
+    case "kept-original":
+      return "déjà optimisée, original conservé";
+    case "failed":
+      return "erreur";
+    case "unsupported":
+      return "non pris en charge";
+  }
+};
+
+/** Ce qui s'est passé, et quoi faire. */
+export function codeToMessage(error: FileReject): string {
+  switch (error.kind) {
+    case "refused-format":
+      return error.format === "svg"
+        ? "déjà vectoriel, rien à gagner"
+        : "format vidéo trop ancien pour le navigateur";
+    case "unknown-format":
+      return "ce fichier n'est pas une image connue";
+    case "no-decoder":
+      return isVideo(error.format)
+        ? "les vidéos ne sont pas encore prises en charge"
+        : `ton navigateur ne sait pas lire le ${error.format.toUpperCase()}. convertis l'image en JPG, puis réessaie`;
+    case "no-encoder":
+      return "ton navigateur ne sait pas créer ce format. mets-le à jour, puis réessaie";
+    case "unreadable":
+      return "fichier abîmé ou incomplet. essaie avec une autre copie";
+    case "crashed":
+      return "la compression s'est arrêtée. ferme d'autres onglets, puis ajoute le fichier à nouveau";
+    case "too-large":
+      return `image trop grande pour ton appareil (${formatMegapixels(error.megapixels, LOCALE)} Mpx, maximum ${String(error.max)})`;
+  }
+}
+
+// ─── 4. Fonctions privées ───
+function plural(count: number, one: string, many: string): string {
+  return `${String(count)} ${count > 1 ? many : one}`;
+}
+
+const isVideo = (format: MediaKind): boolean => ["mp4", "mov", "webm", "mkv"].includes(format);
