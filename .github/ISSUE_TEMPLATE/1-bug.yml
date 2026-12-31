@@ -1,0 +1,29 @@
+name: Bug
+description: Something does not work as it should
+labels: ["type: fix"]
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [website, browser extension, input library, Vite plugin, CLI]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Never attach a personal photo or a private link. Describe the file instead (format, size, phone model).
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser, system, version
+      placeholder: Firefox 150 on Windows, ashpaw 0.3.0

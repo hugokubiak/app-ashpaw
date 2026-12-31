@@ -1,0 +1,20 @@
+# Categories of the release notes GitHub generates for each v* tag (gh release create --generate-notes).
+# A pull request goes in the first category whose label it carries.
+changelog:
+  exclude:
+    labels: ["skip changelog"]
+  categories:
+    - title: Breaking changes
+      labels: ["breaking"]
+    - title: New
+      labels: ["type: feat"]
+    - title: Fixed
+      labels: ["type: fix"]
+    - title: Faster or lighter
+      labels: ["type: perf"]
+    - title: Documentation
+      labels: ["type: docs"]
+    - title: Maintenance
+      labels: ["type: refactor", "type: test", "type: chore", "type: deps"]
+    - title: Other
+      labels: ["*"]

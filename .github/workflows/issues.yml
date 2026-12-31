@@ -1,0 +1,30 @@
+# Adds the phase label (and "status: needs action") to task issues, from the issue form answers.
+name: issues
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  phase:
+    name: phase
+    if: contains(github.event.issue.body, '### Task number')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label from the form
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ github.event.issue.body }}
+          NUMBER: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          phase="$(printf '%s\n' "$BODY" | awk '/^### Phase/{getline; getline; print; exit}')"
+          if [ -n "$phase" ] && [ "$phase" != "_No response_" ]; then
+            gh issue edit "$NUMBER" --repo "$REPO" --add-label "phase: $phase"
+          fi
+          if printf '%s\n' "$BODY" | grep -q '^- \[X\] This task needs a manual step'; then
+            gh issue edit "$NUMBER" --repo "$REPO" --add-label "status: needs action"
+          fi

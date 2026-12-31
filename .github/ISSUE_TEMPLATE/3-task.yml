@@ -1,0 +1,30 @@
+name: Task
+description: One roadmap task, one branch, one pull request (maintainer)
+labels: []
+body:
+  - type: input
+    id: task
+    attributes:
+      label: Task number
+      placeholder: "2.3"
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase
+      options:
+        - 0 foundations
+        - 1 engine
+        - 2 website
+        - 3 developer tools
+        - 5 extension
+        - 6 v1.0
+    validations:
+      required: true
+  - type: checkboxes
+    id: manual
+    attributes:
+      label: Manual steps
+      options:
+        - label: This task needs a manual step (account, files, hosting, secret, legal)

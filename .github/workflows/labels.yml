@@ -1,0 +1,33 @@
+# Syncs the repository labels with .github/labels.yml.
+# Runs when the file changes on main, or by hand (with a dry run option).
+name: labels
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/labels.yml"]
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Only show what would change
+        type: boolean
+        default: true
+      delete-other-labels:
+        description: Delete labels missing from labels.yml (only once, on a fresh repository)
+        type: boolean
+        default: false
+
+permissions:
+  issues: write
+
+jobs:
+  sync:
+    name: sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: EndBug/label-sync@v2
+        with:
+          config-file: .github/labels.yml
+          dry-run: ${{ inputs.dry-run || false }}
+          delete-other-labels: ${{ inputs.delete-other-labels || false }}
