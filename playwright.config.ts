@@ -22,7 +22,17 @@ export default defineConfig({
   ],
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+    {
+      name: "firefox",
+      use: {
+        ...devices["Desktop Firefox"],
+        // Par défaut, Firefox ouvre dans un onglet un WebP qu'il vient d'enregistrer, et Playwright
+        // ne voit alors pas de téléchargement.
+        launchOptions: {
+          firefoxUserPrefs: { "browser.download.viewableInternally.enabledTypes": "" },
+        },
+      },
+    },
     { name: "webkit", use: { ...devices["Desktop Safari"] } },
   ],
 });

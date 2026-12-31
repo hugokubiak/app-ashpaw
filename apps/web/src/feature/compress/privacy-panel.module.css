@@ -1,0 +1,14 @@
+.line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.line > svg {
+  flex: none;
+}
+
+.subject {
+  font-weight: 600;
+}

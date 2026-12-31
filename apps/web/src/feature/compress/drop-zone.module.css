@@ -1,0 +1,89 @@
+.zone {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1.5px var(--bg-surface-3);
+  cursor: pointer;
+}
+
+.zone:hover,
+.dragging {
+  box-shadow: inset 0 0 0 1.5px var(--text-muted);
+}
+
+.dragging {
+  background: var(--bg-surface-2);
+}
+
+.zone:has(input:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-control);
+  background: var(--bg-surface-2);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.choose {
+  flex: none;
+  margin-left: auto;
+  padding: 9px 16px;
+  border-radius: var(--radius-small);
+  box-shadow: inset 0 0 0 1px var(--bg-surface-3);
+  font-size: 13px;
+}
+
+.mouse {
+  display: none;
+}
+
+@media (width >= 840px) {
+  .zone {
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .mouse {
+    display: inline;
+  }
+
+  .touch {
+    display: none;
+  }
+
+  .large {
+    flex-direction: column;
+    justify-content: center;
+    min-height: 420px;
+    text-align: center;
+  }
+
+  .large .choose {
+    margin: 4px 0 0;
+  }
+}

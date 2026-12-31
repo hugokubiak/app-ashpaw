@@ -49,10 +49,21 @@ export type FileResultView = {
   readonly removedMetadata: readonly MetadataKind[];
 };
 
+/** Une tour du panneau de gain : hauteurs de 0 à 1, rapportées au fichier le plus lourd. */
+export type TowerView = {
+  readonly id: string;
+  readonly name: string;
+  readonly before: number;
+  /** `null` tant que le résultat n'existe pas. */
+  readonly after: number | null;
+};
+
 export type QueueView = {
   readonly files: readonly FileView[];
   readonly doneCount: number;
   readonly totalCount: number;
   /** Total des fichiers qui ont un résultat, `null` s'il n'y en a aucun. */
   readonly total: (WeightView & { readonly saved: string }) | null;
+  /** Les fichiers les plus lourds, dans l'ordre de la file. */
+  readonly towers: readonly TowerView[];
 };

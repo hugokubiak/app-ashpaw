@@ -1,0 +1,115 @@
+.saved {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.amount {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.weights {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.gain {
+  color: var(--success);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chart {
+  display: none;
+}
+
+@media (width >= 840px) {
+  .amount {
+    font-size: 40px;
+  }
+
+  .chart {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px solid var(--stroke);
+  }
+}
+
+.towers {
+  display: flex;
+  gap: 10px;
+}
+
+.tower {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  max-width: 120px;
+}
+
+.bars {
+  position: relative;
+  height: 110px;
+}
+
+.before,
+.after {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--height);
+  border-radius: 4px 4px 0 0;
+  transition: height 300ms;
+}
+
+.before,
+.legendBefore::before {
+  background: var(--bg-surface-3);
+}
+
+.after,
+.legendAfter::before {
+  background: var(--text);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  text-align: center;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend > span::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}

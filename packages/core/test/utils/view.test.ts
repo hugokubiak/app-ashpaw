@@ -100,6 +100,20 @@ describe("la file de la maquette", () => {
     expect(view.files[4]?.result?.weight.ratio).toBe(1);
   });
 
+  test("les tours montrent les cinq plus lourds, sans les erreurs", () => {
+    expect(view.towers.map(({ name }) => name)).toEqual([
+      "photo-vacances.png",
+      "IMG_2041.jpg",
+      "capture-ecran.png",
+      "clip-plage.mov",
+      "logo.webp",
+    ]);
+    expect(view.towers[0]?.before).toBeCloseTo(10.7 / 182);
+    expect(view.towers[1]?.after).toBe(0.02);
+    expect(view.towers[2]?.after).toBeNull();
+    expect(view.towers[3]?.before).toBe(1);
+  });
+
   test("détails de la comparaison", () => {
     expect(view.files[0]?.result).toMatchObject({
       name: "photo-vacances.webp",
@@ -111,7 +125,13 @@ describe("la file de la maquette", () => {
 });
 
 test("une file vide n'a pas de total", () => {
-  expect(buildQueueView([], "fr")).toEqual({ files: [], doneCount: 0, totalCount: 0, total: null });
+  expect(buildQueueView([], "fr")).toEqual({
+    files: [],
+    doneCount: 0,
+    totalCount: 0,
+    total: null,
+    towers: [],
+  });
 });
 
 test("deux résultats de même nom sont distingués, un original conservé garde le sien", () => {

@@ -36,6 +36,12 @@ export function formatGain(before: number, after: number, locale: string): strin
   return `${sign}${new Intl.NumberFormat(locale, { style: "percent" }).format(percent / 100)}`;
 }
 
+/** « 50,4 ». Arrondi vers le haut, pour ne jamais afficher « 50 Mpx, maximum 50 ». */
+export const formatMegapixels = (megapixels: number, locale: string): string =>
+  new Intl.NumberFormat(locale, { maximumFractionDigits: 1, roundingMode: "ceil" }).format(
+    megapixels,
+  );
+
 /** « 4032 × 3024 » */
 export const formatDimensions = ({ width, height }: Dimensions): string =>
   `${String(width)} × ${String(height)}`;
