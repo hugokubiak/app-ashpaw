@@ -88,6 +88,7 @@ export default defineConfig(
       "docs/",
       "playwright-report/",
       "test-results/",
+      "calibration/",
       "test/lint-fixtures/",
     ],
   },

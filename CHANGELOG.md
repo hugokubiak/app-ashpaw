@@ -12,6 +12,7 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon 
 - Moteur : compression des images dans Node. Jamais plus lourd, jamais agrandi, orientation, transparence et animation gardées, métadonnées retirées.
 - Moteur : compression des images dans le navigateur, dans un Web Worker. Même poids que dans Node, couleurs des photos d'iPhone converties dans tous les navigateurs.
 - Moteur : vues prêtes à afficher (poids, gains, conversions, totaux) et noms des fichiers produits.
+- `npm run measure` : poids, temps et qualité de chaque mode sur le corpus, avec une page de comparaison.
 - Labels automatiques sur les PR (type, portée, taille), titre des PR vérifié, modèles d'issues.
 
 ### Removed

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comparer les trois modes</title>
+    <style>
+      body {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        background: #000;
+        color: #e1e1e1;
+        font:
+          14px ui-monospace,
+          Consolas,
+          monospace;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        align-items: center;
+        padding: 14px 20px;
+        background: #131313;
+      }
+      select,
+      button {
+        font: inherit;
+        color: inherit;
+        background: #282828;
+        border: 0;
+        border-radius: 8px;
+        padding: 8px 12px;
+      }
+      button[aria-pressed="true"] {
+        background: #e1e1e1;
+        color: #000;
+      }
+      #facts {
+        color: #a0a0a0;
+      }
+      #stage {
+        position: relative;
+        flex: 1;
+        overflow: auto;
+      }
+      #frame {
+        position: relative;
+      }
+      #frame img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        image-rendering: pixelated;
+      }
+      #line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #fff;
+      }
+      input {
+        flex: 1;
+        min-width: 200px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <select id="file" aria-label="image"></select>
+      <span id="modes"></span>
+      <span id="zooms"></span>
+      <label style="display: flex; flex: 1; gap: 10px; align-items: center">
+        original
+        <input id="slider" type="range" min="0" max="100" value="50" aria-label="séparation" />
+        résultat
+      </label>
+      <span id="facts"></span>
+    </header>
+    <div id="stage">
+      <div id="frame">
+        <img id="after" alt="résultat" />
+        <img id="before" alt="original" />
+        <div id="line"></div>
+      </div>
+    </div>
+    <script>
+      const rows = /* ROWS */ [];
+      const names = { quality: "qualité", balanced: "équilibré", performance: "performance" };
+      const $ = (id) => document.getElementById(id);
+      const state = { file: rows[0].file, mode: "balanced", zoom: 1 };
+
+      const slide = () => {
+        const stage = $("stage");
+        const x = stage.scrollLeft + (stage.clientWidth * $("slider").value) / 100;
+        $("before").style.clipPath = `inset(0 calc(100% - ${x}px) 0 0)`;
+        $("line").style.left = `${x}px`;
+      };
+      const buttons = (parent, values, label, key) => {
+        parent.replaceChildren(
+          ...values.map((value) => {
+            const button = document.createElement("button");
+            button.textContent = label(value);
+            button.setAttribute("aria-pressed", String(state[key] === value));
+            button.addEventListener("click", () => {
+              state[key] = value;
+              render();
+            });
+            return button;
+          }),
+        );
+      };
+      const render = () => {
+        const row = rows.find(({ file, mode }) => file === state.file && mode === state.mode);
+        const full = rows.find(({ file, mode }) => file === state.file && mode === "quality");
+        // Une image réduite est montrée à la taille de l'original.
+        $("frame").style.width = `${(full.width * state.zoom) / devicePixelRatio}px`;
+        $("frame").style.height = `${(full.height * state.zoom) / devicePixelRatio}px`;
+        $("before").src = row.file;
+        $("after").src = row.name;
+        const percent = Math.round((1 - row.after / row.before) * 100);
+        const size = (bytes) => `${Math.round(bytes / 1000)} Ko`;
+        $("facts").textContent =
+          row.kept === "original"
+            ? `${size(row.before)}, original conservé`
+            : `${size(row.before)} → ${size(row.after)} (−${percent} %) · ${row.width} × ${row.height}`;
+        buttons($("modes"), ["quality", "balanced", "performance"], (mode) => names[mode], "mode");
+        buttons($("zooms"), [0.25, 0.5, 1, 2], (zoom) => `${zoom * 100} %`, "zoom");
+        slide();
+      };
+      for (const file of new Set(rows.map((row) => row.file)))
+        $("file").add(new Option(file, file));
+      $("file").addEventListener("change", () => {
+        state.file = $("file").value;
+        render();
+      });
+      $("slider").addEventListener("input", slide);
+      $("stage").addEventListener("scroll", slide);
+      addEventListener("resize", slide);
+      render();
+    </script>
+  </body>
+</html>

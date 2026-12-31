@@ -22,6 +22,7 @@
     "test:browser": "playwright test --pass-with-no-tests",
     "check:style": "node scripts/check-style.mjs",
     "bump": "node scripts/bump.mjs",
+    "measure": "tsc -b && node scripts/measure.mjs",
     "check:labels": "node scripts/check-labels.mjs",
     "verify": "npm run check:style && npm run check:labels && npm run format:check && npm run typecheck && npm run lint && npm run test"
   },
