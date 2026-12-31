@@ -11,7 +11,6 @@ export default defineConfig({
       nodeProject("@ashpaw/input", "packages/input"),
       nodeProject("@ashpaw/vite-plugin", "packages/vite-plugin"),
       nodeProject("@ashpaw/cli", "packages/cli"),
-      nodeProject("@ashpaw/api", "apps/api"),
       "apps/web/vitest.config.ts",
       nodeProject("repo", "."),
     ],

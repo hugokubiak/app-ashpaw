@@ -7,7 +7,7 @@
 
 ## Packages and files
 
-<!-- packages/core (entity/, utils/, engine/), packages/input, vite-plugin, cli, apps/web (data/, feature/, shared/), apps/api (routes/, service/), apps/extension (background/, offscreen/, content/, popup/): files added, changed or removed -->
+<!-- packages/core (entity/, utils/, engine/), packages/input, vite-plugin, cli, apps/web (data/, feature/, shared/), apps/extension (background/, offscreen/, content/, popup/): files added, changed or removed -->
 
 ## Engine
 
@@ -23,7 +23,7 @@
 
 ## Privacy and security
 
-<!-- Any new outgoing request, file write, stored data or logged field. Confirm: images never leave the device, the extension calls no Ashpaw server and loads no remote code, no file name, page address or content in logs. -->
+<!-- Any new outgoing request, file write, stored data or logged field. Confirm: images and videos never leave the device, nothing calls an Ashpaw server, the extension loads no remote code, no file name, page address or content in logs. -->
 
 ## Accessibility
 
@@ -31,7 +31,7 @@
 
 ## Performance
 
-<!-- First-load JavaScript size, compression time, main thread kept free, server CPU and memory when relevant -->
+<!-- First-load JavaScript size, compression time, main thread kept free -->
 
 ## Docs
 

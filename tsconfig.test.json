@@ -16,7 +16,6 @@
     { "path": "packages/input" },
     { "path": "packages/vite-plugin" },
     { "path": "packages/cli" },
-    { "path": "apps/api" },
     { "path": "apps/web/tsconfig.app.json" }
   ]
 }

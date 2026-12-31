@@ -29,11 +29,6 @@ const ENGINE_BROWSER = banImport(
   "^\\.\\.?/(.*/)?browser(/|$|\\.)",
   "engine/node ignore engine/browser.",
 );
-const UNDICI = banImport("^undici(/|$)", "Le serveur n'appelle rien à l'extérieur.");
-const DISK_AND_PROCESS = banImport(
-  "^(node:)?(fs|child_process)(/|$)",
-  "Une route n'accède ni au disque ni aux processus : passer par un service.",
-);
 const WEB_SERVICE = banImport(
   "(^|/)data/service(/|$)",
   "Seuls *-page.tsx et *-form.tsx lisent les services.",
@@ -152,19 +147,6 @@ export default defineConfig(
     rules: imports(JSQUASH, ENGINE_BROWSER),
   },
 
-  // Serveur
-  {
-    files: ["apps/api/src/**/*.ts"],
-    rules: {
-      ...imports(UNDICI),
-      ...bannedGlobals(["fetch"], "Le serveur n'appelle rien à l'extérieur."),
-    },
-  },
-  {
-    files: ["apps/api/src/routes/**/*.ts"],
-    rules: imports(UNDICI, DISK_AND_PROCESS),
-  },
-
   // Extension
   {
     files: ["apps/extension/src/**/*.{ts,tsx}"],
@@ -181,12 +163,15 @@ export default defineConfig(
     extends: [reactHooks.configs.flat.recommended],
     rules: {
       ...imports(...WEB_ALWAYS, CORE_BROWSER),
-      ...bannedGlobals(["fetch", "Worker"], "Réservé à data/api."),
+      ...bannedGlobals(
+        ["fetch", "Worker"],
+        "Le site n'envoie rien, et seul data/api crée un Worker.",
+      ),
     },
   },
   {
     files: ["apps/web/src/data/api/**/*.ts"],
-    rules: { "no-restricted-globals": "off", "no-restricted-properties": "off" },
+    rules: bannedGlobals(["fetch"], "Le site n'envoie rien : aucun fichier ne quitte l'appareil."),
   },
   {
     files: ["apps/web/src/data/api/engine.worker.ts"],
