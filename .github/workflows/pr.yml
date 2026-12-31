@@ -1,10 +1,10 @@
 # Runs on every pull request: checks the title, then sets the type, scope and size labels.
-# pull_request_target runs with the configuration and scripts of main, never the code of the PR,
-# so it can write labels safely, forks included. Nothing from the PR is checked out or executed.
+# Uses pull_request, not pull_request_target: GitHub blocks the latter on public repositories.
+# Pull requests from forks and Dependabot get a read-only token, so their labels are not set here.
 name: pr
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened, ready_for_review]
 
 permissions:
@@ -51,13 +51,14 @@ jobs:
 
   labels:
     name: labels
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Type, scope, privacy and security labels
         uses: actions/labeler@v7
         with:
           sync-labels: true
-      - uses: actions/checkout@v7 # main, for the script below
+      - uses: actions/checkout@v7
       - name: Breaking label from the title
         if: contains(github.event.pull_request.title, '!:')
         env:
