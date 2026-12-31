@@ -22,7 +22,8 @@
     "test:browser": "playwright test --pass-with-no-tests",
     "check:style": "node scripts/check-style.mjs",
     "bump": "node scripts/bump.mjs",
-    "verify": "npm run check:style && npm run format:check && npm run typecheck && npm run lint && npm run test"
+    "check:labels": "node scripts/check-labels.mjs",
+    "verify": "npm run check:style && npm run check:labels && npm run format:check && npm run typecheck && npm run lint && npm run test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -34,6 +35,7 @@
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.79.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   }
 }

@@ -1,0 +1,60 @@
+# Labels set automatically on every pull request by .github/workflows/pr.yml (actions/labeler).
+# type: from the branch name (feat/…, fix/…, chore/…, docs/…).
+# scope, privacy, security: from the changed files.
+# With sync-labels, a label listed here is removed when it no longer matches.
+
+"type: feat":
+  - head-branch: ["^feat/"]
+"type: fix":
+  - head-branch: ["^fix/"]
+"type: perf":
+  - head-branch: ["^perf/"]
+"type: docs":
+  - head-branch: ["^docs/"]
+"type: refactor":
+  - head-branch: ["^refactor/"]
+"type: test":
+  - head-branch: ["^test/"]
+"type: chore":
+  - head-branch: ["^chore/"]
+"type: deps":
+  - head-branch: ["^dependabot/"]
+
+"scope: core":
+  - changed-files:
+      - any-glob-to-any-file: ["packages/core/**"]
+"scope: input":
+  - changed-files:
+      - any-glob-to-any-file: ["packages/input/**"]
+"scope: vite-plugin":
+  - changed-files:
+      - any-glob-to-any-file: ["packages/vite-plugin/**"]
+"scope: cli":
+  - changed-files:
+      - any-glob-to-any-file: ["packages/cli/**"]
+"scope: web":
+  - changed-files:
+      - any-glob-to-any-file: ["apps/web/**"]
+"scope: extension":
+  - changed-files:
+      - any-glob-to-any-file: ["apps/extension/**"]
+"scope: ci":
+  - changed-files:
+      - any-glob-to-any-file: [".github/**", "scripts/**"]
+"scope: design":
+  - changed-files:
+      - any-glob-to-any-file: ["apps/web/src/shared/styles/**"]
+
+"privacy":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "apps/extension/src/manifest.ts"
+          - "apps/extension/src/background/**"
+          - "apps/web/src/data/api/**"
+          - "apps/web/src/data/entity/**"
+          - "apps/web/src/content/about/**"
+"security":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "apps/extension/src/manifest.ts"
+          - "packages/core/src/utils/detect.ts"

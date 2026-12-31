@@ -1,0 +1,71 @@
+# Runs on every pull request: checks the title, then sets the type, scope and size labels.
+# pull_request_target runs with the configuration and scripts of main, never the code of the PR,
+# so it can write labels safely, forks included. Nothing from the PR is checked out or executed.
+name: pr
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  title:
+    name: title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Title follows Conventional Commits (same rules as commits)
+        uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            docs
+            refactor
+            test
+            chore
+            ci
+            build
+            style
+            revert
+          scopes: |
+            core
+            input
+            vite-plugin
+            cli
+            web
+            extension
+            ci
+            design
+            docs
+            deps
+          requireScope: false
+          subjectPattern: ^[a-zà-ÿ0-9].+$
+          subjectPatternError: |
+            The description "{subject}" must start with a lowercase letter, like the commits.
+
+  labels:
+    name: labels
+    runs-on: ubuntu-latest
+    steps:
+      - name: Type, scope, privacy and security labels
+        uses: actions/labeler@v7
+        with:
+          sync-labels: true
+      - uses: actions/checkout@v7 # main, for the script below
+      - name: Breaking label from the title
+        if: contains(github.event.pull_request.title, '!:')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr edit "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --add-label breaking
+      - name: Size label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: node scripts/size-label.mjs

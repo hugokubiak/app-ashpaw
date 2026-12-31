@@ -1,0 +1,16 @@
+name: Idea
+description: A new feature or a change of behavior
+labels: ["type: feat", "status: needs decision"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: The need
+      description: What you are trying to do, and why it is hard today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What could change
+      description: The behavior is agreed on here before any code.

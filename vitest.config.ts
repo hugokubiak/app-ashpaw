@@ -1,7 +1,7 @@
 import { defineConfig } from "vitest/config";
 
 const nodeProject = (name: string, root: string) => ({
-  test: { name, root, include: ["test/**/*.test.ts"] },
+  test: { name, root, include: ["test/**/*.test.{ts,mjs}"] },
 });
 
 export default defineConfig({

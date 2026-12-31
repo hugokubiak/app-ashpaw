@@ -40,8 +40,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Labels used everywhere are defined in labels.yml
-        if: hashFiles('.github/labels.yml') != ''
-        run: node scripts/check-labels.mjs
+        run: npm run check:labels
       - name: Format
         run: npm run format:check
       - name: Typecheck

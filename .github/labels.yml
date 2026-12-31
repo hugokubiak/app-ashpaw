@@ -1,0 +1,131 @@
+# Every label of the repository, synced to GitHub by .github/workflows/labels.yml.
+# Edit labels here, never in the GitHub interface: a label created by hand is kept, but not documented.
+# Families: type, scope, phase, status, size, plus a few singles.
+# `aliases` renames an existing label instead of creating a new one, so issues keep it.
+
+# ─── type: what kind of change (set from the branch name, feat/… fix/…) ───
+- name: "type: feat"
+  color: "5b9df5"
+  description: New feature or behavior
+  aliases: ["enhancement"]
+- name: "type: fix"
+  color: "ff5c6c"
+  description: Bug fix
+  aliases: ["bug"]
+- name: "type: perf"
+  color: "3dba6e"
+  description: Faster or lighter, same behavior
+- name: "type: docs"
+  color: "b48cf2"
+  description: Documentation, spec, roadmap, design
+  aliases: ["documentation"]
+- name: "type: refactor"
+  color: "818181"
+  description: Code change without behavior change
+- name: "type: test"
+  color: "818181"
+  description: Tests only
+- name: "type: chore"
+  color: "3a3a3a"
+  description: Tooling, CI, repository maintenance
+- name: "type: deps"
+  color: "3a3a3a"
+  description: Dependency update
+  aliases: ["dependencies"]
+
+# ─── scope: which package or app (set from the changed files) ───
+- name: "scope: core"
+  color: "e1e1e1"
+  description: packages/core, the engine
+- name: "scope: input"
+  color: "e1e1e1"
+  description: packages/input, the form library
+- name: "scope: vite-plugin"
+  color: "e1e1e1"
+  description: packages/vite-plugin
+- name: "scope: cli"
+  color: "e1e1e1"
+  description: packages/cli
+- name: "scope: web"
+  color: "e1e1e1"
+  description: apps/web, the website
+- name: "scope: extension"
+  color: "e1e1e1"
+  description: apps/extension, the browser extension
+- name: "scope: ci"
+  color: "e1e1e1"
+  description: Workflows and scripts
+- name: "scope: design"
+  color: "e1e1e1"
+  description: Design tokens and styles
+
+# ─── phase: roadmap phase (set by the roadmap task issue template) ───
+- name: "phase: 0 foundations"
+  color: "f4f4f4"
+  description: Roadmap phase 0
+- name: "phase: 1 engine"
+  color: "e6e6e6"
+  description: Roadmap phase 1
+- name: "phase: 2 website"
+  color: "d4d4d4"
+  description: Roadmap phase 2
+- name: "phase: 3 developer tools"
+  color: "adadb7"
+  description: Roadmap phase 3
+- name: "phase: 5 extension"
+  color: "3a3a3a"
+  description: Roadmap phase 5
+- name: "phase: 6 v1.0"
+  color: "191919"
+  description: Roadmap phase 6
+
+# ─── status: what is blocking (set by hand) ───
+- name: "status: needs action"
+  color: "f2a65a"
+  description: Waiting for a manual step (account, files, hosting, secret)
+- name: "status: needs decision"
+  color: "f2a65a"
+  description: Changes the expected behavior, to be agreed on before any code
+- name: "status: legal"
+  color: "ed2236"
+  description: Waiting for the legal review
+- name: "status: blocked"
+  color: "ed2236"
+  description: Waiting on another issue or an outside event
+
+# ─── size: lines changed in a PR (set automatically, fixtures and lockfiles excluded) ───
+- name: "size: xs"
+  color: "f4f4f4"
+  description: Fewer than 10 lines changed
+- name: "size: s"
+  color: "e6e6e6"
+  description: 10 to 99 lines changed
+- name: "size: m"
+  color: "adadb7"
+  description: 100 to 399 lines changed
+- name: "size: l"
+  color: "818181"
+  description: 400 to 999 lines changed
+- name: "size: xl"
+  color: "3a3a3a"
+  description: 1000 lines or more; consider splitting
+
+# ─── singles ───
+- name: "breaking"
+  color: "ed2236"
+  description: Breaking change for users of the npm packages (major version)
+- name: "skip changelog"
+  color: "f4f4f4"
+  description: Left out of the generated release notes
+- name: "privacy"
+  color: "b48cf2"
+  description: Touches what is stored, sent or logged; needs a careful review
+- name: "security"
+  color: "ed2236"
+  description: Touches limits, permissions or untrusted input
+- name: "good first issue"
+  color: "3dba6e"
+  description: Small and well described, good to start with
+- name: "help wanted"
+  color: "3dba6e"
+  description: Open to outside contributions
