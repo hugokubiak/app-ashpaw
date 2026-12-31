@@ -9,6 +9,7 @@ export * from "./utils/color-profile.js";
 export * from "./utils/detect.js";
 export * from "./utils/image-facts.js";
 export * from "./utils/image-header.js";
+export * from "./utils/orientation.js";
 export * from "./utils/plan.js";
 export * from "./utils/presets.js";
 export * from "./utils/resample.js";

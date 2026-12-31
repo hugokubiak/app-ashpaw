@@ -1,18 +1,24 @@
-// Décodage d'une image par le navigateur.
+// Décodage d'une image dans le navigateur.
 //
-// Sections : 1. Imports · 2. Fonction exportée
+// JPEG, PNG et WebP passent par les mêmes décodeurs WebAssembly partout : chaque navigateur a sa
+// façon de convertir les couleurs et d'arrondir la transparence. Les autres formats, et les
+// fichiers que ces décodeurs refusent, passent par le navigateur.
+//
+// Sections : 1. Imports · 2. Fonction exportée · 3. Fonctions privées
 
 // ─── 1. Imports ───
 import type { ImageFacts } from "../../entity/image.js";
 import { MAX_BROWSER_MEGAPIXELS } from "../../entity/limits.js";
 import { BROWSER_IMAGE_KINDS, type ImageKind } from "../../entity/media.js";
 import type { FileReject } from "../../entity/reject.js";
-import { convertToSrgb, readColorProfile } from "../../utils/color-profile.js";
+import { convertToSrgb, findIcc, parseColorProfile } from "../../utils/color-profile.js";
 import { countFrames } from "../../utils/detect.js";
 import { prepareImageFacts } from "../../utils/image-facts.js";
 import { isTruncated, readDeclaredSize } from "../../utils/image-header.js";
+import { applyOrientation, readOrientation, type Pixels } from "../../utils/orientation.js";
 import { err, ok, type Result } from "../../utils/result.js";
-import { readPixels } from "./read-pixels.js";
+import { decodeWithWasm } from "./decode-wasm.js";
+import { inflate } from "./inflate.js";
 
 // ─── 2. Fonction exportée ───
 export type DecodedImage = {
@@ -34,27 +40,54 @@ export async function decodeImage(
   }
   if (isTruncated(bytes, format)) return err({ kind: "unreadable" });
 
-  // Sans conversion par le navigateur quand le profil est lu ici : ils ne la font pas tous.
-  const profile = readColorProfile(bytes, format);
-  let bitmap: ImageBitmap;
-  try {
-    bitmap = await createImageBitmap(new Blob([bytes], { type: `image/${format}` }), {
-      imageOrientation: "from-image",
-      premultiplyAlpha: "none",
-      colorSpaceConversion: profile === null ? "default" : "none",
-    });
-  } catch {
+  const image = (await decodeExactly(bytes, format)) ?? (await decodeNatively(bytes, format));
+  if (image === null) {
     const alwaysDecodable = BROWSER_IMAGE_KINDS.some((known) => known === format);
     return err(alwaysDecodable ? { kind: "unreadable" } : { kind: "no-decoder", format });
   }
   const facts = prepareImageFacts(
-    { width: bitmap.width, height: bitmap.height },
+    { width: image.width, height: image.height, frames: 1 },
     MAX_BROWSER_MEGAPIXELS,
   );
-  const pixels = facts.ok ? readPixels(bitmap, format) : null;
-  bitmap.close();
   if (!facts.ok) return facts;
-  if (pixels === null) return err({ kind: "no-decoder", format });
-  if (profile !== null) convertToSrgb(pixels, profile);
-  return ok({ pixels, facts: { ...facts.value, frames: countFrames(bytes, format) } });
+  const frames = countFrames(bytes, format);
+  return ok({ pixels: image.data, facts: { ...facts.value, frames } });
+}
+
+// ─── 3. Fonctions privées ───
+/** `null` quand ce fichier demande le décodeur du navigateur. */
+async function decodeExactly(
+  bytes: Uint8Array<ArrayBuffer>,
+  format: ImageKind,
+): Promise<Pixels | null> {
+  const icc = findIcc(bytes, format);
+  let profile = null;
+  if (icc !== null) {
+    const data = icc.isDeflated ? await inflate(icc.data) : icc.data;
+    profile = data === null ? null : parseColorProfile(data);
+    if (profile === null) return null;
+  }
+  const image = await decodeWithWasm(bytes, format);
+  if (image !== null && profile !== null) convertToSrgb(image.data, profile);
+  // Le décodeur JPEG a déjà appliqué l'orientation, pas ceux du PNG et du WebP.
+  return image === null ? null : applyOrientation(image, readOrientation(bytes, format));
+}
+
+async function decodeNatively(
+  bytes: Uint8Array<ArrayBuffer>,
+  format: ImageKind,
+): Promise<Pixels | null> {
+  if (typeof OffscreenCanvas === "undefined") return null;
+  try {
+    const bitmap = await createImageBitmap(new Blob([bytes], { type: `image/${format}` }), {
+      imageOrientation: "from-image",
+    });
+    const { width, height } = bitmap;
+    const context = new OffscreenCanvas(width, height).getContext("2d");
+    context?.drawImage(bitmap, 0, 0);
+    bitmap.close();
+    return context?.getImageData(0, 0, width, height) ?? null;
+  } catch {
+    return null;
+  }
 }

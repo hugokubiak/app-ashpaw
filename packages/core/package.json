@@ -44,6 +44,8 @@
     "vite": "^8.4.6"
   },
   "dependencies": {
+    "@jsquash/jpeg": "^1.6.1",
+    "@jsquash/png": "^3.1.2",
     "@jsquash/webp": "^1.6.0"
   }
 }

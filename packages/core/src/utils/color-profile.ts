@@ -1,6 +1,6 @@
 // Conversion en sRGB d'après le profil ICC d'une image.
 //
-// Sert au navigateur : Firefox dessine une photo Display P3 dans un canvas sans la convertir.
+// Sert au navigateur, où chacun convertit à sa façon, ou pas du tout (Firefox dans un canvas).
 // Seuls les profils RVB à matrice sont lus, ceux des téléphones et des écrans.
 //
 // Sections : 1. Imports · 2. Constantes locales · 3. Préparation · 4. Fonctions exportées
@@ -8,7 +8,7 @@
 
 // ─── 1. Imports ───
 import type { ImageKind } from "../entity/media.js";
-import { listJpegSegments } from "./image-header.js";
+import { listJpegSegments, listPngChunks } from "./image-header.js";
 
 // ─── 2. Constantes locales ───
 type Vector = readonly [number, number, number];
@@ -31,11 +31,30 @@ const SRGB_TO_XYZ: Matrix = [
 const ENCODE_STEPS = 16_384;
 
 // ─── 3. Préparation ───
-/** Profil d'une image JPEG ou WebP. `null` s'il est absent, ou d'un type non pris en charge. */
-export function readColorProfile(bytes: Uint8Array, format: ImageKind): ColorProfile | null {
+/** Profil ICC tel qu'il est rangé dans le fichier. Celui d'un PNG est compressé. */
+export type EmbeddedIcc = {
+  readonly data: Uint8Array<ArrayBuffer>;
+  readonly isDeflated: boolean;
+};
+
+/** Profil ICC d'un JPEG, d'un PNG ou d'un WebP, `null` s'il n'y en a pas. */
+export function findIcc(bytes: Uint8Array<ArrayBuffer>, format: ImageKind): EmbeddedIcc | null {
+  switch (format) {
+    case "jpeg":
+      return findJpegIcc(bytes);
+    case "png":
+      return findPngIcc(bytes);
+    case "webp":
+      return findWebpIcc(bytes);
+    default:
+      return null;
+  }
+}
+
+/** `null` si le profil est abîmé, ou d'un type non pris en charge. */
+export function parseColorProfile(icc: Uint8Array): ColorProfile | null {
   try {
-    const icc = extractIcc(bytes, format);
-    return icc === null ? null : parseIcc(icc);
+    return parseIcc(icc);
   } catch {
     // Lecture après la fin du profil.
     return null;
@@ -62,9 +81,7 @@ export function convertToSrgb(pixels: Uint8ClampedArray, { curves, matrix }: Col
 }
 
 // ─── 5. Fonctions privées ───
-function extractIcc(bytes: Uint8Array, format: ImageKind): Uint8Array | null {
-  if (format === "webp") return extractWebpIcc(bytes);
-  if (format !== "jpeg") return null;
+function findJpegIcc(bytes: Uint8Array): EmbeddedIcc | null {
   // Un profil peut être coupé en plusieurs segments numérotés.
   const parts = listJpegSegments(bytes)
     .filter(({ marker, start }) => marker === 0xe2 && ascii(bytes, start, 12) === JPEG_ICC_HEADER)
@@ -74,20 +91,29 @@ function extractIcc(bytes: Uint8Array, format: ImageKind): Uint8Array | null {
     }))
     .sort((a, b) => a.order - b.order);
   if (parts.length === 0) return null;
-  const icc = new Uint8Array(parts.reduce((sum, { data }) => sum + data.length, 0));
+  const data = new Uint8Array(parts.reduce((sum, part) => sum + part.data.length, 0));
   let offset = 0;
-  for (const { data } of parts) {
-    icc.set(data, offset);
-    offset += data.length;
+  for (const part of parts) {
+    data.set(part.data, offset);
+    offset += part.data.length;
   }
-  return icc;
+  return { data, isDeflated: false };
 }
 
-function extractWebpIcc(bytes: Uint8Array): Uint8Array | null {
+function findPngIcc(bytes: Uint8Array<ArrayBuffer>): EmbeddedIcc | null {
+  const chunk = listPngChunks(bytes).find(({ type }) => type === "iCCP");
+  if (chunk === undefined) return null;
+  // Nom du profil, un zéro, la méthode de compression, puis les données.
+  const nameEnd = bytes.indexOf(0, chunk.start);
+  return { data: bytes.subarray(nameEnd + 2, chunk.end), isDeflated: true };
+}
+
+function findWebpIcc(bytes: Uint8Array<ArrayBuffer>): EmbeddedIcc | null {
   // Le bloc ICCP suit toujours l'en-tête VP8X, qui fait 18 octets après les 12 du RIFF.
   if (ascii(bytes, 12, 4) !== "VP8X" || ascii(bytes, 30, 4) !== "ICCP") return null;
+  if (bytes.length < 38) return null;
   const size = new DataView(bytes.buffer, bytes.byteOffset).getUint32(34, true);
-  return bytes.subarray(38, 38 + size);
+  return { data: bytes.subarray(38, 38 + size), isDeflated: false };
 }
 
 function parseIcc(icc: Uint8Array): ColorProfile | null {

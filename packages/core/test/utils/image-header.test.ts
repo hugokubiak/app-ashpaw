@@ -1,6 +1,6 @@
 import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
-import { IMAGE_KINDS, isTruncated, readDeclaredSize } from "../../src/index";
+import { IMAGE_KINDS, findIcc, isTruncated, readDeclaredSize } from "../../src/index";
 import { readFixture } from "../corpus";
 
 describe("readDeclaredSize", () => {
@@ -56,6 +56,7 @@ test("aucune entrée ne fait planter la lecture de l'en-tête", () => {
         const bytes = new Uint8Array([...start.subarray(0, length), ...noise]);
         readDeclaredSize(bytes, format);
         isTruncated(bytes, format);
+        findIcc(bytes, format);
       },
     ),
   );

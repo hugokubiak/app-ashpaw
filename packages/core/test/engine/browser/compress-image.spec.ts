@@ -19,11 +19,12 @@ async function compress(page: Page, file: string, mode?: Mode, options?: ImageOp
   return { ...result, bytes: Buffer.from(result.base64, "base64") };
 }
 
-test.beforeEach(async ({ page }, { project }) => {
-  test.skip(
-    project.name === "webkit" && process.platform === "win32",
-    "le WebKit de Playwright n'a pas OffscreenCanvas sous Windows, il est testé en CI",
-  );
+const KEEP_RESULT: ImageOptions = { keepLighterOriginal: false };
+/** Le WebKit de Playwright pour Windows est incomplet. Celui de la CI ne l'est pas. */
+const noNativeDecoder = (): boolean =>
+  test.info().project.name === "webkit" && process.platform === "win32";
+
+test.beforeEach(async ({ page }) => {
   await page.goto("/test/engine/browser/harness/index.html");
   await page.waitForFunction(() => typeof globalThis.compress === "function");
 });
@@ -97,6 +98,7 @@ test("transparence conservée", async ({ page }) => {
 });
 
 test("un GIF animé perd son animation, et le résultat le dit", async ({ page }) => {
+  test.skip(noNativeDecoder(), "WebKit n'a pas OffscreenCanvas sous Windows");
   const { image } = await compress(page, "animated.gif", "balanced", {
     keepLighterOriginal: false,
   });
@@ -119,7 +121,37 @@ test("fichiers refusés sans plantage", async ({ page }) => {
   expect((await report(page, "transparent.png")).ok).toBe(true);
 });
 
+test("un JPEG corrompu ne bloque pas les suivants", async ({ page }) => {
+  const photo = readFixture("metadata.jpg");
+  // En-tête valide, tables de Huffman effacées.
+  const damaged = photo.map((byte, index) => (index > 700 && index < 1400 ? 0xc4 : byte));
+  await page.route("**/damaged.jpg", (route) => route.fulfill({ body: Buffer.from(damaged) }));
+  const result = await report(page, "damaged.jpg");
+  if (!result.ok) expect(result.error).toEqual({ kind: "unreadable" });
+  expect((await compress(page, "metadata.jpg")).image.after).toMatchObject({ height: 800 });
+});
+
+test("PNG avec profil P3, WebP avec orientation EXIF", async ({ page }) => {
+  const photo = sharp(readFixture("photo-iphone-hills.jpg")).resize(800);
+  const files = {
+    "p3.png": await photo.clone().keepIccProfile().png().toBuffer(),
+    "turned.webp": await sharp(readFixture("metadata.jpg")).keepExif().webp().toBuffer(),
+  };
+  for (const [name, body] of Object.entries(files)) {
+    await page.route(`**/${name}`, (route) => route.fulfill({ body }));
+    const node = await compressInNode(new Uint8Array(body), "balanced", KEEP_RESULT);
+    if (!node.ok) throw new Error(name);
+    const { image } = await compress(page, name, "balanced", KEEP_RESULT);
+    expect(image.after, name).toMatchObject({
+      width: node.value.after.width,
+      height: node.value.after.height,
+    });
+    expect(Math.abs(image.after.size / node.value.after.size - 1), name).toBeLessThan(0.02);
+  }
+});
+
 test("un format que ce navigateur ne lit pas rend un code clair", async ({ page }, { project }) => {
+  test.skip(noNativeDecoder(), "WebKit n'a pas OffscreenCanvas sous Windows");
   for (const [file, format] of [
     ["pattern.avif", "avif"],
     ["pattern.tiff", "tiff"],
@@ -132,12 +164,13 @@ test("un format que ce navigateur ne lit pas rend un code clair", async ({ page 
   expect((await report(page, "pattern.bmp")).ok).toBe(true);
 });
 
-test("sans WebAssembly, l'encodeur du navigateur prend le relais", async ({ page, context }) => {
+test("sans WebAssembly, les codecs du navigateur prennent le relais", async ({ page, context }) => {
   let blocked = 0;
   await context.route("**/*.wasm*", (route) => {
     blocked += 1;
     return route.abort();
   });
+  test.skip(noNativeDecoder(), "WebKit n'a pas OffscreenCanvas sous Windows");
   const result = await report(page, "metadata.jpg");
   test.skip(blocked === 0, "ce navigateur ne laisse pas bloquer les requêtes d'un Worker");
   if (result.ok) {

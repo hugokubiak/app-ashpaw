@@ -62,6 +62,23 @@ export function listJpegSegments(bytes: Uint8Array): readonly JpegSegment[] {
   return segments;
 }
 
+export type PngChunk = { readonly type: string; readonly start: number; readonly end: number };
+
+/** Blocs d'un PNG, jusqu'au début des pixels. */
+export function listPngChunks(bytes: Uint8Array): readonly PngChunk[] {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const chunks: PngChunk[] = [];
+  let offset = 8;
+  while (offset + 8 <= bytes.length) {
+    const type = String.fromCharCode(...bytes.subarray(offset + 4, offset + 8));
+    if (type === "IDAT") break;
+    const end = offset + 8 + view.getUint32(offset);
+    chunks.push({ type, start: offset + 8, end });
+    offset = end + 4;
+  }
+  return chunks;
+}
+
 // ─── 5. Fonctions privées ───
 function readSize(view: DataView, format: ImageKind): Size | null {
   switch (format) {
