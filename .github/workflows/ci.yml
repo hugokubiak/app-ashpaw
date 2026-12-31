@@ -37,8 +37,6 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - name: Install FFmpeg (video tests)
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Install dependencies
         run: npm ci
       - name: Labels used everywhere are defined in labels.yml

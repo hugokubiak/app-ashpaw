@@ -13,7 +13,7 @@
 ╚═══╝       ╚═╝        ╚═══╝
 ```
 
-🗜️ Lighter images and videos, everywhere you need them. A website where you drop files and get them back small • a library that compresses images in the browser before a form sends them • a Vite plugin and a CLI that compress a project's images before it ships • and a browser extension that spots the videos on a page and saves them, lighter if you want. One engine, three modes: quality, balanced, performance. Images never leave your device.
+🗜️ Lighter images and videos, everywhere you need them. A website where you drop files and get them back small • a library that compresses images in the browser before a form sends them • a Vite plugin and a CLI that compress a project's images before it ships • and a browser extension that spots the videos on a page and saves them, lighter if you want. One engine, three modes: quality, balanced, performance. Your files never leave your device.
 
 ⚙️ Status: design done, development starting. A working prototype of the engine exists. Roadmap below.
 
@@ -25,19 +25,19 @@
 
 ### One engine, three modes
 
-Every tool reads the same presets, defined in one place. A given file in a given mode gives the same result in the browser and in Node, within 2 %.
+Every tool reads the same presets, defined in one place. A given image in a given mode gives the same result in the browser and in Node, within 2 %. Videos use the encoder of your browser, so their weight varies from one device to another.
 
-| Mode               | Images (WebP)       | Videos (H.264)              |
+| Mode               | Images (WebP)       | Videos                      |
 | ------------------ | ------------------- | --------------------------- |
-| Quality            | q 90, original size | CRF 20, original resolution |
-| Balanced (default) | q 78, original size | CRF 24, original resolution |
-| Performance        | q 60, 1920 px max   | CRF 28, 1080p max           |
+| Quality            | q 90, original size | high, original resolution   |
+| Balanced (default) | q 78, original size | medium, original resolution |
+| Performance        | q 60, 1920 px max   | low, 1080p max              |
 
 Rules that hold everywhere: never heavier than the original (the original is kept instead) • never upscaled • EXIF orientation applied • all metadata removed, GPS included • transparency kept • animated GIFs stay animated outside the browser.
 
 ### Compress
 
-Drop, pick or paste up to 50 files. Each one shows its conversion, its weight before and after, and a weight bar. Images are compressed in the browser, in a Web Worker, one at a time. Videos go to the server, which deletes them as soon as they're downloaded, 15 minutes at most. Download one by one or all in a `.zip`.
+Drop, pick or paste up to 50 files. Each one shows its conversion, its weight before and after, and a weight bar. Images are compressed in the browser, in a Web Worker, one at a time. Videos are compressed in the browser too, with its own encoder. If it can't encode a format, the page says so before starting. Download one by one or all in a `.zip`.
 
 ### Compare
 
@@ -70,30 +70,26 @@ Icon sidebar on desktop, scrollable tab bar at the bottom on phones. Tools on to
 
 ## Privacy
 
-- **Images stay on your device.** The website compresses them in the browser.
-- **Videos** go to the server, are deleted once downloaded, and after 15 minutes in any case.
+- **Images and videos stay on your device.** The website compresses them in the browser. There is no server to send them to.
 - **The extension** talks to no Ashpaw server. Downloads go straight from the site to your browser.
 - **No account, no cookie, no analytics, no tracker, no third-party request.** Fonts are served by the site itself. Settings live in your browser.
-- Server logs hold no file name, no page address, no content, and are kept 7 days.
 
 ## Structure
 
 npm workspaces monorepo, TypeScript everywhere:
 
-- `packages/core`: the engine. Pure decisions in `entity/` and `utils/` (presets, plans, FFmpeg arguments, file names, display views), no I/O. Execution in `engine/browser` (WebAssembly libwebp) and `engine/node` (sharp, FFmpeg).
+- `packages/core`: the engine. Pure decisions in `entity/` and `utils/` (presets, plans, file names, display views), no I/O. Execution in `engine/browser` (WebAssembly libwebp for images, Mediabunny and WebCodecs for videos) and `engine/node` (sharp, images only).
 - `packages/input`, `packages/vite-plugin`, `packages/cli`: thin layers that plug the engine into a form, a build or a terminal.
 - `apps/web`: the React website. Displays what the engine computed, sends user actions back, nothing more.
-- `apps/api`: the Node server (Hono). Video jobs only, with FFmpeg sandboxed and files swept after 15 minutes.
 - `apps/extension`: the browser extension (Manifest V3, one codebase for Chrome, Edge and Firefox). Collects what the page loaded and runs downloads; every decision (classifying, grouping, protected media, excluded sites) lives in the engine.
 
 ## Development
 
-Prerequisites: Node.js LTS (pinned in `.nvmrc`) • FFmpeg in the `PATH` for video tests • Docker for the server image.
+Prerequisites: Node.js LTS (pinned in `.nvmrc`).
 
 ```
 npm install
 npm run dev -w apps/web     # the website with hot reload
-npm run dev -w apps/api     # the server
 npm run dev -w apps/extension  # the extension, loaded unpacked in Chrome or Firefox
 npm run verify              # everything CI checks: style, format, typecheck, lint, tests
 npm run test:browser        # engine and website in Chromium, Firefox and WebKit
@@ -102,23 +98,21 @@ npm run test:browser        # engine and website in Chromium, Firefox and WebKit
 ## Roadmap
 
 - [ ] Foundations: monorepo, lints, CI/CD, test corpus, final name, labels and tags
-- [ ] Engine: presets, detection, Node and browser images, views, calibration, Node videos
+- [ ] Engine: presets, detection, Node and browser images, views, calibration, videos in the browser
 - [ ] Website: theme and navigation, Compress, zip, Compare, settings, updates, about, support, audit, deployment
 - [ ] Developer tools: CLI, input library, web component, Vite plugin, npm release
-- [ ] Video server: jobs, website integration, hosting
 - [ ] Browser extension: legal review, technical study, scaffold, detection, permissions, download, download and compress, excluded sites, popup, Save page, store release
 - [ ] v1.0.0: monitoring, release
-- [ ] Exploratory: AVIF, in-browser video on the website, Safari extension, English UI, installable app, share target
+- [ ] Exploratory: AVIF, ffmpeg.wasm as a fallback for videos, Safari extension, English UI, installable app, share target
 
 ## Limits
 
-- Animated GIFs lose their animation in the browser (the user is asked first). The server and the CLI keep it.
-- HEIC photos are compressed in the browser only when the browser can decode them (Safari). Elsewhere they need the server or the CLI.
+- Animated GIFs lose their animation in the browser (the user is asked first). The CLI keeps it.
+- HEIC photos are compressed in the browser only when the browser can decode them (Safari). Elsewhere they need the CLI.
 - Images above 50 megapixels are refused in the browser to protect phone memory.
-- Videos: 500 MB and 10 minutes max per file.
+- Videos: no size limit, but your browser must be able to read and encode the format. Firefox for Android has no video encoder: the extension saves videos there without making them lighter.
 - The extension only sees what a page loads: start playback if nothing shows up. DRM-protected media can't be saved.
 - No extensions on Chrome for Android or Safari: on a phone, the extension works in Firefox for Android only.
-- Save and compress in the extension handles videos up to 10 minutes; longer ones are saved as is, then compressed on the website.
 - The extension's legal footing depends on the country. It is reviewed by a lawyer before any store release.
 
 ## Workflow

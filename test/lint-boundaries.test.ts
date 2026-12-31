@@ -32,7 +32,6 @@ describe("fixtures interdites", () => {
   test.each([
     ["core-utils-node-fs.ts", "packages/core/src/utils/x.ts", IMPORTS],
     ["web-dumb-service.tsx", "apps/web/src/feature/compress/x.tsx", IMPORTS],
-    ["api-route-fetch.ts", "apps/api/src/routes/x.ts", GLOBALS],
   ])("%s", async (name, filePath, rule) => {
     expect(await rulesBroken(filePath, fixture(name))).toEqual([rule]);
   });
@@ -54,10 +53,6 @@ describe("interdit", () => {
     ["packages/core/src/engine/browser/x.ts", 'import "../node/encode-image.js";', IMPORTS],
     ["packages/core/src/engine/node/x.ts", 'import "@jsquash/webp";', IMPORTS],
     ["packages/core/src/engine/node/x.ts", 'import "../browser/decode.js";', IMPORTS],
-    ["apps/api/src/routes/x.ts", 'import "node:fs/promises";', IMPORTS],
-    ["apps/api/src/routes/x.ts", 'import "node:child_process";', IMPORTS],
-    ["apps/api/src/routes/x.ts", 'import "undici";', IMPORTS],
-    ["apps/api/src/service/x.ts", 'void fetch("x");', GLOBALS],
     ["apps/extension/src/content/x.ts", 'eval("1");', "no-eval"],
     ["apps/extension/src/content/x.ts", 'new Function("1");', "no-new-func"],
     ["apps/extension/src/content/x.ts", "export const x = (u: string) => import(u);", SYNTAX],
@@ -83,7 +78,6 @@ describe("autorisé", () => {
   test.each([
     ["packages/core/src/engine/node/x.ts", 'import "node:fs";\nimport "sharp";'],
     ["packages/core/src/engine/browser/x.ts", 'import "@jsquash/webp";'],
-    ["apps/api/src/service/x.ts", 'import "node:fs/promises";'],
     ["apps/extension/src/offscreen/x.ts", 'void import("./compress");'],
     ["apps/web/src/data/api/server.ts", 'void fetch("x");'],
     ["apps/web/src/data/api/engine.worker.ts", 'import "@ashpaw/core/browser";'],

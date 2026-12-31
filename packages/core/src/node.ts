@@ -1,3 +1,3 @@
 // Entrée Node du moteur : engine/node/.
-// TODO: exporter les encodeurs sharp et FFmpeg.
+// TODO: exporter l'encodeur sharp.
 export {};

@@ -29,11 +29,6 @@ const ENGINE_BROWSER = banImport(
   "^\\.\\.?/(.*/)?browser(/|$|\\.)",
   "engine/node ignore engine/browser.",
 );
-const UNDICI = banImport("^undici(/|$)", "Le serveur n'appelle rien à l'extérieur.");
-const DISK_AND_PROCESS = banImport(
-  "^(node:)?(fs|child_process)(/|$)",
-  "Une route n'accède ni au disque ni aux processus : passer par un service.",
-);
 const WEB_SERVICE = banImport(
   "(^|/)data/service(/|$)",
   "Seuls *-page.tsx et *-form.tsx lisent les services.",
@@ -150,19 +145,6 @@ export default defineConfig(
   {
     files: ["packages/core/src/engine/node/**/*.ts"],
     rules: imports(JSQUASH, ENGINE_BROWSER),
-  },
-
-  // Serveur
-  {
-    files: ["apps/api/src/**/*.ts"],
-    rules: {
-      ...imports(UNDICI),
-      ...bannedGlobals(["fetch"], "Le serveur n'appelle rien à l'extérieur."),
-    },
-  },
-  {
-    files: ["apps/api/src/routes/**/*.ts"],
-    rules: imports(UNDICI, DISK_AND_PROCESS),
   },
 
   // Extension
