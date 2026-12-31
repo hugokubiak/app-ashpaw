@@ -7,7 +7,10 @@ import type { ImageKind } from "../../entity/media.js";
 import type { Pixels } from "../../utils/orientation.js";
 
 // ─── 2. Fonction exportée ───
-/** `null` si le format n'a pas de décodeur ici, ou si le fichier est refusé. */
+/**
+ * Pixels tels qu'ils sont rangés, orientation EXIF non appliquée. `null` si le format n'a pas de
+ * décodeur ici, ou si le fichier est refusé.
+ */
 export async function decodeWithWasm(
   bytes: Uint8Array<ArrayBuffer>,
   format: ImageKind,
@@ -36,7 +39,7 @@ export async function decodeWithWasm(
 async function decodeJpeg(bytes: Uint8Array<ArrayBuffer>): Promise<Pixels> {
   const { default: decode, init } = await import("@jsquash/jpeg/decode.js");
   try {
-    return toImage(await decode(toBuffer(bytes), { preserveOrientation: true }));
+    return toImage(await decode(toBuffer(bytes)));
   } catch (error) {
     // libjpeg arrête son module sur une erreur : il en faut un neuf pour le fichier suivant.
     await init();

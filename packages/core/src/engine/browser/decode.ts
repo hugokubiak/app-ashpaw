@@ -70,7 +70,6 @@ async function decodeExactly(
   }
   const image = await decodeWithWasm(bytes, format);
   if (image !== null && profile !== null) convertToSrgb(image.data, profile);
-  // Le décodeur JPEG a déjà appliqué l'orientation, pas ceux du PNG et du WebP.
   return image === null ? null : applyOrientation(image, readOrientation(bytes, format));
 }
 
