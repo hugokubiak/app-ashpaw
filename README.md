@@ -37,7 +37,7 @@ Rules that hold everywhere: never heavier than the original (the original is kep
 
 ### Compress
 
-Drop, pick or paste up to 50 files. Each one shows its conversion, its weight before and after, and a weight bar. Images are compressed in the browser, in a Web Worker, one at a time. Videos are compressed in the browser too, with its own encoder. If it can't encode a format, the page says so before starting. Download one by one or all in a `.zip`.
+Drop, pick or paste up to 50 files. Each one shows its conversion, its weight before and after, and a weight bar. Images are compressed in the browser, in a Web Worker, one at a time. Videos are compressed in the browser too, with its own encoder, on desktop only. If it can't encode a format, the page says so before starting. Download one by one or all in a `.zip`.
 
 ### Compare
 
@@ -45,7 +45,7 @@ Original and result side by side, split by a slider, with synchronized zoom up t
 
 ### Save, the browser extension
 
-Open the extension on a tab and it lists the videos and sounds the page has loaded: plain files and HLS or DASH streams, one entry per media with its qualities. Save the video with sound, the sound only, or the video without sound, straight to your downloads. Or save it lighter: the engine compresses it locally first. Chrome, Edge and Firefox on desktop, Firefox on Android.
+Open the extension on a tab and it lists the videos and sounds the page has loaded: plain files and HLS or DASH streams, one entry per media with its qualities. Save the video with sound, the sound only, or the video without sound, straight to your downloads. Or save it lighter: the engine compresses it locally first. Chrome, Edge and Firefox, on desktop.
 
 - **No server.** Nothing goes through Ashpaw: no link, no media, no statistics. Streams are assembled in your browser, with nothing else to install.
 - **On demand.** The extension reads nothing until you open it on a tab, and asks for access one site at a time.
@@ -110,9 +110,9 @@ npm run test:browser        # engine and website in Chromium, Firefox and WebKit
 - Animated GIFs lose their animation in the browser (the user is asked first). The CLI keeps it.
 - HEIC photos are compressed in the browser only when the browser can decode them (Safari). Elsewhere they need the CLI.
 - Images above 50 megapixels are refused in the browser to protect phone memory.
-- Videos: no size limit, but your browser must be able to read and encode the format. Firefox for Android has no video encoder: the extension saves videos there without making them lighter.
+- Videos are for desktop. No size limit, but your browser must be able to read and encode the format.
 - The extension only sees what a page loads: start playback if nothing shows up. DRM-protected media can't be saved.
-- No extensions on Chrome for Android or Safari: on a phone, the extension works in Firefox for Android only.
+- On a phone, the website compresses images only. The extension is for desktop, and not for Safari.
 - The extension's legal footing depends on the country. It is reviewed by a lawyer before any store release.
 
 ## Workflow
