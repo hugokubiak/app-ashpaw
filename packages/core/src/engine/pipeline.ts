@@ -9,6 +9,7 @@ import type { ImageKind } from "../entity/media.js";
 import type { Mode } from "../entity/mode.js";
 import type { FileReject } from "../entity/reject.js";
 import { sniffKind } from "../utils/detect.js";
+import { listMetadata } from "../utils/exif.js";
 import { planImage, planOutput, planRoute } from "../utils/plan.js";
 import { err, ok, type Result } from "../utils/result.js";
 
@@ -41,7 +42,8 @@ export async function runImage(
     return err({ kind: "no-decoder", format: route.value.format });
   }
 
-  const opened = await engine.open(bytes, route.value.format);
+  const { format } = route.value;
+  const opened = await engine.open(bytes, format);
   if (!opened.ok) return opened;
   const { facts, encode } = opened.value;
   const plan = planImage(facts, mode, { overrides, canAnimate: engine.canAnimate });
@@ -50,12 +52,13 @@ export async function runImage(
 
   const before = { ...facts, size: bytes.length };
   const kept = planOutput(bytes.length, encoded.value.length, keepLighterOriginal);
-  if (kept === "original") return ok({ kept, bytes, before, after: before });
+  if (kept === "original") return ok({ kept, bytes, before, after: before, removedMetadata: [] });
   const after = {
     width: plan.width,
     height: plan.height,
     frames: plan.keepAnimation ? facts.frames : 1,
     size: encoded.value.length,
   };
-  return ok({ kept, bytes: encoded.value, before, after });
+  const removedMetadata = listMetadata(bytes, format);
+  return ok({ kept, bytes: encoded.value, before, after, removedMetadata });
 }

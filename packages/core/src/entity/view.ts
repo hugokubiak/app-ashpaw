@@ -1,0 +1,58 @@
+// Ce qu'un écran affiche, déjà calculé et mis en forme.
+//
+// Sections : 1. Imports · 2. Types sûrs
+
+// ─── 1. Imports ───
+import type { MetadataKind } from "./image.js";
+import type { Mode } from "./mode.js";
+import type { FileReject } from "./reject.js";
+
+// ─── 2. Types sûrs ───
+export type ViewStatus =
+  "waiting" | "running" | "done" | "kept-original" | "failed" | "unsupported";
+
+/** Poids avant et après, et leur rapport. */
+export type WeightView = {
+  /** « 10,7 Mo » */
+  readonly before: string;
+  /** « 1,3 Mo » */
+  readonly after: string;
+  /** « −88 % » */
+  readonly gain: string;
+  /** Partie pleine de la barre de poids, de 0 à 1. */
+  readonly ratio: number;
+};
+
+export type FileView = {
+  readonly id: string;
+  readonly name: string;
+  readonly mode: Mode;
+  readonly status: ViewStatus;
+  /** « PNG → WEBP », ou le format seul quand le fichier ne change pas. */
+  readonly conversion: string;
+  /** « 10,7 Mo → 1,3 Mo », ou le poids seul tant que le résultat n'existe pas. */
+  readonly weight: string;
+  /** `null` tant que le résultat n'existe pas. */
+  readonly result: FileResultView | null;
+  readonly progress: number | null;
+  /** À traduire en texte par l'écran. */
+  readonly error: FileReject | null;
+};
+
+export type FileResultView = {
+  /** Nom du fichier à télécharger, unique dans la file. */
+  readonly name: string;
+  readonly weight: WeightView;
+  /** « 4032 × 3024 » */
+  readonly dimensionsBefore: string;
+  readonly dimensionsAfter: string;
+  readonly removedMetadata: readonly MetadataKind[];
+};
+
+export type QueueView = {
+  readonly files: readonly FileView[];
+  readonly doneCount: number;
+  readonly totalCount: number;
+  /** Total des fichiers qui ont un résultat, `null` s'il n'y en a aucun. */
+  readonly total: (WeightView & { readonly saved: string }) | null;
+};

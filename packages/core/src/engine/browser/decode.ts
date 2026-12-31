@@ -13,9 +13,10 @@ import { BROWSER_IMAGE_KINDS, type ImageKind } from "../../entity/media.js";
 import type { FileReject } from "../../entity/reject.js";
 import { convertToSrgb, findIcc, parseColorProfile } from "../../utils/color-profile.js";
 import { countFrames } from "../../utils/detect.js";
+import { readOrientation } from "../../utils/exif.js";
 import { prepareImageFacts } from "../../utils/image-facts.js";
 import { isTruncated, readDeclaredSize } from "../../utils/image-header.js";
-import { applyOrientation, readOrientation, type Pixels } from "../../utils/orientation.js";
+import { applyOrientation, type Pixels } from "../../utils/orientation.js";
 import { err, ok, type Result } from "../../utils/result.js";
 import { decodeWithWasm } from "./decode-wasm.js";
 import { inflate } from "./inflate.js";
@@ -69,7 +70,6 @@ async function decodeExactly(
   }
   const image = await decodeWithWasm(bytes, format);
   if (image !== null && profile !== null) convertToSrgb(image.data, profile);
-  // Le décodeur JPEG a déjà appliqué l'orientation, pas ceux du PNG et du WebP.
   return image === null ? null : applyOrientation(image, readOrientation(bytes, format));
 }
 
