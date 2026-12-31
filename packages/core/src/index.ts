@@ -20,4 +20,5 @@ export * from "./utils/presets.js";
 export * from "./utils/resample.js";
 export * from "./utils/resize.js";
 export * from "./utils/result.js";
+export * from "./utils/strip-metadata.js";
 export * from "./utils/view.js";
