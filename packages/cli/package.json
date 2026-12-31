@@ -1,0 +1,27 @@
+{
+  "name": "@ashpaw/cli",
+  "version": "0.0.0",
+  "description": "Command line tool that compresses images.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Hugo Kubiak",
+  "engines": {
+    "node": ">=26"
+  },
+  "files": [
+    "bin",
+    "dist"
+  ],
+  "bin": {
+    "ashpaw": "bin/ashpaw.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@ashpaw/core": "0.0.0"
+  }
+}

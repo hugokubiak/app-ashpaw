@@ -1,0 +1,13 @@
+{
+  "name": "@ashpaw/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=26"
+  },
+  "dependencies": {
+    "@ashpaw/core": "0.0.0"
+  }
+}

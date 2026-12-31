@@ -1,0 +1,23 @@
+{
+  "name": "@ashpaw/input",
+  "version": "0.0.0",
+  "description": "Compresses images in the browser before a form sends them.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Hugo Kubiak",
+  "engines": {
+    "node": ">=26"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@ashpaw/core": "0.0.0"
+  }
+}

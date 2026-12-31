@@ -1,0 +1,9 @@
+# Changelog
+
+Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon le [versionnement sémantique](https://semver.org/lang/fr/). Un seul numéro de version pour tout le monorepo.
+
+## [Unreleased]
+
+### Added
+
+- Squelette du monorepo : paquets `core`, `input`, `vite-plugin` et `cli`, applications `web` et `api`, configuration TypeScript partagée.

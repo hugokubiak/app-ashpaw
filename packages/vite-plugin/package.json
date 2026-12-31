@@ -1,0 +1,23 @@
+{
+  "name": "@ashpaw/vite-plugin",
+  "version": "0.0.0",
+  "description": "Vite plugin that converts imported images to WebP at build time.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Hugo Kubiak",
+  "engines": {
+    "node": ">=26"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@ashpaw/core": "0.0.0"
+  }
+}

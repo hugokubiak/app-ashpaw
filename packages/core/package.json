@@ -1,0 +1,28 @@
+{
+  "name": "@ashpaw/core",
+  "version": "0.0.0",
+  "description": "Compression engine of Ashpaw: presets, plans and encoders for the browser and Node.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Hugo Kubiak",
+  "engines": {
+    "node": ">=26"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "default": "./dist/browser.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    }
+  }
+}
