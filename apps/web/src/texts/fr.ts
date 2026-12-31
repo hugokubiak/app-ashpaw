@@ -40,6 +40,8 @@ export const fr = {
     counts: (total: number, done: number) =>
       `${plural(total, "fichier", "fichiers")} · ${plural(done, "terminé", "terminés")}`,
     clear: "tout effacer",
+    downloadAll: "tout télécharger · .zip",
+    archiveFailed: "l'archive n'a pas pu être créée. télécharge les fichiers un par un.",
     dropTitle: "glisse tes images ici",
     dropHint: (max: number) =>
       `ou clique pour les choisir · ctrl+v marche aussi · ${String(max)} fichiers maximum`,

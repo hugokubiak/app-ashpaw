@@ -22,6 +22,26 @@
   font-size: 12.5px;
 }
 
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.onComputer {
+  display: none;
+}
+
+/* Toujours à portée du pouce, au-dessus de la barre d'onglets. */
+.onPhone {
+  position: sticky;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  display: grid;
+}
+
+.onPhone > button {
+  min-height: 48px;
+}
+
 .columns {
   display: flex;
   flex-direction: column;
@@ -45,6 +65,14 @@
 @media (width >= 840px) {
   .page {
     gap: 18px;
+  }
+
+  .onComputer {
+    display: block;
+  }
+
+  .onPhone {
+    display: none;
   }
 
   .columns {

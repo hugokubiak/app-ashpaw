@@ -7,6 +7,7 @@ import {
   DEFAULT_MODE,
   MAX_FILES,
   SNIFF_LENGTH,
+  archiveName,
   buildQueueView,
   changeMode,
   countFrames,
@@ -25,6 +26,7 @@ import {
 } from "@ashpaw/core";
 import { create } from "zustand";
 import { LOCALE, fr } from "../../texts/fr";
+import { buildArchive } from "../../utils/archive.utils";
 import { EngineStoppedError, compressImage, stopEngine } from "../api/engine";
 import { showToast } from "./toast.service";
 
@@ -145,6 +147,21 @@ export function downloadFile(id: string): void {
   );
   const blob = results.get(id);
   if (blob !== undefined && file?.result) save(blob, file.result.name);
+}
+
+/** Une archive de tous les résultats disponibles. */
+export async function downloadAll(): Promise<void> {
+  const { files } = buildQueueView(useQueueStore.getState().jobs, LOCALE);
+  const entries = files.flatMap(({ id, result }) => {
+    const blob = results.get(id);
+    return result === null || blob === undefined ? [] : [{ name: result.name, blob }];
+  });
+  if (entries.length === 0) return;
+  try {
+    save(await buildArchive(entries), archiveName(new Date()));
+  } catch {
+    showToast(fr.compress.archiveFailed);
+  }
 }
 
 // ─── 5. Fonctions privées ───

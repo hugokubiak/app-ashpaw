@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { unzipSync } from "fflate";
 
 test.use({ baseURL: "http://localhost:5311" });
 
@@ -53,6 +54,26 @@ for (const [device, viewport] of [
     });
   });
 }
+
+test("tout télécharger range chaque résultat dans l'archive", async ({ page }) => {
+  await page.goto("/compresser");
+  const photo = readFileSync(fixture("metadata.jpg"));
+  await page.getByLabel("choisir des fichiers").setInputFiles([
+    { name: "été.jpg", mimeType: "image/jpeg", buffer: photo },
+    { name: "été.jpeg", mimeType: "image/jpeg", buffer: photo },
+  ]);
+  await choose(page, "already-small.webp", "truncated.jpg");
+  await expect(row(page, "truncated.jpg")).toContainText("abîmé");
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("button", { name: "tout télécharger" }).click();
+  const download = await downloading;
+  expect(download.suggestedFilename()).toMatch(/^ashpaw-\d{4}-\d{2}-\d{2}\.zip$/);
+  const files = unzipSync(new Uint8Array(readFileSync(await download.path())));
+  expect(Object.keys(files)).toEqual(["été.webp", "été-2.webp", "already-small.webp"]);
+  for (const content of Object.values(files)) {
+    expect(Buffer.from(content.subarray(8, 12)).toString()).toBe("WEBP");
+  }
+});
 
 test("aucune image ne quitte l'appareil", async ({ page }) => {
   await page.goto("/compresser", { waitUntil: "networkidle" });
