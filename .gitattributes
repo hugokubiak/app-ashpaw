@@ -4,3 +4,12 @@
 *.jpg binary
 *.webp binary
 *.mp4 binary
+*.gif binary
+*.heic binary
+*.avif binary
+*.tiff binary
+*.bmp binary
+*.mov binary
+*.webm binary
+*.mkv binary
+*.avi binary

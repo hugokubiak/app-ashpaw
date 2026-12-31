@@ -1,0 +1,298 @@
+{
+  "files": [
+    {
+      "file": "photo-iphone-sky.jpg",
+      "kind": "jpeg",
+      "origin": "photo",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "Ouest Cameroun2",
+      "author": "ArnoBOUJIKA",
+      "source": "https://commons.wikimedia.org/wiki/File:Ouest_Cameroun2.jpg",
+      "device": "iPhone 11 Pro Max",
+      "changes": "métadonnées retirées, sauf l'orientation et le profil de couleur",
+      "tests": [
+        "photo de 12 Mpx",
+        "profil Display P3 à convertir en sRGB",
+        "ciel en dégradé"
+      ]
+    },
+    {
+      "file": "photo-iphone-hills.jpg",
+      "kind": "jpeg",
+      "origin": "photo",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "La verdure des hautes montagnes de l’ouest",
+      "author": "ArnoBOUJIKA",
+      "source": "https://commons.wikimedia.org/wiki/File:La_verdure_des_hautes_montagnes_de_l%E2%80%99ouest.jpg",
+      "device": "iPhone 11 Pro Max",
+      "changes": "métadonnées retirées, sauf l'orientation et le profil de couleur",
+      "tests": [
+        "photo de 12 Mpx",
+        "profil Display P3 à convertir en sRGB",
+        "feuillage détaillé"
+      ]
+    },
+    {
+      "file": "photo-iphone-fog.jpg",
+      "kind": "jpeg",
+      "origin": "photo",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "Forenmoos-Weide-Nebel",
+      "author": "Marco Majoleth",
+      "source": "https://commons.wikimedia.org/wiki/File:Forenmoos-Weide-Nebel.JPG",
+      "device": "iPhone 4",
+      "changes": "métadonnées retirées, sauf l'orientation et le profil de couleur",
+      "tests": [
+        "faible lumière, bruit du capteur"
+      ]
+    },
+    {
+      "file": "photo-samsung-portrait.jpg",
+      "kind": "jpeg",
+      "origin": "photo",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "20200804 104152 Urząd Miasta Bielsk Podlaski",
+      "author": "Rakoon",
+      "source": "https://commons.wikimedia.org/wiki/File:20200804_104152_Urz%C4%85d_Miasta_Bielsk_Podlaski.jpg",
+      "device": "SM-A720F",
+      "changes": "recadrée pour retirer une passante, réencodée en JPEG, métadonnées retirées, sauf l'orientation et le profil de couleur",
+      "tests": [
+        "photo en portrait, tournée par l'orientation EXIF 6",
+        "beaucoup de détails"
+      ]
+    },
+    {
+      "file": "photo-iphone-hills.heic",
+      "kind": "heic",
+      "origin": "photo",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "La verdure des hautes montagnes de l’ouest",
+      "author": "ArnoBOUJIKA",
+      "source": "https://commons.wikimedia.org/wiki/File:La_verdure_des_hautes_montagnes_de_l%E2%80%99ouest.jpg",
+      "device": "iPhone 11 Pro Max",
+      "changes": "réduite de moitié et convertie en HEIC avec pillow-heif, ce n'est pas un HEIC produit par un téléphone, métadonnées retirées, sauf l'orientation et le profil de couleur",
+      "tests": [
+        "HEIC, à refuser proprement là où il n'est pas décodable"
+      ]
+    },
+    {
+      "file": "already-small.webp",
+      "kind": "webp",
+      "origin": "photo",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "La verdure des hautes montagnes de l’ouest",
+      "author": "ArnoBOUJIKA",
+      "source": "https://commons.wikimedia.org/wiki/File:La_verdure_des_hautes_montagnes_de_l%E2%80%99ouest.jpg",
+      "device": "iPhone 11 Pro Max",
+      "changes": "réduite à 1600 px et convertie en WebP de qualité 15, métadonnées retirées, sauf l'orientation et le profil de couleur",
+      "tests": [
+        "déjà très compressée, l'original doit être conservé"
+      ]
+    },
+    {
+      "file": "screenshot.png",
+      "kind": "png",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "capture d'écran, petits caractères nets"
+      ]
+    },
+    {
+      "file": "transparent.png",
+      "kind": "png",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "transparence partielle à conserver"
+      ]
+    },
+    {
+      "file": "pattern.avif",
+      "kind": "avif",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "AVIF en entrée"
+      ]
+    },
+    {
+      "file": "pattern.tiff",
+      "kind": "tiff",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "TIFF en entrée"
+      ]
+    },
+    {
+      "file": "pattern.bmp",
+      "kind": "bmp",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "BMP en entrée"
+      ]
+    },
+    {
+      "file": "still.gif",
+      "kind": "gif",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "GIF d'une seule image"
+      ]
+    },
+    {
+      "file": "animated.gif",
+      "kind": "gif",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "GIF animé de 12 images"
+      ]
+    },
+    {
+      "file": "vector.svg",
+      "kind": "svg",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "SVG, à refuser"
+      ]
+    },
+    {
+      "file": "huge.jpg",
+      "kind": "jpeg",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "54 Mpx, au-dessus de la limite du navigateur"
+      ]
+    },
+    {
+      "file": "metadata.jpg",
+      "kind": "jpeg",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "métadonnées inventées à supprimer (position GPS dans l'océan, appareil, propriétaire, date)",
+        "orientation EXIF 6"
+      ]
+    },
+    {
+      "file": "truncated.jpg",
+      "kind": "jpeg",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "JPEG coupé au tiers"
+      ]
+    },
+    {
+      "file": "png-named-as.jpg",
+      "kind": "png",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "PNG dont l'extension ment"
+      ]
+    },
+    {
+      "file": "bomb.png",
+      "kind": "png",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "PNG piégé, déclare 60000 x 60000 pixels"
+      ]
+    },
+    {
+      "file": "empty.jpg",
+      "kind": "empty",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "fichier vide"
+      ]
+    },
+    {
+      "file": "landscape.mp4",
+      "kind": "mp4",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "vidéo horizontale 720p, H.264 et AAC"
+      ]
+    },
+    {
+      "file": "vertical-4k.mp4",
+      "kind": "mp4",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "vidéo verticale 4K, stockée à l'horizontale avec une rotation"
+      ]
+    },
+    {
+      "file": "silent.mp4",
+      "kind": "mp4",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "vidéo sans piste son"
+      ]
+    },
+    {
+      "file": "hevc.mov",
+      "kind": "mov",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "MOV en H.265, pas décodable partout"
+      ]
+    },
+    {
+      "file": "landscape.webm",
+      "kind": "webm",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "VP9 et Opus"
+      ]
+    },
+    {
+      "file": "landscape.mkv",
+      "kind": "mkv",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "MKV, H.264 et AAC"
+      ]
+    },
+    {
+      "file": "landscape.avi",
+      "kind": "avi",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "AVI, MPEG-4 et MP3"
+      ]
+    },
+    {
+      "file": "truncated.mp4",
+      "kind": "mp4",
+      "origin": "generated",
+      "license": "MIT",
+      "tests": [
+        "MP4 coupé à la moitié"
+      ]
+    }
+  ]
+}
