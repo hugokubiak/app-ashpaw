@@ -43,6 +43,10 @@ test("le dernier mode et le dernier écran sont retrouvés", async ({ page }) =>
   await expect(chosen(page, "mode de compression", "performance")).toBeChecked();
   await page.goto("/a-propos");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("à propos");
+  // Le test va plus vite qu'une personne : il attend que l'écran soit mémorisé.
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem("ashpaw:preferences")))
+    .toContain("/a-propos");
   await page.goto("/");
   await expect(page).toHaveURL("/a-propos");
 });
