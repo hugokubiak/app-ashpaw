@@ -5,6 +5,8 @@ import { compressImage as compressInNode } from "../../../src/node";
 import { readFixture } from "../../corpus";
 import type { Report } from "./harness/main";
 
+test.use({ baseURL: "http://localhost:5310" });
+
 const report = (
   page: Page,
   file: string,

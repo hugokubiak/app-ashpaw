@@ -14,6 +14,7 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon 
 - Moteur : vues prêtes à afficher (poids, gains, conversions, totaux) et noms des fichiers produits.
 - `npm run measure` : poids, temps et qualité de chaque mode sur le corpus, avec une page de comparaison.
 - Moteur : une image rendue telle quelle est nettoyée de ses informations personnelles, sans perte de qualité.
+- Site : navigation entre les six écrans, sur ordinateur et sur téléphone, thèmes clair et sombre.
 - Labels automatiques sur les PR (type, portée, taille), titre des PR vérifié, modèles d'issues.
 
 ### Removed

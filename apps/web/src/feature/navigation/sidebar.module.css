@@ -1,0 +1,31 @@
+.sidebar {
+  display: none;
+}
+
+@media (width >= 840px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    flex: 0 0 var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100dvh;
+    padding: 4px;
+    overflow-y: auto;
+    background: var(--bg-sidebar);
+    box-shadow: 1px 0 0 var(--stroke);
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  height: 64px;
+}

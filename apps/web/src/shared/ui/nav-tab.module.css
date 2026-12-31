@@ -1,0 +1,32 @@
+/* Commun à la barre latérale et à la barre d'onglets. */
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border-radius: var(--radius-control);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.tab:hover {
+  background: var(--bg-surface-2);
+}
+
+.tab[aria-current="page"] {
+  background: var(--text);
+  color: var(--text-inverted);
+}
+
+.sidebar {
+  padding: 12px 3px;
+  font-size: 11px;
+}
+
+.tabBar {
+  flex: 0 0 74px;
+  /* Sans cela, une police de secours plus large élargit les onglets. */
+  min-width: 0;
+  padding: 8px 2px;
+  font-size: 10.5px;
+}

@@ -1,0 +1,35 @@
+/* Piste et partie pleine, communes à la jauge et à la barre de poids. */
+.track {
+  position: relative;
+  flex: 1;
+  display: block;
+  min-width: 40px;
+  height: 6px;
+  border-radius: 4px;
+  background: var(--bg-surface-2);
+  overflow: hidden;
+}
+
+.track::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--ratio) * 100%);
+  border-radius: inherit;
+  background: var(--text);
+}
+
+.large {
+  height: 8px;
+}
+
+.unknown::before {
+  background: var(--bg-surface-3);
+  animation: slide 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes slide {
+  to {
+    translate: 163%;
+  }
+}

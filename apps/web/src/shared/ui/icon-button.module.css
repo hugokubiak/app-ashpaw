@@ -1,0 +1,25 @@
+.button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--radius-small);
+  background: var(--bg-surface-2);
+}
+
+.button:hover {
+  background: var(--bg-surface-3);
+}
+
+.quiet {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+@media (width >= 840px) {
+  .button {
+    width: 36px;
+    height: 36px;
+  }
+}

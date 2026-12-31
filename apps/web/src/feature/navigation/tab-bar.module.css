@@ -1,0 +1,29 @@
+.bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+  background: var(--bg-sidebar);
+  box-shadow: 0 -1px 0 var(--stroke);
+}
+
+.logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0 8px;
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+@media (width >= 840px) {
+  .bar {
+    display: none;
+  }
+}
