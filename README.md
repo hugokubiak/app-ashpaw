@@ -1,5 +1,7 @@
 # Ashpaw
 
+[![ci](https://github.com/hugokubiak/app-ashpaw/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hugokubiak/app-ashpaw/actions/workflows/ci.yml)
+
 ```
 ████╗       ██╗        ████╗
 ╚═████╗     ██║      ████╔═╝
