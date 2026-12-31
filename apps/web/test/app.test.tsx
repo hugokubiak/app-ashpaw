@@ -1,8 +1,11 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test } from "vitest";
 import { App } from "../src/app";
-import { SCREENS } from "../src/feature/navigation/screens";
+import { resetAll } from "../src/data/service/queue.service";
+import { SCREENS } from "../src/data/entity/screens";
+
+beforeEach(resetAll);
 
 const show = (path: string) =>
   render(
@@ -11,8 +14,12 @@ const show = (path: string) =>
     </MemoryRouter>,
   );
 
+/** Onglets actifs de la barre latérale et de la barre d'onglets. */
 const currentLabels = (): (string | null)[] =>
-  screen.getAllByRole("link", { current: "page" }).map((link) => link.textContent);
+  screen
+    .getAllByRole("navigation", { name: "écrans" })
+    .flatMap((bar) => within(bar).getAllByRole("link", { current: "page" }))
+    .map((link) => link.textContent);
 
 describe("navigation", () => {
   test.each(SCREENS.map(({ path, label }) => [path, label] as const))(
@@ -29,6 +36,13 @@ describe("navigation", () => {
   test.each(["/", "/page-inconnue"])("%s mène à compresser", (path) => {
     show(path);
     expect(currentLabels()).toEqual(["compresser", "compresser"]);
+  });
+
+  test("le site rouvre le dernier écran", () => {
+    const { unmount } = show("/a-propos");
+    unmount();
+    show("/");
+    expect(currentLabels()).toEqual(["à propos", "à propos"]);
   });
 
   test("un clic change d'écran", () => {

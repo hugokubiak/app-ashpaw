@@ -72,9 +72,10 @@ test("Switcher montre le choix actif et rend le nouveau", () => {
 
 test("Toggle rend son nouvel état", () => {
   const onChange = vi.fn();
-  render(<Toggle label="garder l'original" isOn onChange={onChange} />);
+  render(<Toggle label="garder l'original" hint="plus léger" isOn onChange={onChange} />);
   fireEvent.click(screen.getByRole("switch", { name: "garder l'original" }));
   expect(onChange).toHaveBeenCalledWith(false);
+  expect(screen.getByText("plus léger")).toBeDefined();
 });
 
 test("Field signale une erreur", () => {

@@ -4,7 +4,6 @@
 
 // ─── 1. Imports ───
 import {
-  DEFAULT_MODE,
   MAX_FILES,
   MODES,
   SNIFF_LENGTH,
@@ -35,6 +34,8 @@ import { create } from "zustand";
 import { LOCALE, fr } from "../../texts/fr";
 import { buildArchive } from "../../utils/archive.utils";
 import { EngineStoppedError, compressImage, stopEngine } from "../api/engine";
+import { readPreferences, rememberMode, resetPreferences } from "./preferences.service";
+import { changeSettings, readSettings, resetSettings } from "./settings.service";
 import { showToast } from "./toast.service";
 
 // ─── 2. État privé ───
@@ -51,8 +52,13 @@ type QueueState = {
 
 export type Preview = { readonly before: string; readonly after: string };
 
+/** Le dernier mode choisi, sinon celui des réglages. */
+function initialMode(): Mode {
+  return readPreferences().mode ?? readSettings().mode;
+}
+
 const useQueueStore = create<QueueState>()(() => ({
-  mode: DEFAULT_MODE,
+  mode: initialMode(),
   jobs: [],
   animations: [],
   previews: {},
@@ -130,18 +136,19 @@ export async function addFiles(files: readonly File[]): Promise<void> {
   const accepted = inspected.slice(0, room);
   if (accepted.length < inspected.length) showToast(fr.compress.tooManyFiles(MAX_FILES));
 
+  const mustAsk = readSettings().animations === "ask";
   const added = accepted.map(({ file, kind, isAnimated }) => {
     lastId += 1;
     const id = String(lastId);
     sources.set(id, file);
-    return { job: createJob({ id, name: file.name, size: file.size, kind }, mode), isAnimated };
+    return {
+      job: createJob({ id, name: file.name, size: file.size, kind }, mode),
+      isHeld: isAnimated && mustAsk,
+    };
   });
   useQueueStore.setState((state) => ({
-    jobs: [...state.jobs, ...added.filter((item) => !item.isAnimated).map(({ job }) => job)],
-    animations: [
-      ...state.animations,
-      ...added.filter((item) => item.isAnimated).map(({ job }) => job),
-    ],
+    jobs: [...state.jobs, ...added.filter((item) => !item.isHeld).map(({ job }) => job)],
+    animations: [...state.animations, ...added.filter((item) => item.isHeld).map(({ job }) => job)],
   }));
   void runQueue();
 }
@@ -174,6 +181,25 @@ export function clearAll(): void {
 }
 
 export function chooseMode(mode: Mode): void {
+  rememberMode(mode);
+  applyMode(mode);
+}
+
+/** Change le mode par défaut, et oublie le dernier choix pour que ce réglage se voie. */
+export function setDefaultMode(mode: Mode): void {
+  changeSettings({ mode });
+  rememberMode(null);
+  applyMode(mode);
+}
+
+/** Remet les réglages et les préférences par défaut. Les fichiers restent dans la file. */
+export function resetAll(): void {
+  resetSettings();
+  resetPreferences();
+  applyMode(initialMode());
+}
+
+function applyMode(mode: Mode): void {
   useQueueStore.setState((state) => ({
     mode,
     jobs: state.jobs.map((job) => changeMode(job, mode)),
@@ -274,7 +300,8 @@ async function compress(job: FileJob, mode: Mode) {
   if (file === undefined) return null;
   const bytes = await readBytes(file);
   if (!sources.has(job.id)) return null;
-  const result = await compressImage(bytes, mode);
+  const { keepLighterOriginal } = readSettings();
+  const result = await compressImage(bytes, mode, { keepLighterOriginal });
   return sources.has(job.id) ? { result, job: finishJob(job, result) } : null;
 }
 

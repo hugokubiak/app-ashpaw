@@ -14,7 +14,7 @@ for (const [device, viewport] of [
     test("une seule barre, et chaque onglet ouvre son écran", async ({ page }) => {
       await page.goto("/");
       await expect(page).toHaveURL("/compresser");
-      const navigation = page.getByRole("navigation");
+      const navigation = page.getByRole("navigation", { name: "écrans" });
       await expect(navigation).toHaveCount(1);
       for (const label of LABELS) {
         const tab = navigation.getByRole("link", { name: label });

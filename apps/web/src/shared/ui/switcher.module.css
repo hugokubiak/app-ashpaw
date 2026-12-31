@@ -15,6 +15,7 @@
   height: 44px;
   border-radius: var(--radius-segment);
   font-size: 13.5px;
+  text-align: center;
   cursor: pointer;
 }
 

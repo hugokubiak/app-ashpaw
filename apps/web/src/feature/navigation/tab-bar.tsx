@@ -1,7 +1,7 @@
 import { Logo } from "../../shared/ui/logo";
 import { TabBarItem } from "../../shared/ui/tab-bar-item";
 import { fr } from "../../texts/fr";
-import { SCREENS } from "./screens";
+import { SCREENS } from "../../data/entity/screens";
 import styles from "./tab-bar.module.css";
 
 /** Navigation sur téléphone. */

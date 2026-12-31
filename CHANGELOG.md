@@ -17,6 +17,7 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon 
 - Site : navigation entre les six écrans, sur ordinateur et sur téléphone, thèmes clair et sombre.
 - Site : écran Compresser. Déposer, choisir ou coller des images, suivre chaque fichier, voir le gain, télécharger une image ou toutes dans un `.zip`.
 - Site : comparaison avant et après, avec curseur, zoom et essai des autres modes sur une seule image.
+- Site : réglages (thème, mode par défaut, originaux, GIF animés), gardés dans le navigateur avec le dernier mode et le dernier écran.
 - Labels automatiques sur les PR (type, portée, taille), titre des PR vérifié, modèles d'issues.
 
 ### Removed

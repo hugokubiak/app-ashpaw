@@ -44,6 +44,14 @@ const PATHS = {
       <path d="M12 7.5v5.5M12 16v.5" />
     </>
   ),
+  appearance: (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 4v16" />
+    </>
+  ),
+  shield: <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" />,
+  reset: <path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4" />,
   image: (
     <>
       <rect x="3.5" y="4.5" width="17" height="15" rx="2" />

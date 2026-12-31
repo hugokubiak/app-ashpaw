@@ -22,11 +22,16 @@ import {
   recompressAll,
   openComparison,
   removeFile,
+  resetAll,
+  setDefaultMode,
   useAnimationNames,
   useComparison,
+  useMode,
   useOutdatedCount,
   useQueueView,
 } from "../../src/data/service/queue.service";
+import { readPreferences } from "../../src/data/service/preferences.service";
+import { changeSettings } from "../../src/data/service/settings.service";
 import { useToasts } from "../../src/data/service/toast.service";
 
 type Answer = Result<CompressedImage, FileReject>;
@@ -94,7 +99,7 @@ beforeEach(async () => {
   vi.mocked(engine.compressImage).mockReset().mockResolvedValue(lighter());
   act(() => {
     clearAll();
-    chooseMode("balanced");
+    resetAll();
   });
   // Laisse la file du test précédent s'arrêter.
   await new Promise((resolve) => setTimeout(resolve));
@@ -305,6 +310,44 @@ describe("comparaison", () => {
     });
     expect(comparison.current).toBeNull();
     expect(revoke.mock.calls.flat()).toEqual([preview?.before, preview?.after]);
+  });
+});
+
+describe("réglages", () => {
+  test("les GIF animés peuvent passer sans question", async () => {
+    const view = queue();
+    changeSettings({ animations: "always" });
+    await act(() => addFiles([animatedGif("chat.gif")]));
+    await waitFor(() => {
+      expect(statuses(view)).toEqual(["chat.gif done"]);
+    });
+  });
+
+  test("garder l'original est transmis au moteur", async () => {
+    await act(() => addFiles([png("a.png")]));
+    changeSettings({ keepLighterOriginal: false });
+    await act(() => addFiles([png("b.png")]));
+    await waitFor(() => {
+      expect(vi.mocked(engine.compressImage).mock.calls.map(([, , options]) => options)).toEqual([
+        { keepLighterOriginal: true },
+        { keepLighterOriginal: false },
+      ]);
+    });
+  });
+
+  test("le dernier mode choisi est gardé, un nouveau mode par défaut le remplace", () => {
+    const mode = renderHook(() => useMode()).result;
+    act(() => {
+      chooseMode("quality");
+    });
+    expect(readPreferences().mode).toBe("quality");
+    act(() => {
+      setDefaultMode("performance");
+    });
+    expect(mode.current).toBe("performance");
+    expect(readPreferences().mode).toBeNull();
+    act(resetAll);
+    expect(mode.current).toBe("balanced");
   });
 });
 
