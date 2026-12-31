@@ -1,6 +1,12 @@
 // Page de test : envoie un fichier du corpus au moteur, dans un vrai Worker.
-import type { EngineRequest, EngineResponse } from "../../../../src/browser";
-import type { CompressedImage, FileReject, ImageOptions, Mode } from "../../../../src/index";
+import type {
+  CompressedImage,
+  EngineRequest,
+  EngineResponse,
+  FileReject,
+  ImageOptions,
+  Mode,
+} from "../../../../src/index";
 
 export type Report =
   | { ok: true; image: Omit<CompressedImage, "bytes">; base64: string; milliseconds: number }

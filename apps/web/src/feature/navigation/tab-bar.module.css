@@ -9,10 +9,10 @@
 }
 
 .logo {
-  flex: none;
+  /* Largeur fixe : elle ne doit pas changer quand la police arrive. */
+  flex: 0 0 50px;
   display: grid;
   place-items: center;
-  padding: 0 8px;
 }
 
 .tabs {

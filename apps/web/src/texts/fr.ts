@@ -12,5 +12,9 @@ export const fr = {
     updates: "nouveautés",
     about: "à propos",
   },
+  compress: {
+    tooManyFiles: (max: number) =>
+      `${String(max)} fichiers maximum. les autres n'ont pas été ajoutés.`,
+  },
   placeholder: "cet écran arrive bientôt.",
 } as const;

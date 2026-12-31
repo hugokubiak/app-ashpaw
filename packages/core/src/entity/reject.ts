@@ -19,6 +19,8 @@ export type FileReject =
   | { readonly kind: "no-encoder"; readonly output: ImageOutput | VideoOutput }
   /** Format connu, mais fichier vide, tronqué ou corrompu. */
   | { readonly kind: "unreadable" }
+  /** Le moteur s'est arrêté pendant ce fichier, souvent par manque de mémoire. */
+  | { readonly kind: "crashed" }
   | { readonly kind: "too-large"; readonly megapixels: number; readonly max: number };
 
 /** Une surcharge de preset a une valeur impossible. */

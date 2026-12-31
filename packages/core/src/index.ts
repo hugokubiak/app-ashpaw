@@ -1,4 +1,5 @@
 // Entrée pure du moteur : entity/ et utils/, sans entrée-sortie.
+export * from "./entity/engine.js";
 export * from "./entity/image.js";
 export * from "./entity/job.js";
 export * from "./entity/limits.js";
@@ -14,6 +15,7 @@ export * from "./utils/filename.js";
 export * from "./utils/format.js";
 export * from "./utils/image-facts.js";
 export * from "./utils/image-header.js";
+export * from "./utils/job.js";
 export * from "./utils/orientation.js";
 export * from "./utils/plan.js";
 export * from "./utils/presets.js";
