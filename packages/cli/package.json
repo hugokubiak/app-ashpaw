@@ -10,7 +10,8 @@
   },
   "files": [
     "bin",
-    "dist"
+    "dist",
+    "src"
   ],
   "bin": {
     "ashpaw": "bin/ashpaw.js"

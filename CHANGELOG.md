@@ -9,3 +9,4 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon 
 - Squelette du monorepo : paquets `core`, `input`, `vite-plugin` et `cli`, applications `web` et `api`, configuration TypeScript partagée.
 - Lint, formatage, tests et script `npm run verify`, avec les frontières d'architecture vérifiées par ESLint.
 - Intégration continue sur chaque PR : style, vérification complète et tests navigateur. Mises à jour hebdomadaires des dépendances.
+- Un tag `v*` vérifie le dépôt et crée une release en brouillon. `npm run bump <version>` change la version de tout le monorepo.
