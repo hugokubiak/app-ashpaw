@@ -33,8 +33,13 @@ export type FileJob = {
   readonly name: string;
   readonly size: number;
   readonly mode: Mode;
+  /** Mode choisi pour ce fichier seul, depuis la comparaison. */
+  readonly hasOwnMode: boolean;
   /** `null` si le contenu n'a pas été reconnu. */
   readonly format: MediaKind | null;
   readonly output: ImageOutput | VideoOutput;
   readonly status: JobStatus;
 };
+
+/** Résultats de la même image dans d'autres modes. `failed` : la compression a échoué. */
+export type Trials = Readonly<Partial<Record<Mode, JobOutcome | "failed">>>;

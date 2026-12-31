@@ -4,7 +4,8 @@ import styles from "./switcher.module.css";
 type SwitcherProps<T extends string> = {
   readonly label: string;
   readonly options: readonly { readonly value: T; readonly label: string }[];
-  readonly value: T;
+  /** `null` quand aucun choix ne correspond à l'état actuel. */
+  readonly value: T | null;
   readonly onChange: (value: T) => void;
 };
 

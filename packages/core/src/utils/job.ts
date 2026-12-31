@@ -5,7 +5,7 @@
 
 // ─── 1. Imports ───
 import type { CompressedImage } from "../entity/image.js";
-import type { FileJob } from "../entity/job.js";
+import type { FileJob, JobOutcome } from "../entity/job.js";
 import { DEFAULT_VIDEO_OUTPUT, type MediaKind } from "../entity/media.js";
 import type { Mode } from "../entity/mode.js";
 import type { FileReject } from "../entity/reject.js";
@@ -22,7 +22,7 @@ export type NewFile = {
 
 /** Un format jamais pris en charge est refusé dès le dépôt, sans attendre son tour. */
 export function createJob({ id, name, size, kind }: NewFile, mode: Mode): FileJob {
-  const job = { id, name, size, mode, format: kind.ok ? kind.value : null };
+  const job = { id, name, size, mode, hasOwnMode: false, format: kind.ok ? kind.value : null };
   const route = kind.ok ? planRoute(kind.value) : kind;
   if (!route.ok) return { ...job, output: "webp", status: { kind: "failed", error: route.error } };
   if (route.value.media === "video") {
@@ -45,15 +45,27 @@ export function finishJob(job: FileJob, result: Result<CompressedImage, FileReje
 }
 
 /** Un fichier en attente suit le nouveau mode. Un fichier terminé attend une demande. */
-export const changeMode = (job: FileJob, mode: Mode): FileJob =>
-  job.status.kind === "waiting" ? { ...job, mode } : job;
+export const changeMode = (job: FileJob, mode: Mode): FileJob => ({
+  ...job,
+  mode: job.status.kind === "waiting" ? mode : job.mode,
+  hasOwnMode: false,
+});
 
-/** Terminé dans un autre mode que celui choisi maintenant. */
+/** Terminé dans un autre mode que celui choisi maintenant, sans que ce soit voulu. */
 export const isOutdated = (job: FileJob, mode: Mode): boolean =>
-  job.status.kind === "finished" && job.mode !== mode;
+  job.status.kind === "finished" && job.mode !== mode && !job.hasOwnMode;
 
 export const restartJob = (job: FileJob, mode: Mode): FileJob => ({
   ...job,
   mode,
+  hasOwnMode: false,
   status: { kind: "waiting" },
+});
+
+/** Remplace le résultat d'un seul fichier par celui d'un autre mode. */
+export const applyTrial = (job: FileJob, mode: Mode, outcome: JobOutcome): FileJob => ({
+  ...job,
+  mode,
+  hasOwnMode: true,
+  status: { kind: "finished", outcome },
 });

@@ -1,5 +1,6 @@
 import { buildQueueView, createJob, finishJob, ok, type FileJob } from "@ashpaw/core";
 import { createEvent, fireEvent, render, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, test, vi } from "vitest";
 import { AnimationDialog } from "../../src/feature/compress/animation-dialog";
 import { DropZone } from "../../src/feature/compress/drop-zone";
@@ -34,7 +35,10 @@ describe("FileList", () => {
   test("chaque état a son texte et son action", () => {
     const onDownload = vi.fn();
     const onRemove = vi.fn();
-    render(<FileList queue={queue} onDownload={onDownload} onRemove={onRemove} />);
+    render(<FileList queue={queue} onDownload={onDownload} onRemove={onRemove} />, {
+      wrapper: MemoryRouter,
+    });
+    expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(["photo.png"]);
     const [first, second, third] = screen.getAllByRole("listitem");
     if (!first || !second || !third) throw new Error("lignes absentes");
 

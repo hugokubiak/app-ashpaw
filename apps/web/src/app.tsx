@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import styles from "./app.module.css";
 import { dismissToast, useToasts } from "./data/service/toast.service";
+import { ComparePage } from "./feature/compare/compare-page";
 import { CompressPage } from "./feature/compress/compress-page";
 import { HOME, SCREENS } from "./feature/navigation/screens";
 import { Sidebar } from "./feature/navigation/sidebar";
@@ -31,6 +32,7 @@ export function App() {
       <Sidebar />
       <main className={styles["main"]}>
         <Routes>
+          <Route path={`${HOME}/:id`} element={<ComparePage />} />
           {SCREENS.map(({ path, label }) => (
             <Route
               key={path}

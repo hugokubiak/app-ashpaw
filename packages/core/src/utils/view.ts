@@ -4,12 +4,15 @@
 // · 4. Fonctions exportées · 5. Fonctions privées
 
 // ─── 1. Imports ───
-import type { FileJob, JobOutcome, JobStatus } from "../entity/job.js";
+import type { FileJob, JobOutcome, JobStatus, Trials } from "../entity/job.js";
 import type { MediaKind } from "../entity/media.js";
+import { MODES, type Mode } from "../entity/mode.js";
 import type { FileReject } from "../entity/reject.js";
 import type {
+  ComparisonView,
   FileResultView,
   FileView,
+  ModeChoiceView,
   QueueView,
   TowerView,
   ViewStatus,
@@ -77,7 +80,48 @@ export function buildFileView(
   };
 }
 
+/** Comparaison d'un fichier terminé. `null` si ce fichier n'a pas de résultat. */
+export function buildComparisonView(
+  jobs: readonly FileJob[],
+  id: string,
+  trials: Trials,
+  locale: string,
+): ComparisonView | null {
+  const finished = buildQueueView(jobs, locale).files.filter(({ result }) => result !== null);
+  const index = finished.findIndex((file) => file.id === id);
+  const file = finished[index];
+  const job = jobs.find((candidate) => candidate.id === id);
+  if (job === undefined || !file?.result) return null;
+  return {
+    file,
+    result: file.result,
+    choices: MODES.map((mode) => buildModeChoice(job, mode, trials, locale)),
+    position: index + 1,
+    count: finished.length,
+    previousId: finished[index - 1]?.id ?? null,
+    nextId: finished[index + 1]?.id ?? null,
+  };
+}
+
 // ─── 5. Fonctions privées ───
+function buildModeChoice(
+  { mode: current, size, status }: FileJob,
+  mode: Mode,
+  trials: Trials,
+  locale: string,
+): ModeChoiceView {
+  const isCurrent = mode === current && status.kind === "finished";
+  const outcome = isCurrent ? status.outcome : trials[mode];
+  if (outcome === undefined) return { mode, status: "pending", weight: null, gain: null };
+  if (outcome === "failed") return { mode, status: "failed", weight: null, gain: null };
+  return {
+    mode,
+    status: isCurrent ? "current" : "ready",
+    weight: formatBytes(outcome.size, locale),
+    gain: formatGain(size, outcome.size, locale),
+  };
+}
+
 function buildTowers(jobs: readonly FileJob[]): readonly TowerView[] {
   const shown = jobs.filter(({ status }) => status.kind !== "failed");
   const heaviest = new Set(shown.toSorted((a, b) => b.size - a.size).slice(0, MAX_TOWERS));

@@ -67,3 +67,23 @@ export type QueueView = {
   /** Les fichiers les plus lourds, dans l'ordre de la file. */
   readonly towers: readonly TowerView[];
 };
+
+/** Un des trois modes, pour une seule image. */
+export type ModeChoiceView = {
+  readonly mode: Mode;
+  readonly status: "current" | "ready" | "pending" | "failed";
+  /** `null` tant que le poids n'est pas connu. */
+  readonly weight: string | null;
+  readonly gain: string | null;
+};
+
+export type ComparisonView = {
+  readonly file: FileView;
+  readonly result: FileResultView;
+  readonly choices: readonly ModeChoiceView[];
+  /** Place parmi les fichiers comparables, à partir de 1. */
+  readonly position: number;
+  readonly count: number;
+  readonly previousId: string | null;
+  readonly nextId: string | null;
+};
