@@ -21,13 +21,13 @@ for (const [device, viewport] of [
         await tab.click();
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(label);
         await expect(tab).toHaveAttribute("aria-current", "page");
-        await expect(tab).toBeInViewport({ ratio: 0.9 });
+        await expect(tab).toBeInViewport({ ratio: 0.99 });
       }
     });
 
     test("un lien direct montre son onglet, même au bout de la barre", async ({ page }) => {
       await page.goto("/a-propos");
-      await expect(page.getByRole("link", { name: "à propos" })).toBeInViewport({ ratio: 0.9 });
+      await expect(page.getByRole("link", { name: "à propos" })).toBeInViewport({ ratio: 0.99 });
     });
 
     test("la page ne déborde pas en largeur", async ({ page }) => {

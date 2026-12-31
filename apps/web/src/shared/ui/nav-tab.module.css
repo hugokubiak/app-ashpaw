@@ -25,6 +25,8 @@
 
 .tabBar {
   flex: 0 0 74px;
+  /* Sans cela, une police de secours plus large élargit les onglets. */
+  min-width: 0;
   padding: 8px 2px;
   font-size: 10.5px;
 }
