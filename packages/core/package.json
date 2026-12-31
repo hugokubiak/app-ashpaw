@@ -29,5 +29,8 @@
   "scripts": {
     "typecheck": "tsc -b",
     "test": "vitest run --root ../.. --project @ashpaw/core"
+  },
+  "devDependencies": {
+    "fast-check": "^5.0.1"
   }
 }
