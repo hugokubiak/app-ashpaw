@@ -105,6 +105,32 @@ export const fr = {
     failed: "échec",
     onlyThisFile: "ne change que ce fichier.",
   },
+  settings: {
+    menu: "sections des réglages",
+    groups: { general: "général", advanced: "avancé" },
+    sections: {
+      appearance: "apparence",
+      compression: "compression",
+      privacy: "confidentialité",
+      reset: "réinitialiser",
+    },
+    theme: "thème",
+    themeNote: "système suit le réglage de ton appareil.",
+    themes: { system: "système", light: "clair", dark: "sombre" },
+    defaultMode: "mode par défaut",
+    defaultModeNote: "utilisé dans l'écran compresser, jusqu'à ce que tu en choisisses un autre.",
+    heavier: "quand le résultat est plus lourd",
+    keepOriginal: "garder l'original s'il est plus léger",
+    keepOriginalNote:
+      "évite de télécharger une version plus lourde quand l'image est déjà bien optimisée.",
+    animations: "GIF animés",
+    animationsNote: "le navigateur ne garde que la première image.",
+    animationChoices: { ask: "demander à chaque fois", always: "toujours continuer" },
+    privacyText:
+      "tes images sont traitées sur ton appareil et ne sont jamais envoyées. seuls tes réglages, ton dernier mode et ton dernier écran sont gardés, dans ce navigateur. ni compte, ni cookie, ni statistique.",
+    resetNote: "remet aussi le thème et oublie ton dernier mode. tes fichiers ne bougent pas.",
+    reset: "rétablir les réglages par défaut",
+  },
   toasts: { label: "messages", dismiss: "fermer" },
   placeholder: "cet écran arrive bientôt.",
 } as const;
