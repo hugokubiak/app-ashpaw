@@ -1,0 +1,26 @@
+# Documents de travail, gardés en local
+/docs/
+/SPEC.md
+/ROADMAP.md
+
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Tests et rapports
+coverage/
+playwright-report/
+test-results/
+
+# Environnement et réglages locaux
+.env
+.env.*
+!.env.example
+
+# Éditeurs et système
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+*.log
