@@ -4,6 +4,10 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon 
 
 ## [Unreleased]
 
+### Added
+
+- Corpus de test : photos de téléphone en CC0, images et vidéos fabriquées, fichiers abîmés ou piégés. Sources et licences dans `index.json`.
+
 ## [0.0.1] - 2026-12-31
 
 ### Added
