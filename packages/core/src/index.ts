@@ -1,3 +1,8 @@
 // Entrée pure du moteur : entity/ et utils/, sans entrée-sortie.
-// TODO: exporter le vocabulaire et les fonctions pures.
-export {};
+export * from "./entity/limits.js";
+export * from "./entity/media.js";
+export * from "./entity/mode.js";
+export * from "./entity/presets.js";
+export * from "./entity/reject.js";
+export * from "./utils/presets.js";
+export * from "./utils/result.js";

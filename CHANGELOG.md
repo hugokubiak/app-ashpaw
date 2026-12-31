@@ -7,6 +7,7 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon 
 ### Added
 
 - Corpus de test : photos de téléphone en CC0, images et vidéos fabriquées, fichiers abîmés ou piégés. Sources et licences dans `index.json`.
+- Moteur : les trois modes, leurs réglages pour les images et les vidéos, et la vérification des réglages personnalisés.
 - Labels automatiques sur les PR (type, portée, taille), titre des PR vérifié, modèles d'issues.
 
 ### Removed

@@ -1,0 +1,26 @@
+// Codes des erreurs attendues. Chaque outil les traduit en texte pour ses utilisateurs.
+//
+// Sections : 1. Imports · 2. Types sûrs
+
+// ─── 1. Imports ───
+import type { RefusedKind } from "./media.js";
+import type { ImagePreset, VideoPreset } from "./presets.js";
+
+// ─── 2. Types sûrs ───
+/** Le fichier ne peut pas être traité. */
+export type FileReject =
+  /** Format reconnu, mais jamais pris en charge. */
+  | { readonly kind: "refused-format"; readonly format: RefusedKind }
+  /** Contenu qui ne correspond à aucun format connu. */
+  | { readonly kind: "unknown-format" }
+  /** Format connu, mais fichier vide, tronqué ou corrompu. */
+  | { readonly kind: "unreadable" }
+  | { readonly kind: "too-large"; readonly megapixels: number; readonly max: number };
+
+/** Une surcharge de preset a une valeur impossible. */
+export type OverrideReject = {
+  readonly kind: "invalid-override";
+  readonly field: keyof ImagePreset | keyof VideoPreset;
+};
+
+export type Reject = FileReject | OverrideReject;
