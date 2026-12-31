@@ -10,6 +10,7 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon 
 - Moteur : les trois modes, leurs réglages pour les images et les vidéos, et la vérification des réglages personnalisés.
 - Moteur : le vrai type d'un fichier est reconnu à ses premiers octets, quel que soit son nom.
 - Moteur : compression des images dans Node. Jamais plus lourd, jamais agrandi, orientation, transparence et animation gardées, métadonnées retirées.
+- Moteur : compression des images dans le navigateur, dans un Web Worker. Même poids que dans Node, couleurs des photos d'iPhone converties dans tous les navigateurs.
 - Labels automatiques sur les PR (type, portée, taille), titre des PR vérifié, modèles d'issues.
 
 ### Removed

@@ -18,6 +18,8 @@ export type VideoOutput = "mp4" | "webm";
 export const IMAGE_KINDS = ["jpeg", "png", "webp", "avif", "tiff", "bmp", "gif", "heic"] as const;
 /** Formats d'image que sharp sait décoder. */
 export const NODE_IMAGE_KINDS = ["jpeg", "png", "webp", "avif", "tiff", "gif"] as const;
+/** Formats d'image que tous les navigateurs savent décoder. Les autres dépendent du navigateur. */
+export const BROWSER_IMAGE_KINDS = ["jpeg", "png", "webp", "bmp", "gif"] as const;
 export const VIDEO_KINDS = ["mp4", "mov", "webm", "mkv"] as const;
 export const REFUSED_KINDS = ["svg", "avi"] as const;
 
