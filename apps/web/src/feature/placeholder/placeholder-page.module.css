@@ -1,0 +1,15 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.note {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}

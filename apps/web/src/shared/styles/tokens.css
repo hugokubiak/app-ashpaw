@@ -1,0 +1,46 @@
+/* Couleurs, rayons et espacements. light-dark() suit color-scheme, donc le système par défaut. */
+:root {
+  color-scheme: light dark;
+
+  --bg-sidebar: light-dark(#f4f4f4, #131313);
+  --bg-content: light-dark(#ffffff, #000000);
+  --bg-surface: light-dark(#f4f4f4, #191919);
+  --bg-surface-2: light-dark(#e6e6e6, #282828);
+  --bg-surface-3: light-dark(#d4d4d4, #3a3a3a);
+  --stroke: light-dark(rgb(0 0 0 / 6%), rgb(255 255 255 / 5%));
+  --input-border: light-dark(#adadb7, #3a3a3a);
+  --text: light-dark(#000000, #e1e1e1);
+  --text-muted: light-dark(#75757e, #818181);
+  /* Texte posé sur un élément inversé. */
+  --text-inverted: light-dark(#ffffff, #000000);
+
+  --success: #37aa42;
+  --warning: #f2a65a;
+  --danger: light-dark(#ed2236, #ff5c6c);
+
+  --font: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-card: 18px;
+  --radius-control: 11px;
+  --radius-small: 9px;
+  --radius-segment: 7px;
+  --radius-badge: 6px;
+
+  --sidebar-width: 88px;
+  --side-column-width: 420px;
+  --page-padding: 12px 16px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (width >= 840px) {
+  :root {
+    --page-padding: 28px 36px;
+  }
+}
