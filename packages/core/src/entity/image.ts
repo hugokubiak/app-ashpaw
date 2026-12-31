@@ -41,7 +41,7 @@ export type ImageOptions = {
 export type CompressedImage = {
   /** `original` : le résultat n'était pas plus léger, `bytes` est le fichier de départ. */
   readonly kept: "result" | "original";
-  readonly bytes: Uint8Array;
+  readonly bytes: Uint8Array<ArrayBuffer>;
   readonly before: ImageFacts & { readonly size: number };
   readonly after: ImageFacts & { readonly size: number };
 };

@@ -4,7 +4,7 @@
 // · 5. Fonctions privées
 
 // ─── 1. Imports ───
-import type { MediaKind } from "../entity/media.js";
+import type { ImageKind, MediaKind } from "../entity/media.js";
 import type { FileReject } from "../entity/reject.js";
 import { err, ok, type Result } from "./result.js";
 
@@ -30,11 +30,16 @@ export function sniffKind(bytes: Uint8Array): Result<MediaKind, FileReject> {
 }
 
 // ─── 4. Fonctions exportées ───
-/** Dit si un GIF a plusieurs images. Demande le fichier entier, s'arrête à la deuxième image. */
-export function isAnimatedGif(bytes: Uint8Array): boolean {
-  if (!ascii(bytes, 0, 6).startsWith("GIF8")) return false;
-  const screenFlags = at(bytes, 10);
-  let offset = 13 + colorTableSize(screenFlags);
+/** Nombre d'images d'un GIF ou d'un WebP, 1 s'il n'est pas animé. Demande le fichier entier. */
+export function countFrames(bytes: Uint8Array, format: ImageKind): number {
+  if (format === "gif") return Math.max(1, countGifFrames(bytes));
+  if (format === "webp") return Math.max(1, countWebpFrames(bytes));
+  return 1;
+}
+
+// ─── 5. Fonctions privées ───
+function countGifFrames(bytes: Uint8Array): number {
+  let offset = 13 + colorTableSize(at(bytes, 10));
   let frames = 0;
   while (offset < bytes.length) {
     const block = at(bytes, offset);
@@ -42,17 +47,30 @@ export function isAnimatedGif(bytes: Uint8Array): boolean {
       offset = skipSubBlocks(bytes, offset + 2);
     } else if (block === 0x2c) {
       frames += 1;
-      if (frames > 1) return true;
       // Descripteur d'image, palette locale, taille du code LZW, puis les données.
       offset = skipSubBlocks(bytes, offset + 10 + colorTableSize(at(bytes, offset + 9)) + 1);
     } else {
-      return false;
+      break;
     }
   }
-  return false;
+  return frames;
 }
 
-// ─── 5. Fonctions privées ───
+function countWebpFrames(bytes: Uint8Array): number {
+  let frames = 0;
+  // Blocs RIFF : nom, taille en petit-boutiste, contenu aligné sur deux octets.
+  for (let offset = 12; offset + 8 <= bytes.length;) {
+    if (ascii(bytes, offset, 4) === "ANMF") frames += 1;
+    const size =
+      at(bytes, offset + 4) +
+      at(bytes, offset + 5) * 2 ** 8 +
+      at(bytes, offset + 6) * 2 ** 16 +
+      at(bytes, offset + 7) * 2 ** 24;
+    offset += 8 + size + (size % 2);
+  }
+  return frames;
+}
+
 function sniffBinary(bytes: Uint8Array): MediaKind | null {
   if (startsWith(bytes, [0xff, 0xd8, 0xff])) return "jpeg";
   if (startsWith(bytes, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return "png";

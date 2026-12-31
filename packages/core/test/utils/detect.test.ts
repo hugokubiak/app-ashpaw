@@ -1,6 +1,7 @@
 import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
-import { SNIFF_LENGTH, err, isAnimatedGif, ok, sniffKind } from "../../src/index";
+import { SNIFF_LENGTH, err, countFrames, ok, sniffKind } from "../../src/index";
+import { compressImage } from "../../src/node";
 import { FIXTURES, readFixture } from "../corpus";
 
 const text = (value: string): Uint8Array => new TextEncoder().encode(value);
@@ -45,11 +46,16 @@ describe("sniffKind, cas particuliers", () => {
   });
 });
 
-describe("isAnimatedGif", () => {
-  test("distingue un GIF animé d'un GIF fixe", () => {
-    expect(isAnimatedGif(readFixture("animated.gif"))).toBe(true);
-    expect(isAnimatedGif(readFixture("still.gif"))).toBe(false);
-    expect(isAnimatedGif(readFixture("screenshot.png"))).toBe(false);
+describe("countFrames", () => {
+  test("compte les images d'une animation", async () => {
+    const gif = readFixture("animated.gif");
+    expect(countFrames(gif, "gif")).toBe(12);
+    expect(countFrames(readFixture("still.gif"), "gif")).toBe(1);
+    const webp = await compressImage(gif, "balanced");
+    if (!webp.ok) throw new Error(webp.error.kind);
+    expect(countFrames(webp.value.bytes, "webp")).toBe(12);
+    expect(countFrames(readFixture("already-small.webp"), "webp")).toBe(1);
+    expect(countFrames(readFixture("screenshot.png"), "png")).toBe(1);
   });
 });
 
@@ -62,7 +68,8 @@ describe("aucune entrée ne fait planter la détection", () => {
     void fc.assert(
       fc.property(fc.uint8Array({ maxLength: 512 }), (bytes) => {
         sniffKind(bytes);
-        isAnimatedGif(bytes);
+        countFrames(bytes, "gif");
+        countFrames(bytes, "webp");
       }),
     );
   });
@@ -76,7 +83,8 @@ describe("aucune entrée ne fait planter la détection", () => {
         (signature, length, noise) => {
           const bytes = new Uint8Array([...signature.subarray(0, length), ...noise]);
           sniffKind(bytes);
-          isAnimatedGif(bytes);
+          countFrames(bytes, "gif");
+          countFrames(bytes, "webp");
         },
       ),
     );
@@ -86,7 +94,8 @@ describe("aucune entrée ne fait planter la détection", () => {
     const gif = readFixture("animated.gif");
     void fc.assert(
       fc.property(fc.nat(gif.length), (length) => {
-        isAnimatedGif(gif.subarray(0, length));
+        countFrames(gif.subarray(0, length), "gif");
+        countFrames(gif.subarray(0, length), "webp");
       }),
     );
   });

@@ -3,7 +3,7 @@
 // Sections : 1. Imports · 2. Types sûrs
 
 // ─── 1. Imports ───
-import type { ImageKind, RefusedKind, VideoKind } from "./media.js";
+import type { ImageKind, ImageOutput, RefusedKind, VideoKind, VideoOutput } from "./media.js";
 import type { ImagePreset, VideoPreset } from "./presets.js";
 
 // ─── 2. Types sûrs ───
@@ -15,6 +15,8 @@ export type FileReject =
   | { readonly kind: "unknown-format" }
   /** Format pris en charge ailleurs, mais sans décodeur ici. */
   | { readonly kind: "no-decoder"; readonly format: ImageKind | VideoKind }
+  /** Aucun encodeur ne sait produire ce format ici. */
+  | { readonly kind: "no-encoder"; readonly output: ImageOutput | VideoOutput }
   /** Format connu, mais fichier vide, tronqué ou corrompu. */
   | { readonly kind: "unreadable" }
   | { readonly kind: "too-large"; readonly megapixels: number; readonly max: number };

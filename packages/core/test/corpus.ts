@@ -16,5 +16,5 @@ export const { files: FIXTURES } = JSON.parse(
   readFileSync(new URL("index.json", FIXTURES_DIR), "utf8"),
 ) as { files: readonly Fixture[] };
 
-export const readFixture = (file: string): Uint8Array =>
+export const readFixture = (file: string): Uint8Array<ArrayBuffer> =>
   new Uint8Array(readFileSync(new URL(file, FIXTURES_DIR)));
