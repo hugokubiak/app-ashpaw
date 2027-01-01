@@ -9,13 +9,14 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": ["node", "vite/client"]
   },
-  "include": ["*.config.ts", "test", "packages/*/test", "apps/*/test"],
+  "include": ["*.config.ts", "test", "packages/*/test", "apps/*/test", "apps/*/src/**/*.d.ts"],
   "exclude": ["test/lint-fixtures"],
   "references": [
     { "path": "packages/core" },
     { "path": "packages/input" },
     { "path": "packages/vite-plugin" },
     { "path": "packages/cli" },
-    { "path": "apps/web/tsconfig.app.json" }
+    { "path": "apps/web/tsconfig.app.json" },
+    { "path": "apps/web/tsconfig.node.json" }
   ]
 }

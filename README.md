@@ -15,7 +15,7 @@
 
 🗜️ Lighter images and videos, everywhere you need them. A website where you drop files and get them back small • a library that compresses images in the browser before a form sends them • a Vite plugin and a CLI that compress a project's images before it ships • and a browser extension that spots the videos on a page and saves them, lighter if you want. One engine, three modes: quality, balanced, performance. Your files never leave your device.
 
-⚙️ Status: images work, the rest is coming. The engine compresses them in the browser and in Node, and the website runs locally with Compress, Compare and settings. Not built yet: videos, developer tools, browser extension. Nothing is online or on npm. Roadmap below.
+⚙️ Status: images work, the rest is coming. The engine compresses them in the browser and in Node, and the website runs locally with Compress, Compare, updates and settings. Not built yet: videos, developer tools, browser extension. Nothing is online or on npm. Roadmap below.
 
 🐾 The name is a nod to Crimson Desert, where you can adopt an Ashen Cat: an ash-white paw that keeps things light. The mascot is a white cat.
 
@@ -68,7 +68,7 @@ Planned, not built yet.
 
 ### Updates, about, support
 
-Planned, not built yet.
+Updates works, without any article yet. About and support are planned.
 
 Each release gets its own article: version badge, date, title, banner, sections, and arrows to the previous and next release. About is split into sub-pages (what it is • privacy • terms and ethics • legal notice • thanks and licenses), every heading with a copyable link. If donations are the chosen model, a Support page offers one-time or monthly donations with concrete amounts and a QR code to share the site. Payment happens on the donation platform, never on the site, and the site never asks for money anywhere else.
 
@@ -107,7 +107,7 @@ npm run test:browser        # engine and website in Chromium, Firefox and WebKit
 
 - [ ] Foundations. Done: monorepo, lints, CI/CD, test corpus, labels and tags. Left: reserving the name
 - [ ] Engine. Done: presets, detection, images in Node and in the browser, calibration, metadata removal. Left: videos in the browser, BMP and HEIC in Node
-- [ ] Website. Done: theme and navigation, Compress, zip, Compare, settings. Left: updates, about, support, audit, deployment, videos
+- [ ] Website. Done: theme and navigation, Compress, zip, Compare, settings, updates. Left: about, support, audit, deployment, videos
 - [ ] Developer tools: CLI, input library, web component, Vite plugin, npm release
 - [ ] Browser extension: legal review, technical study, scaffold, detection, permissions, download, download and compress, excluded sites, popup, Save page, store release
 - [ ] v1.0.0: monitoring, release
