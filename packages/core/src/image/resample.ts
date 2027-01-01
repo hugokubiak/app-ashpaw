@@ -1,13 +1,12 @@
 // Réduction d'une image, avec un filtre de Lanczos. Une seule implémentation pour le navigateur
 // et Node : chaque navigateur et chaque bibliothèque réduit un peu différemment.
 //
-// Sections : 1. Imports · 2. Constantes locales · 3. Préparation (aucune ici)
-// · 4. Fonctions exportées · 5. Fonctions privées
+// Sections : Imports · Constantes · Fonctions exportées · Fonctions privées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import type { Size } from "./resize.js";
 
-// ─── 2. Constantes locales ───
+// ─── Constantes ───
 const LOBES = 3;
 
 /** Pour chaque pixel de sortie : le premier pixel lu, puis `taps` poids dont la somme vaut 1. */
@@ -17,7 +16,7 @@ type Kernel = {
   readonly weights: Float32Array;
 };
 
-// ─── 4. Fonctions exportées ───
+// ─── Fonctions exportées ───
 /** Réduit des pixels RVBA. La couleur est pondérée par la transparence, pour des bords nets. */
 export function resample(
   source: Uint8ClampedArray,
@@ -64,7 +63,7 @@ export const resizeTo = <T extends Uint8ClampedArray>(
 ): T | Uint8ClampedArray<ArrayBuffer> =>
   from.width === to.width && from.height === to.height ? source : resample(source, from, to);
 
-// ─── 5. Fonctions privées ───
+// ─── Fonctions privées ───
 /** Réduit une ligne en largeur. En sortie, la couleur est multipliée par la transparence. */
 function reduceRow(
   source: Uint8ClampedArray,

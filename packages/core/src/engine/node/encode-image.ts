@@ -1,8 +1,8 @@
 // Encodage d'une image en WebP avec sharp.
 //
-// Sections : 1. Imports · 2. Fonction exportée · 3. Fonctions privées
+// Sections : Imports · Fonctions exportées · Fonctions privées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import sharp, { type Sharp } from "sharp";
 import type { ImageFacts, ImagePlan } from "../../image/image.js";
 import { MAX_NODE_MEGAPIXELS } from "../../image/limits.js";
@@ -10,7 +10,7 @@ import type { FileReject } from "../../media/reject.js";
 import { resample } from "../../image/resample.js";
 import { err, ok, type Result } from "../../result.js";
 
-// ─── 2. Fonction exportée ───
+// ─── Fonctions exportées ───
 /**
  * Applique le plan. sharp convertit en sRGB d'après le profil de l'image, et n'écrit aucune
  * métadonnée tant qu'on ne le demande pas.
@@ -34,7 +34,7 @@ export async function encodeImage(
   }
 }
 
-// ─── 3. Fonctions privées ───
+// ─── Fonctions privées ───
 async function resize(image: Sharp, facts: ImageFacts, plan: ImagePlan): Promise<Sharp> {
   const { width, height } = plan;
   if (width === facts.width && height === facts.height) return image;

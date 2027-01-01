@@ -1,12 +1,12 @@
 // Icônes au trait, sur une grille de 24 px. Toujours décoratives : le texte est à côté, ou dans
 // l'aria-label du bouton.
 //
-// Sections : 1. Imports · 2. Tracés · 3. Composant
+// Sections : Imports · Constantes · Composant
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import type { ReactNode } from "react";
 
-// ─── 2. Tracés ───
+// ─── Constantes ───
 const PATHS = {
   save: <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />,
   compress: <path d="M3 7l5 5-5 5M21 7l-5 5 5 5M12 4v16" />,
@@ -69,7 +69,7 @@ type IconProps = {
   readonly strokeWidth?: number;
 };
 
-// ─── 3. Composant ───
+// ─── Composant ───
 export function Icon({ name, size = 18, strokeWidth = 1.4 }: IconProps) {
   return (
     <svg

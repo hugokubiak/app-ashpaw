@@ -1,19 +1,19 @@
 // Faits, plan et résultat de la compression d'une image.
 //
-// Sections : 1. Imports · 2. Dto · 3. Types sûrs
+// Sections : Imports · Dto · Types
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import type { ImageOutput } from "../media/media.js";
 import type { ImageOverrides } from "../mode/presets.js";
 
-// ─── 2. Dto ───
+// ─── Dto ───
 export type ImageFactsDto = {
   readonly width?: unknown;
   readonly height?: unknown;
   readonly frames?: unknown;
 };
 
-// ─── 3. Types sûrs ───
+// ─── Types ───
 export type Dimensions = { readonly width: number; readonly height: number };
 
 /** Ce qu'on sait d'une image, une fois l'orientation EXIF appliquée. */

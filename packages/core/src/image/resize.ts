@@ -1,9 +1,8 @@
 // Calcul des dimensions de sortie. Jamais d'agrandissement, ratio conservé.
 //
-// Sections : 1. Imports (aucun ici) · 2. Constantes locales (aucune ici) · 3. Préparation
-// (aucune ici) · 4. Fonctions exportées
+// Sections : Fonctions exportées
 
-// ─── 4. Fonctions exportées ───
+// ─── Fonctions exportées ───
 export type Size = { readonly width: number; readonly height: number };
 
 /** Réduit une taille pour que son plus grand côté ne dépasse pas `maxSide`. */

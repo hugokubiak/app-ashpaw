@@ -4,9 +4,9 @@
 // façon de convertir les couleurs et d'arrondir la transparence. Les autres formats, et les
 // fichiers que ces décodeurs refusent, passent par le navigateur.
 //
-// Sections : 1. Imports · 2. Fonction exportée · 3. Fonctions privées
+// Sections : Imports · Fonctions exportées · Fonctions privées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import type { ImageFacts } from "../../image/image.js";
 import { MAX_BROWSER_MEGAPIXELS } from "../../image/limits.js";
 import { BROWSER_IMAGE_KINDS, type ImageKind } from "../../media/media.js";
@@ -21,7 +21,7 @@ import { err, ok, type Result } from "../../result.js";
 import { decodeWithWasm } from "./decode-wasm.js";
 import { inflate } from "./inflate.js";
 
-// ─── 2. Fonction exportée ───
+// ─── Fonctions exportées ───
 export type DecodedImage = {
   readonly facts: ImageFacts;
   /** Pixels RVBA en sRGB. */
@@ -55,7 +55,7 @@ export async function decodeImage(
   return ok({ pixels: image.data, facts: { ...facts.value, frames } });
 }
 
-// ─── 3. Fonctions privées ───
+// ─── Fonctions privées ───
 /** `null` quand ce fichier demande le décodeur du navigateur. */
 async function decodeExactly(
   bytes: Uint8Array<ArrayBuffer>,

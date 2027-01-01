@@ -1,13 +1,12 @@
 // Remise à l'endroit d'une image d'après son orientation EXIF.
 //
-// Sections : 1. Imports · 2. Constantes locales (aucune ici) · 3. Préparation (aucune ici) · 4. Fonctions exportées
-// · 5. Fonctions privées
+// Sections : Imports · Fonctions exportées · Fonctions privées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import type { Orientation } from "./exif.js";
 import type { Size } from "./resize.js";
 
-// ─── 4. Fonctions exportées ───
+// ─── Fonctions exportées ───
 export type Pixels = Size & { readonly data: Uint8ClampedArray<ArrayBuffer> };
 
 /** Remet des pixels RVBA à l'endroit. */
@@ -28,7 +27,7 @@ export function applyOrientation(image: Pixels, orientation: Orientation): Pixel
   return { ...target, data: new Uint8ClampedArray(output.buffer) };
 }
 
-// ─── 5. Fonctions privées ───
+// ─── Fonctions privées ───
 /** Position, dans l'image d'origine, du pixel affiché en (x, y). */
 function locate(
   x: number,

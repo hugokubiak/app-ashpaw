@@ -1,15 +1,15 @@
 // Réglages techniques de chaque mode, avec ou sans surcharges. Seule source de ces valeurs dans
 // tout le dépôt.
 //
-// Sections : 1. Imports · 2. Dto des surcharges · 3. Types sûrs · 4. Constantes du domaine
-// · 5. Préparation des surcharges · 6. Fonctions exportées · 7. Fonctions privées
+// Sections : Imports · Dto · Types · Constantes · Préparation · Fonctions exportées
+// · Fonctions privées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import { MAX_WEBP_SIDE } from "../image/limits.js";
 import { err, ok, type Result } from "../result.js";
 import type { Mode } from "./mode.js";
 
-// ─── 2. Dto des surcharges ───
+// ─── Dto ───
 export type ImageOverridesDto = {
   readonly quality?: unknown;
   readonly effort?: unknown;
@@ -22,7 +22,7 @@ export type VideoOverridesDto = {
   readonly audioBitrate?: unknown;
 };
 
-// ─── 3. Types sûrs ───
+// ─── Types ───
 export type ImagePreset = {
   /** Qualité WebP, de 0 à 100. */
   readonly quality: number;
@@ -52,7 +52,7 @@ export type OverrideReject = {
   readonly field: keyof ImagePreset | keyof VideoPreset;
 };
 
-// ─── 4. Constantes du domaine ───
+// ─── Constantes ───
 export const VIDEO_LEVELS = ["high", "medium", "low"] as const satisfies readonly VideoLevel[];
 
 export const IMAGE_PRESETS: Readonly<Record<Mode, ImagePreset>> = {
@@ -76,7 +76,7 @@ export const OVERRIDE_RANGES = {
   audioBitrate: { min: 32_000, max: 320_000 },
 } as const;
 
-// ─── 5. Préparation des surcharges ───
+// ─── Préparation ───
 /** Vérifie les réglages d'un utilisateur. Un champ absent garde la valeur du mode. */
 export function prepareImageOverrides(
   dto: ImageOverridesDto,
@@ -113,7 +113,7 @@ export function prepareVideoOverrides(
   });
 }
 
-// ─── 6. Fonctions exportées ───
+// ─── Fonctions exportées ───
 export const resolveImagePreset = (mode: Mode, overrides: ImageOverrides = {}): ImagePreset => ({
   ...IMAGE_PRESETS[mode],
   ...overrides,
@@ -124,7 +124,7 @@ export const resolveVideoPreset = (mode: Mode, overrides: VideoOverrides = {}): 
   ...overrides,
 });
 
-// ─── 7. Fonctions privées ───
+// ─── Fonctions privées ───
 const invalid = (field: OverrideReject["field"]): Result<never, OverrideReject> =>
   err({ kind: "invalid-override", field });
 

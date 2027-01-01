@@ -1,13 +1,13 @@
 // Encodage en WebP avec libwebp en WebAssembly, ou avec l'encodeur du navigateur en secours.
 //
-// Sections : 1. Imports · 2. Fonction exportée · 3. Fonctions privées
+// Sections : Imports · Fonctions exportées · Fonctions privées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import type { ImagePlan } from "../../image/image.js";
 import type { FileReject } from "../../media/reject.js";
 import { err, ok, type Result } from "../../result.js";
 
-// ─── 2. Fonction exportée ───
+// ─── Fonctions exportées ───
 /** `pixels` est déjà aux dimensions du plan. */
 export async function encodeImage(
   pixels: Uint8ClampedArray<ArrayBuffer>,
@@ -17,7 +17,7 @@ export async function encodeImage(
   return (await encodeWithLibwebp(image, plan)) ?? (await encodeNatively(image, plan));
 }
 
-// ─── 3. Fonctions privées ───
+// ─── Fonctions privées ───
 /** `null` si le WebAssembly ne se charge pas ou échoue : l'encodeur natif prend le relais. */
 async function encodeWithLibwebp(
   image: ImageData,

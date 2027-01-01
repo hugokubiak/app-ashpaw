@@ -3,9 +3,9 @@
 // Souris et doigt : glisser le curseur, glisser l'image quand elle est zoomée, molette ou deux
 // doigts pour zoomer. Clavier : flèches pour le curseur, maj + flèches pour se déplacer.
 //
-// Sections : 1. Imports · 2. Props · 3. Composant
+// Sections : Imports · Props · Composant
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import {
   useEffect,
   useEffectEvent,
@@ -21,7 +21,7 @@ import { classNames } from "../../shared/lib/class-names";
 import { START, clampSplit, moveBy, zoomTo, type Framing, type Point } from "./framing";
 import styles from "./compare-slider.module.css";
 
-// ─── 2. Props ───
+// ─── Props ───
 type CompareSliderProps = {
   readonly beforeUrl: string;
   readonly afterUrl: string;
@@ -45,7 +45,7 @@ const ARROWS: Readonly<Record<string, Point>> = {
   ArrowDown: { x: 0, y: -KEYBOARD_STEP },
 };
 
-// ─── 3. Composant ───
+// ─── Composant ───
 export function CompareSlider({
   beforeUrl,
   afterUrl,

@@ -1,8 +1,8 @@
 // Compression d'une image dans Node, avec sharp.
 //
-// Sections : 1. Imports · 2. Fonction exportée · 3. Moteur
+// Sections : Imports · Fonctions exportées · Fonctions privées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import type { CompressedImage, ImageOptions } from "../../image/image.js";
 import { NODE_IMAGE_KINDS } from "../../media/media.js";
 import type { Mode } from "../../mode/mode.js";
@@ -12,14 +12,14 @@ import { runImage, type ImageEngine } from "../pipeline.js";
 import { encodeImage } from "./encode-image.js";
 import { readImage } from "./read-image.js";
 
-// ─── 2. Fonction exportée ───
+// ─── Fonctions exportées ───
 export const compressImage = (
   bytes: Uint8Array<ArrayBuffer>,
   mode: Mode,
   options?: ImageOptions,
 ): Promise<Result<CompressedImage, FileReject>> => runImage(nodeEngine, bytes, mode, options);
 
-// ─── 3. Moteur ───
+// ─── Fonctions privées ───
 const nodeEngine: ImageEngine = {
   canAnimate: true,
   open: async (bytes, format) => {

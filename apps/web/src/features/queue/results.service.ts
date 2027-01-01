@@ -1,21 +1,21 @@
 // Fichiers déposés et fichiers produits, gardés en mémoire, et adresses de leurs aperçus. Ils ne
 // s'affichent pas : ils restent hors du store.
 //
-// Sections : 1. Imports · 2. État en mémoire · 3. Actions · 4. Fonctions privées
+// Sections : Imports · État en mémoire · Actions · Fonctions privées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import { MODES, type Mode } from "@ashpaw/core";
 import type { JobOutcome } from "./job";
 import { clearResults, readQueue, setPreview, setTrial } from "./queue.store";
 
-// ─── 2. État en mémoire ───
+// ─── État en mémoire ───
 const sources = new Map<string, File>();
 const results = new Map<string, Blob>();
 const trialResults = new Map<string, Blob>();
 
 const trialKey = (id: string, mode: Mode): string => `${id}/${mode}`;
 
-// ─── 3. Actions ───
+// ─── Actions ───
 export const saveSource = (id: string, file: File): void => {
   sources.set(id, file);
 };
@@ -58,7 +58,7 @@ export function forgetResults(id: string): void {
   clearResults(id);
 }
 
-// ─── 4. Fonctions privées ───
+// ─── Fonctions privées ───
 function revokePreview(id: string): void {
   const preview = readQueue().previews[id];
   if (preview === undefined) return;

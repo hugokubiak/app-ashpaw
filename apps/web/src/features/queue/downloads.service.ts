@@ -1,8 +1,8 @@
 // Téléchargement d'un résultat, ou d'une archive de tous.
 //
-// Sections : 1. Imports · 2. Actions · 3. Fonctions privées
+// Sections : Imports · Actions · Fonctions privées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import { buildArchive } from "../../shared/platform/archive";
 import { LOCALE, fr } from "../../texts/fr";
 import { showToast } from "../toasts/toast.store";
@@ -11,7 +11,7 @@ import { readQueue } from "./queue.store";
 import { readResult } from "./results.service";
 import { buildQueueView, type FileView } from "./view";
 
-// ─── 2. Actions ───
+// ─── Actions ───
 export function downloadFile(id: string): void {
   const file = readFiles().find((candidate) => candidate.id === id);
   const blob = readResult(id);
@@ -32,7 +32,7 @@ export async function downloadAll(): Promise<void> {
   }
 }
 
-// ─── 3. Fonctions privées ───
+// ─── Fonctions privées ───
 const readFiles = (): readonly FileView[] => buildQueueView(readQueue().jobs, LOCALE).files;
 
 function save(blob: Blob, name: string): void {

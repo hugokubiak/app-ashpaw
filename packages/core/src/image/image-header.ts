@@ -1,14 +1,13 @@
 // Lecture de l'en-tête d'une image, sans la décoder. Sert à refuser une image immense avant
-// que le navigateur ne réserve sa mémoire.
+// que le navigateur ne réserve sa mémoire. Une valeur illisible rend `null`.
 //
-// Sections : 1. Imports · 2. Constantes locales · 3. Préparation (aucune ici : une valeur
-// illisible rend null) · 4. Fonctions exportées · 5. Fonctions privées
+// Sections : Imports · Constantes · Fonctions exportées · Fonctions privées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import type { ImageKind } from "../media/media.js";
 import type { Size } from "./resize.js";
 
-// ─── 2. Constantes locales ───
+// ─── Constantes ───
 /** Marqueurs JPEG qui portent les dimensions : C0 à CF, sauf trois qui ont un autre rôle. */
 const NOT_A_FRAME = [0xc4, 0xc8, 0xcc];
 const JPEG_SCAN = 0xda;
@@ -16,7 +15,7 @@ const ISPE = [0x69, 0x73, 0x70, 0x65];
 const IEND = [0x49, 0x45, 0x4e, 0x44];
 const MAX_BOX_SCAN = 65_536;
 
-// ─── 4. Fonctions exportées ───
+// ─── Fonctions exportées ───
 /** Dimensions déclarées par le fichier, avant orientation. `null` si elles sont introuvables. */
 export function readDeclaredSize(bytes: Uint8Array, format: ImageKind): Size | null {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -79,7 +78,7 @@ export function listPngChunks(bytes: Uint8Array): readonly PngChunk[] {
   return chunks;
 }
 
-// ─── 5. Fonctions privées ───
+// ─── Fonctions privées ───
 function readSize(view: DataView, format: ImageKind): Size | null {
   switch (format) {
     case "png":

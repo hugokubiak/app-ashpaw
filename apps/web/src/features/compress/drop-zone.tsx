@@ -1,8 +1,8 @@
 // Dépôt de fichiers : glisser n'importe où sur l'écran, cliquer, ou coller.
 //
-// Sections : 1. Imports · 2. Props · 3. Composant
+// Sections : Imports · Props · Composant
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import { MAX_FILES } from "../queue/limits";
 import { Icon } from "../../shared/ui/icon";
 import { fr } from "../../texts/fr";
@@ -10,14 +10,14 @@ import { classNames } from "../../shared/lib/class-names";
 import { useEffect, useEffectEvent, useState, type ChangeEvent } from "react";
 import styles from "./drop-zone.module.css";
 
-// ─── 2. Props ───
+// ─── Props ───
 type DropZoneProps = {
   /** Agrandie quand la file est vide. */
   readonly isLarge: boolean;
   readonly onFiles: (files: readonly File[]) => void;
 };
 
-// ─── 3. Composant ───
+// ─── Composant ───
 export function DropZone({ isLarge, onFiles }: DropZoneProps) {
   const [isDragging, setIsDragging] = useState(false);
 

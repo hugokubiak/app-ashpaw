@@ -1,7 +1,7 @@
 // Assemblage de classes CSS.
 //
-// Sections : 1. Imports (aucun ici) · 2. Constantes (aucune ici) · 4. Fonctions de lecture dérivée
+// Sections : Fonctions exportées
 
-// ─── 4. Fonctions de lecture dérivée ───
+// ─── Fonctions exportées ───
 export const classNames = (...names: readonly (string | false | undefined)[]): string =>
   names.filter(Boolean).join(" ");

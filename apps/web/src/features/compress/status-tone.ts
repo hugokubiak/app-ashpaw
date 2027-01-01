@@ -1,12 +1,12 @@
 // Apparence de l'état d'un fichier.
 //
-// Sections : 1. Imports · 2. Constantes · 4. Fonctions de lecture dérivée
+// Sections : Imports · Constantes · Fonctions exportées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import type { StatusTone } from "../../shared/ui/status-dot";
 import type { ViewStatus } from "../queue/view";
 
-// ─── 2. Constantes ───
+// ─── Constantes ───
 const TONES: Readonly<Record<ViewStatus, StatusTone>> = {
   waiting: "neutral",
   running: "neutral",
@@ -16,5 +16,5 @@ const TONES: Readonly<Record<ViewStatus, StatusTone>> = {
   unsupported: "danger",
 };
 
-// ─── 4. Fonctions de lecture dérivée ───
+// ─── Fonctions exportées ───
 export const statusTone = (status: ViewStatus): StatusTone => TONES[status];
