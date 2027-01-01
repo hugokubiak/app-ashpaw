@@ -151,6 +151,36 @@ describe("ordre de traitement", () => {
   });
 });
 
+describe("trop de fichiers", () => {
+  test("les fichiers en trop ne sont jamais lus", async () => {
+    holdEngine();
+    const view = queue();
+    const reads = [vi.spyOn(Blob.prototype, "slice"), vi.spyOn(Blob.prototype, "arrayBuffer")];
+    const files = Array.from({ length: 500 }, (_, i) => animatedGif(`${String(i)}.gif`));
+    changeSettings({ animations: "always" });
+    await act(() => addFiles(files));
+    const touched = new Set<unknown>(reads.flatMap(({ mock }) => mock.contexts));
+    expect(files.filter((file) => touched.has(file))).toEqual(files.slice(0, MAX_FILES));
+    expect(view.current.totalCount).toBe(MAX_FILES);
+  });
+
+  test("deux dépôts en même temps ne dépassent pas la limite ensemble", async () => {
+    holdEngine();
+    const view = queue();
+    const toasts = renderHook(() => useToasts()).result;
+    const before = toasts.current.length;
+    const drop = (name: string) =>
+      addFiles(Array.from({ length: 30 }, (_, i) => png(`${name}${String(i)}.png`)));
+    await act(() => Promise.all([drop("a"), drop("b")]));
+    expect(view.current.totalCount).toBe(MAX_FILES);
+    expect(toasts.current).toHaveLength(before + 1);
+    // La place réservée est rendue : la file se vide et se remplit de nouveau.
+    act(clearAll);
+    await act(() => drop("c"));
+    expect(view.current.totalCount).toBe(30);
+  });
+});
+
 describe("retirer", () => {
   test("retirer le fichier en cours arrête le moteur, et le suivant démarre", async () => {
     const calls = holdEngine();
