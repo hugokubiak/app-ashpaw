@@ -20,6 +20,10 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon 
 - Site : réglages (thème, mode par défaut, originaux, GIF animés), gardés dans le navigateur avec le dernier mode et le dernier écran.
 - Labels automatiques sur les PR (type, portée, taille), titre des PR vérifié, modèles d'issues.
 
+### Fixed
+
+- Site : au-delà de 50 fichiers déposés, ceux en trop ne sont plus lus. Un gros dossier ne sature plus la mémoire.
+
 ### Removed
 
 - Serveur de compression vidéo (`apps/api`). Les vidéos seront traitées dans le navigateur, comme les images.

@@ -32,18 +32,23 @@ import { forget, forgetAll, forgetResults, saveSource } from "./results.service"
 
 // ─── 2. État en mémoire ───
 let lastId = 0;
+/** Places prises par les fichiers en cours de lecture, qui ne sont pas encore dans la file. */
+let reserved = 0;
 
 // ─── 3. Actions ───
 export async function addFiles(files: readonly File[]): Promise<void> {
-  const inspected = await Promise.all(files.map(inspect));
   const { jobs, animations } = readQueue();
-  const room = Math.max(0, MAX_FILES - jobs.length - animations.length);
-  const accepted = inspected.slice(0, room);
-  if (accepted.length < inspected.length) showToast(fr.compress.tooManyFiles(MAX_FILES));
+  const room = Math.max(0, MAX_FILES - jobs.length - animations.length - reserved);
+  // Les fichiers en trop ne sont jamais lus : un gros dossier saturerait la mémoire.
+  const accepted = files.slice(0, room);
+  if (accepted.length < files.length) showToast(fr.compress.tooManyFiles(MAX_FILES));
+  reserved += accepted.length;
+  const inspected = await Promise.all(accepted.map(inspect));
+  reserved -= accepted.length;
 
   const mode = readMode();
   const mustAsk = readSettings().animations === "ask";
-  const added = accepted.map(({ file, kind, isAnimated }) => {
+  const added = inspected.map(({ file, kind, isAnimated }) => {
     lastId += 1;
     const id = String(lastId);
     saveSource(id, file);
