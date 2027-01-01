@@ -4,13 +4,13 @@
 
 // ─── Imports ───
 import {
-  SNIFF_LENGTH,
   countFrames,
   err,
-  sniffKind,
   type FileReject,
   type MediaKind,
   type Result,
+  SNIFF_LENGTH,
+  sniffKind,
 } from "@ashpaw/core";
 import { stopEngine } from "../../shared/platform/engine";
 import { fr } from "../../texts/fr";
@@ -19,7 +19,6 @@ import { readSettings } from "../settings/settings.store";
 import { showToast } from "../toasts/toast.store";
 import { changeMode, createJob, isOutdated } from "./job";
 import { MAX_FILES } from "./limits";
-import { runQueue } from "./queue-runner.service";
 import {
   addJobs,
   readQueue,
@@ -28,6 +27,7 @@ import {
   restartOutdated,
   settleAnimations,
 } from "./queue.store";
+import { runQueue } from "./queue-runner.service";
 import { forget, forgetAll, forgetResults, saveSource } from "./results.service";
 
 // ─── État en mémoire ───

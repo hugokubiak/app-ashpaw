@@ -4,10 +4,10 @@
 // Sections : Imports · État en mémoire · Actions · Fonctions privées
 
 // ─── Imports ───
-import { err, type CompressedImage, type Mode } from "@ashpaw/core";
-import { EngineStoppedError, compressImage } from "../../shared/platform/engine";
+import { type CompressedImage, err, type Mode } from "@ashpaw/core";
+import { compressImage, EngineStoppedError } from "../../shared/platform/engine";
 import { readSettings } from "../settings/settings.store";
-import { finishJob, type FileJob } from "./job";
+import { type FileJob, finishJob } from "./job";
 import { readQueue, setTrial, updateJob } from "./queue.store";
 import { readSource, saveResult, saveTrial } from "./results.service";
 import { nextTrial, setCompared } from "./trials.service";

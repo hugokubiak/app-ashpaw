@@ -1,4 +1,4 @@
-import { MODES, type Mode } from "@ashpaw/core";
+import { type Mode, MODES } from "@ashpaw/core";
 import { Switcher } from "../../shared/ui/switcher";
 import { fr } from "../../texts/fr";
 import styles from "./mode-switcher.module.css";

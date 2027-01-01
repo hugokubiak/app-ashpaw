@@ -3,11 +3,11 @@
 // Sections : Imports · Props · Composant
 
 // ─── Imports ───
-import { MAX_FILES } from "../queue/limits";
+import { type ChangeEvent, useEffect, useEffectEvent, useState } from "react";
+import { classNames } from "../../shared/lib/class-names";
 import { Icon } from "../../shared/ui/icon";
 import { fr } from "../../texts/fr";
-import { classNames } from "../../shared/lib/class-names";
-import { useEffect, useEffectEvent, useState, type ChangeEvent } from "react";
+import { MAX_FILES } from "../queue/limits";
 import styles from "./drop-zone.module.css";
 
 // ─── Props ───

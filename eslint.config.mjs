@@ -10,6 +10,7 @@ import { builtinModules } from "node:module";
 import js from "@eslint/js";
 import { defineConfig } from "eslint/config";
 import reactHooks from "eslint-plugin-react-hooks";
+import simpleImportSort from "eslint-plugin-simple-import-sort";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
@@ -108,6 +109,17 @@ export default defineConfig(
   },
   js.configs.recommended,
   { linterOptions: { reportUnusedDisableDirectives: "error" } },
+  {
+    // Node, paquets, autres dossiers, même dossier, styles. `npm run lint -- --fix` les range.
+    plugins: { "simple-import-sort": simpleImportSort },
+    rules: {
+      "simple-import-sort/imports": [
+        "error",
+        { groups: [["^node:", "^", "^@ashpaw/", "^\\.\\.", "^\\.", "\\.css$"]] },
+      ],
+      "simple-import-sort/exports": "off",
+    },
+  },
 
   // TypeScript, strict et typé
   {

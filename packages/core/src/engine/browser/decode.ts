@@ -7,16 +7,16 @@
 // Sections : Imports · Fonctions exportées · Fonctions privées
 
 // ─── Imports ───
-import type { ImageFacts } from "../../image/image.js";
-import { MAX_BROWSER_MEGAPIXELS } from "../../image/limits.js";
-import { BROWSER_IMAGE_KINDS, type ImageKind } from "../../media/media.js";
-import type { FileReject } from "../../media/reject.js";
 import { convertToSrgb, findIcc, parseColorProfile } from "../../image/color-profile.js";
-import { countFrames } from "../../media/detect.js";
 import { readOrientation } from "../../image/exif.js";
+import type { ImageFacts } from "../../image/image.js";
 import { prepareImageFacts } from "../../image/image-facts.js";
 import { isTruncated, readDeclaredSize } from "../../image/image-header.js";
+import { MAX_BROWSER_MEGAPIXELS } from "../../image/limits.js";
 import { applyOrientation, type Pixels } from "../../image/orientation.js";
+import { countFrames } from "../../media/detect.js";
+import { BROWSER_IMAGE_KINDS, type ImageKind } from "../../media/media.js";
+import type { FileReject } from "../../media/reject.js";
 import { err, ok, type Result } from "../../result.js";
 import { decodeWithWasm } from "./decode-wasm.js";
 import { inflate } from "./inflate.js";

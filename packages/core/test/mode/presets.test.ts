@@ -3,12 +3,12 @@ import { DEFAULT_MODE, MODES } from "../../src/mode/mode";
 import {
   IMAGE_PRESETS,
   OVERRIDE_RANGES,
-  VIDEO_LEVELS,
-  VIDEO_PRESETS,
   prepareImageOverrides,
   prepareVideoOverrides,
   resolveImagePreset,
   resolveVideoPreset,
+  VIDEO_LEVELS,
+  VIDEO_PRESETS,
 } from "../../src/mode/presets";
 import { err, ok } from "../../src/result";
 

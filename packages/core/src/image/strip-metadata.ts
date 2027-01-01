@@ -8,7 +8,7 @@
 
 // ─── Imports ───
 import type { ImageKind } from "../media/media.js";
-import { readOrientation, type Orientation } from "./exif.js";
+import { type Orientation, readOrientation } from "./exif.js";
 
 // ─── Constantes ───
 type Bytes = Uint8Array<ArrayBuffer>;

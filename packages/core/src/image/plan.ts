@@ -3,20 +3,20 @@
 // Sections : Imports · Fonctions exportées · Fonctions privées
 
 // ─── Imports ───
-import type { ImageFacts, ImagePlan } from "./image.js";
-import { MAX_WEBP_SIDE } from "./limits.js";
 import {
   IMAGE_KINDS,
-  VIDEO_KINDS,
   type ImageKind,
   type MediaKind,
+  VIDEO_KINDS,
   type VideoKind,
 } from "../media/media.js";
-import type { Mode } from "../mode/mode.js";
-import { resolveImagePreset, type ImageOverrides } from "../mode/presets.js";
 import type { FileReject } from "../media/reject.js";
-import { fitWithin } from "./resize.js";
+import type { Mode } from "../mode/mode.js";
+import { type ImageOverrides, resolveImagePreset } from "../mode/presets.js";
 import { err, ok, type Result } from "../result.js";
+import type { ImageFacts, ImagePlan } from "./image.js";
+import { MAX_WEBP_SIDE } from "./limits.js";
+import { fitWithin } from "./resize.js";
 
 // ─── Fonctions exportées ───
 export type Route =

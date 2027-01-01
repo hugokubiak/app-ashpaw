@@ -6,8 +6,8 @@
 import sharp, { type Sharp } from "sharp";
 import type { ImageFacts, ImagePlan } from "../../image/image.js";
 import { MAX_NODE_MEGAPIXELS } from "../../image/limits.js";
-import type { FileReject } from "../../media/reject.js";
 import { resample } from "../../image/resample.js";
+import type { FileReject } from "../../media/reject.js";
 import { err, ok, type Result } from "../../result.js";
 
 // ─── Fonctions exportées ───

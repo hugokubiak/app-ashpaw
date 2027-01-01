@@ -1,6 +1,6 @@
-import type { QueueView } from "../queue/view";
 import { Card } from "../../shared/ui/card";
 import { fr } from "../../texts/fr";
+import type { QueueView } from "../queue/view";
 import { FileRow } from "./file-row";
 import styles from "./file-list.module.css";
 

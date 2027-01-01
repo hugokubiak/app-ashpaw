@@ -3,7 +3,7 @@
 // Sections : Imports · État en mémoire · Actions
 
 // ─── Imports ───
-import { MODES, type Mode } from "@ashpaw/core";
+import { type Mode, MODES } from "@ashpaw/core";
 import { applyTrial, type FileJob } from "./job";
 import { readQueue, updateJob } from "./queue.store";
 import { readResult, readTrial, saveResult, saveTrial } from "./results.service";

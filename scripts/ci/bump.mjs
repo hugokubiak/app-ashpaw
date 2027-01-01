@@ -2,7 +2,7 @@
 // packages, and in package-lock.json.
 // Usage: npm run bump 1.2.3 (or 1.2.3-beta.1)
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const version = process.argv[2] ?? "";

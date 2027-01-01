@@ -1,6 +1,6 @@
 // Page de test : envoie un fichier du corpus au moteur, dans un vrai Worker.
-import type { CompressedImage, ImageOptions } from "../../../../src/image/image";
 import type { EngineRequest, EngineResponse } from "../../../../src/engine/messages";
+import type { CompressedImage, ImageOptions } from "../../../../src/image/image";
 import type { FileReject } from "../../../../src/media/reject";
 import type { Mode } from "../../../../src/mode/mode";
 

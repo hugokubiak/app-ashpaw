@@ -3,9 +3,9 @@
 // Sections : Imports · Préparation · Fonctions privées
 
 // ─── Imports ───
-import type { ImageFacts, ImageFactsDto } from "./image.js";
 import type { FileReject } from "../media/reject.js";
 import { err, ok, type Result } from "../result.js";
+import type { ImageFacts, ImageFactsDto } from "./image.js";
 
 // ─── Préparation ───
 /** Refuse une image sans dimensions, ou trop grande pour la mémoire de l'appareil. */

@@ -5,9 +5,9 @@
 // ─── Imports ───
 import sharp from "sharp";
 import type { ImageFacts } from "../../image/image.js";
+import { prepareImageFacts } from "../../image/image-facts.js";
 import { MAX_NODE_MEGAPIXELS } from "../../image/limits.js";
 import type { FileReject } from "../../media/reject.js";
-import { prepareImageFacts } from "../../image/image-facts.js";
 import { err, type Result } from "../../result.js";
 
 // ─── Fonctions exportées ───

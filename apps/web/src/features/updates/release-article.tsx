@@ -1,6 +1,6 @@
+import { fr } from "../../texts/fr";
 import { DefaultBanner } from "./default-banner";
 import type { Release } from "./release";
-import { fr } from "../../texts/fr";
 import styles from "./release-article.module.css";
 
 type ReleaseArticleProps = {

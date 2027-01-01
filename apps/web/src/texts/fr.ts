@@ -4,8 +4,8 @@
 
 // ─── Imports ───
 import {
-  formatMegapixels,
   type FileReject,
+  formatMegapixels,
   type MediaKind,
   type MetadataKind,
   type Mode,

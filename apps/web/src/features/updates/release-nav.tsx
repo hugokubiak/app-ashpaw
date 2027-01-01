@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import { Icon } from "../../shared/ui/icon";
 import { classNames } from "../../shared/lib/class-names";
+import { Icon } from "../../shared/ui/icon";
 import { fr } from "../../texts/fr";
 import styles from "./release-nav.module.css";
 

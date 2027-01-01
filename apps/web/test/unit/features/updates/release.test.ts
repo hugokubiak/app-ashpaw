@@ -4,8 +4,8 @@ import {
   findRelease,
   formatDate,
   prepareReleaseSource,
-  sortReleases,
   type Release,
+  sortReleases,
 } from "../../../../src/features/updates/release";
 
 const article = (...header: string[]): string => `---\n${header.join("\n")}\n---\n\ntexte\n`;
@@ -50,6 +50,28 @@ test("la plus récente d'abord, en comparant des nombres", () => {
     "0.10",
     "0.9",
     "0.0.1",
+  ]);
+});
+
+test("une préversion passe avant sa version finale", () => {
+  const versions = ["1.0.0-beta.2", "1.0.0", "1.0.0-beta.10", "1.0.0-alpha.1", "0.9"];
+  const sorted = sortReleases(versions.map((version) => ({ version })));
+  expect(sorted.map(({ version }) => version)).toEqual([
+    "1.0.0",
+    "1.0.0-beta.10",
+    "1.0.0-beta.2",
+    "1.0.0-alpha.1",
+    "0.9",
+  ]);
+});
+
+test("une version à deux nombres se compare aux préversions et aux correctifs", () => {
+  const versions = ["1.0-beta.1", "1.0", "1.0.1", "1.0.0-rc.1"].map((version) => ({ version }));
+  expect(sortReleases(versions).map(({ version }) => version)).toEqual([
+    "1.0.1",
+    "1.0",
+    "1.0.0-rc.1",
+    "1.0-beta.1",
   ]);
 });
 

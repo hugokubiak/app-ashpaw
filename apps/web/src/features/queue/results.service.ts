@@ -4,7 +4,7 @@
 // Sections : Imports · État en mémoire · Actions · Fonctions privées
 
 // ─── Imports ───
-import { MODES, type Mode } from "@ashpaw/core";
+import { type Mode, MODES } from "@ashpaw/core";
 import type { JobOutcome } from "./job";
 import { clearResults, readQueue, setPreview, setTrial } from "./queue.store";
 

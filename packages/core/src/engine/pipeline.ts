@@ -4,15 +4,15 @@
 // Sections : Imports · Types · Fonctions exportées
 
 // ─── Imports ───
-import type { CompressedImage, ImageFacts, ImageOptions, ImagePlan } from "../image/image.js";
-import type { ImageKind } from "../media/media.js";
-import type { Mode } from "../mode/mode.js";
-import type { FileReject } from "../media/reject.js";
-import { sniffKind } from "../media/detect.js";
 import { listMetadata } from "../image/exif.js";
+import type { CompressedImage, ImageFacts, ImageOptions, ImagePlan } from "../image/image.js";
 import { planImage, planOutput, planRoute } from "../image/plan.js";
-import { err, ok, type Result } from "../result.js";
 import { stripMetadata } from "../image/strip-metadata.js";
+import { sniffKind } from "../media/detect.js";
+import type { ImageKind } from "../media/media.js";
+import type { FileReject } from "../media/reject.js";
+import type { Mode } from "../mode/mode.js";
+import { err, ok, type Result } from "../result.js";
 
 // ─── Types ───
 export type OpenedImage = {

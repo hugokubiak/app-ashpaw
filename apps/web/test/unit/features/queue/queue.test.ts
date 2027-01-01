@@ -1,5 +1,8 @@
-import { MAX_FILES } from "../../../../src/features/queue/limits";
-import { err, ok, type CompressedImage, type FileReject, type Result } from "@ashpaw/core";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, test, vi } from "vitest";
+import { type CompressedImage, err, type FileReject, ok, type Result } from "@ashpaw/core";
 import { downloadFile } from "../../../../src/features/queue/downloads.service";
 import {
   addFiles,
@@ -8,13 +11,14 @@ import {
   recompressAll,
   removeFile,
 } from "../../../../src/features/queue/files.service";
-import { openComparison } from "../../../../src/features/queue/queue-runner.service";
+import { MAX_FILES } from "../../../../src/features/queue/limits";
 import {
   useAnimationNames,
   useComparison,
   useOutdatedCount,
   useQueueView,
 } from "../../../../src/features/queue/queue.store";
+import { openComparison } from "../../../../src/features/queue/queue-runner.service";
 import { chooseTrial, closeComparison } from "../../../../src/features/queue/trials.service";
 import {
   chooseMode,
@@ -25,10 +29,6 @@ import {
 import { readPreferences } from "../../../../src/features/settings/preferences.store";
 import { changeSettings } from "../../../../src/features/settings/settings.store";
 import { useToasts } from "../../../../src/features/toasts/toast.store";
-import { act, renderHook, waitFor } from "@testing-library/react";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { beforeEach, describe, expect, test, vi } from "vitest";
 import * as engine from "../../../../src/shared/platform/engine";
 
 type Answer = Result<CompressedImage, FileReject>;

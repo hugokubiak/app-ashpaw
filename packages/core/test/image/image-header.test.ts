@@ -1,9 +1,9 @@
 import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
-import { IMAGE_KINDS } from "../../src/media/media";
+import { readFixture } from "../../../../test/corpus/corpus";
 import { findIcc } from "../../src/image/color-profile";
 import { isTruncated, readDeclaredSize } from "../../src/image/image-header";
-import { readFixture } from "../../../../test/corpus/corpus";
+import { IMAGE_KINDS } from "../../src/media/media";
 
 describe("readDeclaredSize", () => {
   test.each([

@@ -1,7 +1,7 @@
 // Fails when a label used by labeler.yml, release.yml, dependabot.yml or an issue template
 // is missing from .github/labels.yml, or when labels.yml has duplicates or bad colors.
 // Needs the `yaml` package (devDependency of the root package.json).
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 
 const read = (path) => parse(readFileSync(path, "utf8"));

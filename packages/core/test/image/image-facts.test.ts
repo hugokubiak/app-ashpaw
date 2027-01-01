@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import { err, ok } from "../../src/result";
 import { prepareImageFacts } from "../../src/image/image-facts";
+import { err, ok } from "../../src/result";
 
 test("une image fixe a une seule image", () => {
   expect(prepareImageFacts({ width: 10, height: 20 }, 50)).toEqual(
