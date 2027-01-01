@@ -23,6 +23,9 @@ const usePreferencesStore = create<Preferences>()(() => preparePreferences(readS
 // ─── 3. Hooks de lecture ───
 export const useTheme = (): Theme => usePreferencesStore((state) => state.theme);
 
+/** `null` : suivre le mode par défaut. */
+export const useLastMode = (): Mode | null => usePreferencesStore((state) => state.mode);
+
 export const useLastScreen = (): string | null => usePreferencesStore((state) => state.lastScreen);
 
 /** Lecture hors d'un composant, pour les autres services. */

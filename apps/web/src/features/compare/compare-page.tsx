@@ -5,13 +5,10 @@
 // ─── 1. Imports ───
 import { useEffect } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router";
-import {
-  chooseTrial,
-  closeComparison,
-  downloadFile,
-  openComparison,
-  useComparison,
-} from "../queue/queue.store";
+import { downloadFile } from "../queue/downloads.service";
+import { openComparison } from "../queue/queue-runner.service";
+import { useComparison } from "../queue/queue.store";
+import { chooseTrial, closeComparison } from "../queue/trials.service";
 import { Button } from "../../shared/ui/button";
 import { Icon } from "../../shared/ui/icon";
 import { fr } from "../../texts/fr";
