@@ -25,6 +25,8 @@ jobs:
           node-version-file: .nvmrc
       - name: No em dash in tracked files
         run: node scripts/ci/check-style.mjs
+      - name: Section titles known, in order and listed in the header
+        run: node scripts/ci/check-sections.mjs
 
   check:
     name: check

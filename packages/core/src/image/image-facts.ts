@@ -1,14 +1,13 @@
 // Vérification des faits lus dans une image.
 //
-// Sections : 1. Imports · 2. Constantes locales (aucune ici : les limites arrivent en paramètre)
-// · 3. Préparation · 4. Fonctions exportées (aucune ici) · 5. Fonctions privées
+// Sections : Imports · Préparation · Fonctions privées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import type { ImageFacts, ImageFactsDto } from "./image.js";
 import type { FileReject } from "../media/reject.js";
 import { err, ok, type Result } from "../result.js";
 
-// ─── 3. Préparation ───
+// ─── Préparation ───
 /** Refuse une image sans dimensions, ou trop grande pour la mémoire de l'appareil. */
 export function prepareImageFacts(
   dto: ImageFactsDto,
@@ -21,6 +20,6 @@ export function prepareImageFacts(
   return ok({ width, height, frames });
 }
 
-// ─── 5. Fonctions privées ───
+// ─── Fonctions privées ───
 const isCount = (value: unknown): value is number =>
   typeof value === "number" && Number.isSafeInteger(value) && value > 0;

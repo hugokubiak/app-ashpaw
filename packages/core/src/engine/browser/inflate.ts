@@ -1,8 +1,8 @@
 // Décompression du profil de couleur d'un PNG.
 //
-// Sections : 1. Imports (aucun ici) · 2. Fonction exportée
+// Sections : Fonctions exportées
 
-// ─── 2. Fonction exportée ───
+// ─── Fonctions exportées ───
 /** Un profil fait quelques Ko. Au-delà, le fichier est piégé. */
 const MAX_PROFILE_BYTES = 4_000_000;
 

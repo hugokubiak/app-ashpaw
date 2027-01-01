@@ -1,11 +1,11 @@
 // Pont vers le localStorage. Il peut être plein, vide, abîmé, ou interdit en navigation privée.
 //
-// Sections : 1. Imports (aucun ici) · 2. Constantes · 3. Une fonction par opération
+// Sections : Constantes · Fonctions exportées
 
-// ─── 2. Constantes ───
+// ─── Constantes ───
 const PREFIX = "ashpaw:";
 
-// ─── 3. Une fonction par opération ───
+// ─── Fonctions exportées ───
 /** `null` si rien n'est lisible. La forme de la donnée reste à vérifier. */
 export function readStored(name: string): unknown {
   try {

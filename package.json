@@ -23,8 +23,9 @@
     "check:style": "node scripts/ci/check-style.mjs",
     "bump": "node scripts/ci/bump.mjs",
     "measure": "tsc -b && node scripts/dev/measure.mjs",
+    "check:sections": "node scripts/ci/check-sections.mjs",
     "check:labels": "node scripts/ci/check-labels.mjs",
-    "verify": "npm run check:style && npm run check:labels && npm run format:check && npm run typecheck && npm run lint && npm run test"
+    "verify": "npm run check:style && npm run check:sections && npm run check:labels && npm run format:check && npm run typecheck && npm run lint && npm run test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

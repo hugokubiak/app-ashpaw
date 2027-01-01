@@ -1,9 +1,9 @@
 // La boucle de travail : un fichier à la fois, dans l'ordre de dépôt, puis les essais de la
 // comparaison ouverte.
 //
-// Sections : 1. Imports · 2. État en mémoire · 3. Actions · 4. Fonctions privées
+// Sections : Imports · État en mémoire · Actions · Fonctions privées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import { err, type CompressedImage, type Mode } from "@ashpaw/core";
 import { EngineStoppedError, compressImage } from "../../shared/platform/engine";
 import { readSettings } from "../settings/settings.store";
@@ -12,10 +12,10 @@ import { readQueue, setTrial, updateJob } from "./queue.store";
 import { readSource, saveResult, saveTrial } from "./results.service";
 import { nextTrial, setCompared } from "./trials.service";
 
-// ─── 2. État en mémoire ───
+// ─── État en mémoire ───
 let isRunning = false;
 
-// ─── 3. Actions ───
+// ─── Actions ───
 /** Sans effet si la boucle tourne déjà : elle prendra les nouveaux fichiers à leur tour. */
 export async function runQueue(): Promise<void> {
   if (isRunning) return;
@@ -33,7 +33,7 @@ export function openComparison(id: string): void {
   void runQueue();
 }
 
-// ─── 4. Fonctions privées ───
+// ─── Fonctions privées ───
 function nextTask(): (() => Promise<void>) | null {
   const waiting = readQueue().jobs.find(({ status }) => status.kind === "waiting");
   if (waiting !== undefined) return () => runJob(waiting);

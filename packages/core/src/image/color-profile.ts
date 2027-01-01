@@ -3,14 +3,13 @@
 // Sert au navigateur, où chacun convertit à sa façon, ou pas du tout (Firefox dans un canvas).
 // Seuls les profils RVB à matrice sont lus, ceux des téléphones et des écrans.
 //
-// Sections : 1. Imports · 2. Constantes locales · 3. Préparation · 4. Fonctions exportées
-// · 5. Fonctions privées
+// Sections : Imports · Constantes · Préparation · Fonctions exportées · Fonctions privées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import type { ImageKind } from "../media/media.js";
 import { listJpegSegments, listPngChunks } from "./image-header.js";
 
-// ─── 2. Constantes locales ───
+// ─── Constantes ───
 type Vector = readonly [number, number, number];
 type Matrix = readonly [Vector, Vector, Vector];
 
@@ -30,7 +29,7 @@ const SRGB_TO_XYZ: Matrix = [
 ];
 const ENCODE_STEPS = 16_384;
 
-// ─── 3. Préparation ───
+// ─── Préparation ───
 /** Profil ICC tel qu'il est rangé dans le fichier. Celui d'un PNG est compressé. */
 export type EmbeddedIcc = {
   readonly data: Uint8Array<ArrayBuffer>;
@@ -61,7 +60,7 @@ export function parseColorProfile(icc: Uint8Array): ColorProfile | null {
   }
 }
 
-// ─── 4. Fonctions exportées ───
+// ─── Fonctions exportées ───
 /** Convertit des pixels RVBA en sRGB, sur place. La transparence ne change pas. */
 export function convertToSrgb(pixels: Uint8ClampedArray, { curves, matrix }: ColorProfile): void {
   const encode = buildEncodeTable();
@@ -80,7 +79,7 @@ export function convertToSrgb(pixels: Uint8ClampedArray, { curves, matrix }: Col
   }
 }
 
-// ─── 5. Fonctions privées ───
+// ─── Fonctions privées ───
 function findJpegIcc(bytes: Uint8Array): EmbeddedIcc | null {
   // Un profil peut être coupé en plusieurs segments numérotés.
   const parts = listJpegSegments(bytes)

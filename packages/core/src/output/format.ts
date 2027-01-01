@@ -1,17 +1,16 @@
 // Mise en forme des nombres affichés.
 //
-// Sections : 1. Imports · 2. Constantes locales · 3. Préparation (aucune ici)
-// · 4. Fonctions exportées
+// Sections : Imports · Constantes · Fonctions exportées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import type { Dimensions } from "../image/image.js";
 
-// ─── 2. Constantes locales ───
+// ─── Constantes ───
 const NO_BREAK_SPACE = "\u00a0";
 const MINUS = "\u2212";
 const UNITS = { fr: ["o", "Ko", "Mo", "Go"], en: ["B", "KB", "MB", "GB"] } as const;
 
-// ─── 4. Fonctions exportées ───
+// ─── Fonctions exportées ───
 /** « 10,7 Mo ». Une décimale à partir du Mo, et en dessous de 100 seulement. */
 export function formatBytes(bytes: number, locale: string): string {
   const units = locale.startsWith("fr") ? UNITS.fr : UNITS.en;

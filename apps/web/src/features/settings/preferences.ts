@@ -1,19 +1,19 @@
 // Ce dont le site se souvient d'une visite à l'autre.
 //
-// Sections : 1. Imports · 2. Dto · 3. Types sûrs · 4. Constantes · 5. Préparation
+// Sections : Imports · Dto · Types · Constantes · Préparation
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import { MODES, type Mode } from "@ashpaw/core";
 import { isRecord, pick } from "../../shared/lib/parse";
 
-// ─── 2. Dto ───
+// ─── Dto ───
 export type PreferencesDto = {
   readonly theme?: unknown;
   readonly mode?: unknown;
   readonly lastScreen?: unknown;
 };
 
-// ─── 3. Types sûrs ───
+// ─── Types ───
 export type Theme = (typeof THEMES)[number];
 
 export type Preferences = {
@@ -24,12 +24,12 @@ export type Preferences = {
   readonly lastScreen: string | null;
 };
 
-// ─── 4. Constantes ───
+// ─── Constantes ───
 export const THEMES = ["system", "light", "dark"] as const;
 
 export const DEFAULT_PREFERENCES: Preferences = { theme: "system", mode: null, lastScreen: null };
 
-// ─── 5. Préparation ───
+// ─── Préparation ───
 /** `screens` : les adresses qui existent. Un ancien écran disparu est oublié. */
 export function preparePreferences(value: unknown, screens: readonly string[]): Preferences {
   const dto: PreferencesDto = isRecord(value) ? value : {};

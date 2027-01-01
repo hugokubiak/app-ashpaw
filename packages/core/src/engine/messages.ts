@@ -1,14 +1,14 @@
 // Messages échangés entre un écran et le Web Worker du moteur.
 //
-// Sections : 1. Imports · 2. Types sûrs
+// Sections : Imports · Types
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import type { CompressedImage, ImageOptions } from "../image/image.js";
 import type { Mode } from "../mode/mode.js";
 import type { FileReject } from "../media/reject.js";
 import type { Result } from "../result.js";
 
-// ─── 2. Types sûrs ───
+// ─── Types ───
 export type EngineRequest = {
   readonly id: number;
   readonly bytes: Uint8Array<ArrayBuffer>;

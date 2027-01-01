@@ -1,8 +1,8 @@
 // Archive .zip, construite fichier par fichier.
 //
-// Sections : 1. Imports (à la demande) · 2. Constantes (aucune ici) · 5. Fonctions de transformation
+// Sections : Fonctions exportées
 
-// ─── 5. Fonctions de transformation ───
+// ─── Fonctions exportées ───
 export type ArchiveEntry = { readonly name: string; readonly blob: Blob };
 
 /** Les images sont déjà compressées : elles sont rangées telles quelles, donc vite. */

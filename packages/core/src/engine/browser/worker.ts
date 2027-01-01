@@ -1,12 +1,12 @@
 // Côté Worker du moteur : reçoit des fichiers, rend des résultats.
 //
-// Sections : 1. Imports · 2. Fonction exportée
+// Sections : Imports · Fonctions exportées
 
-// ─── 1. Imports ───
+// ─── Imports ───
 import type { EngineRequest, EngineResponse } from "../messages.js";
 import { compressImage } from "./compress-image.js";
 
-// ─── 2. Fonction exportée ───
+// ─── Fonctions exportées ───
 /** À appeler une fois, depuis le fichier d'entrée du Worker. */
 export function startWorker(): void {
   self.addEventListener("message", ({ data }: MessageEvent<EngineRequest>) => {

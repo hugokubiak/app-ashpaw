@@ -1,8 +1,8 @@
 // Formats de fichiers reconnus et produits.
 //
-// Sections : 1. Imports (aucun ici) · 2. Types sûrs · 3. Constantes du domaine
+// Sections : Types · Constantes
 
-// ─── 2. Types sûrs ───
+// ─── Types ───
 export type ImageKind = (typeof IMAGE_KINDS)[number];
 export type VideoKind = (typeof VIDEO_KINDS)[number];
 
@@ -14,7 +14,7 @@ export type MediaKind = ImageKind | VideoKind | RefusedKind;
 export type ImageOutput = "webp";
 export type VideoOutput = "mp4" | "webm";
 
-// ─── 3. Constantes du domaine ───
+// ─── Constantes ───
 export const IMAGE_KINDS = ["jpeg", "png", "webp", "avif", "tiff", "bmp", "gif", "heic"] as const;
 /** Formats d'image que sharp sait décoder. */
 export const NODE_IMAGE_KINDS = ["jpeg", "png", "webp", "avif", "tiff", "gif"] as const;
