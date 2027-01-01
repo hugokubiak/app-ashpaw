@@ -1,5 +1,9 @@
 // Vues prêtes à afficher, calculées à partir des faits d'un fichier.
+//
+// Sections : 1. Imports · 2. Types sûrs · 3. Constantes · 4. Fonctions exportées
+// · 5. Fonctions privées
 
+// ─── 1. Imports ───
 import {
   MODES,
   dedupeNames,
@@ -14,6 +18,7 @@ import {
 } from "@ashpaw/core";
 import type { FileJob, JobOutcome, JobStatus, Trials } from "./job";
 
+// ─── 2. Types sûrs ───
 export type ViewStatus =
   "waiting" | "running" | "done" | "kept-original" | "failed" | "unsupported";
 
@@ -94,6 +99,7 @@ export type ComparisonView = {
   readonly nextId: string | null;
 };
 
+// ─── 3. Constantes ───
 const ARROW = " → ";
 const MAX_TOWERS = 5;
 /** Un fichier minuscule reste visible à côté d'un énorme. */
@@ -106,6 +112,7 @@ const UNSUPPORTED: readonly FileReject["kind"][] = [
   "no-encoder",
 ];
 
+// ─── 4. Fonctions exportées ───
 export function buildQueueView(jobs: readonly FileJob[], locale: string): QueueView {
   const names = dedupeNames(jobs.map(resultName));
   const files = jobs.map((job, index) => buildFileView(job, locale, names[index]));
@@ -174,6 +181,7 @@ export function buildComparisonView(
   };
 }
 
+// ─── 5. Fonctions privées ───
 function buildModeChoice(
   { mode: current, size, status }: FileJob,
   mode: Mode,

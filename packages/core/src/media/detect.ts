@@ -1,9 +1,14 @@
 // Type réel d'un fichier, d'après ses premiers octets. Son nom n'est jamais regardé.
+//
+// Sections : 1. Imports · 2. Constantes locales · 3. Préparation · 4. Fonctions exportées
+// · 5. Fonctions privées
 
+// ─── 1. Imports ───
 import type { ImageKind, MediaKind } from "./media.js";
 import type { FileReject } from "./reject.js";
 import { err, ok, type Result } from "../result.js";
 
+// ─── 2. Constantes locales ───
 /** Octets à lire au début d'un fichier pour reconnaître son type. */
 export const SNIFF_LENGTH = 4096;
 
@@ -16,6 +21,7 @@ const BMP_HEADER_SIZES = [12, 40, 52, 56, 64, 108, 124];
 const SVG_START =
   /^\s*(?:<\?xml[^>]*>\s*|<!--[^]*?-->\s*|<!doctype[^>[]*(?:\[[^\]]*\])?\s*>\s*)*<svg[\s>]/i;
 
+// ─── 3. Préparation ───
 /** Reconnaît un fichier. Les premiers `SNIFF_LENGTH` octets suffisent. */
 export function sniffKind(bytes: Uint8Array): Result<MediaKind, FileReject> {
   if (bytes.length === 0) return err({ kind: "unreadable" });
@@ -23,6 +29,7 @@ export function sniffKind(bytes: Uint8Array): Result<MediaKind, FileReject> {
   return kind === null ? err({ kind: "unknown-format" }) : ok(kind);
 }
 
+// ─── 4. Fonctions exportées ───
 /** Nombre d'images d'un GIF ou d'un WebP, 1 s'il n'est pas animé. Demande le fichier entier. */
 export function countFrames(bytes: Uint8Array, format: ImageKind): number {
   if (format === "gif") return Math.max(1, countGifFrames(bytes));
@@ -30,6 +37,7 @@ export function countFrames(bytes: Uint8Array, format: ImageKind): number {
   return 1;
 }
 
+// ─── 5. Fonctions privées ───
 function countGifFrames(bytes: Uint8Array): number {
   let offset = 13 + colorTableSize(at(bytes, 10));
   let frames = 0;

@@ -1,6 +1,9 @@
 // Étapes communes aux moteurs navigateur et Node : reconnaître, ouvrir, décider, encoder,
 // choisir le fichier à rendre.
+//
+// Sections : 1. Imports · 2. Types d'un moteur · 3. Fonction exportée
 
+// ─── 1. Imports ───
 import type { CompressedImage, ImageFacts, ImageOptions, ImagePlan } from "../image/image.js";
 import type { ImageKind } from "../media/media.js";
 import type { Mode } from "../mode/mode.js";
@@ -11,6 +14,7 @@ import { planImage, planOutput, planRoute } from "../image/plan.js";
 import { err, ok, type Result } from "../result.js";
 import { stripMetadata } from "../image/strip-metadata.js";
 
+// ─── 2. Types d'un moteur ───
 export type OpenedImage = {
   readonly facts: ImageFacts;
   readonly encode: (plan: ImagePlan) => Promise<Result<Uint8Array<ArrayBuffer>, FileReject>>;
@@ -24,6 +28,7 @@ export type ImageEngine = {
   ) => Promise<Result<OpenedImage, FileReject>>;
 };
 
+// ─── 3. Fonction exportée ───
 export async function runImage(
   engine: ImageEngine,
   bytes: Uint8Array<ArrayBuffer>,

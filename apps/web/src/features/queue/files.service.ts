@@ -1,5 +1,8 @@
 // Ce que l'utilisateur fait des fichiers de la file : déposer, répondre, retirer, recompresser.
+//
+// Sections : 1. Imports · 2. État en mémoire · 3. Actions · 4. Fonctions privées
 
+// ─── 1. Imports ───
 import {
   SNIFF_LENGTH,
   countFrames,
@@ -27,10 +30,12 @@ import {
 } from "./queue.store";
 import { forget, forgetAll, forgetResults, saveSource } from "./results.service";
 
+// ─── 2. État en mémoire ───
 let lastId = 0;
 /** Places prises par les fichiers en cours de lecture, qui ne sont pas encore dans la file. */
 let reserved = 0;
 
+// ─── 3. Actions ───
 export async function addFiles(files: readonly File[]): Promise<void> {
   const { jobs, animations } = readQueue();
   const room = Math.max(0, MAX_FILES - jobs.length - animations.length - reserved);
@@ -90,6 +95,7 @@ export function recompressAll(): void {
   void runQueue();
 }
 
+// ─── 4. Fonctions privées ───
 type InspectedFile = {
   readonly file: File;
   readonly kind: Result<MediaKind, FileReject>;

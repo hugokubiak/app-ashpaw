@@ -3,10 +3,15 @@
 // Seuls les blocs utiles à l'affichage sont recopiés, dont le profil de couleur. L'orientation
 // EXIF est réécrite seule. Ce qui suit la fin de l'image (vidéo d'une photo animée, seconde
 // image, données du fabricant) disparaît.
+//
+// Sections : 1. Imports · 2. Constantes locales · 3. Préparation (aucune ici)
+// · 4. Fonctions exportées · 5. Fonctions privées
 
+// ─── 1. Imports ───
 import type { ImageKind } from "../media/media.js";
 import { readOrientation, type Orientation } from "./exif.js";
 
+// ─── 2. Constantes locales ───
 type Bytes = Uint8Array<ArrayBuffer>;
 
 const JPEG = { start: 0xd8, end: 0xd9, scan: 0xda, app0: 0xe0, exif: 0xe1, icc: 0xe2 };
@@ -22,6 +27,7 @@ const WEBP_FLAGS = { exif: 0x08, xmp: 0x04 };
 /** Extensions GIF qui règlent la boucle d'une animation ou ses couleurs. */
 const GIF_KEPT = ["NETSCAPE2.0", "ANIMEXTS1.0", "ICCRGBG1012"];
 
+// ─── 4. Fonctions exportées ───
 /** `null` si ce format ne peut pas être nettoyé, ou si le fichier est mal formé. */
 export function stripMetadata(bytes: Bytes, format: ImageKind): Bytes | null {
   try {
@@ -49,6 +55,7 @@ export function stripMetadata(bytes: Bytes, format: ImageKind): Bytes | null {
   }
 }
 
+// ─── 5. Fonctions privées ───
 function stripJpeg(bytes: Bytes): Bytes | null {
   const view = viewOf(bytes);
   const orientation = readOrientation(bytes, "jpeg");

@@ -1,5 +1,8 @@
 // Cadre du site : navigation et écran en cours.
+//
+// Sections : 1. Imports · 2. Composant
 
+// ─── 1. Imports ───
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import styles from "./app.module.css";
@@ -15,6 +18,7 @@ import { SettingsPage } from "../features/settings/settings-page";
 import { ToastList } from "../features/toasts/toast-list";
 import { fr } from "../texts/fr";
 
+// ─── 2. Composant ───
 const BUILT = [HOME, "/reglages"];
 
 export function App() {

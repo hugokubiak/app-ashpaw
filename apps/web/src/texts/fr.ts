@@ -1,5 +1,8 @@
 // Tous les textes de l'interface, et la traduction des codes du moteur.
+//
+// Sections : 1. Imports · 2. Textes · 3. Codes du moteur · 4. Fonctions privées
 
+// ─── 1. Imports ───
 import {
   formatMegapixels,
   type FileReject,
@@ -11,6 +14,7 @@ import type { ViewStatus } from "../features/queue/view";
 
 export const LOCALE = "fr";
 
+// ─── 2. Textes ───
 export const fr = {
   appName: "Ashpaw",
   navigation: {
@@ -131,6 +135,7 @@ export const fr = {
   placeholder: "cet écran arrive bientôt.",
 } as const;
 
+// ─── 3. Codes du moteur ───
 export const statusToText = (status: ViewStatus): string => {
   switch (status) {
     case "waiting":
@@ -182,6 +187,7 @@ const METADATA: Readonly<Record<MetadataKind, string>> = {
 
 export const metadataToText = (kind: MetadataKind): string => METADATA[kind];
 
+// ─── 4. Fonctions privées ───
 function plural(count: number, one: string, many: string): string {
   return `${String(count)} ${count > 1 ? many : one}`;
 }

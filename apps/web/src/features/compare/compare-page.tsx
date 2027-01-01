@@ -1,5 +1,8 @@
 // Écran de comparaison d'un fichier.
+//
+// Sections : 1. Imports · 2. Composant
 
+// ─── 1. Imports ───
 import { useEffect } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router";
 import { downloadFile } from "../queue/downloads.service";
@@ -15,6 +18,7 @@ import styles from "./compare-page.module.css";
 
 const LIST = "/compresser";
 
+// ─── 2. Composant ───
 export function ComparePage() {
   const { id = "" } = useParams();
   const navigate = useNavigate();

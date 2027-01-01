@@ -1,8 +1,12 @@
 // Décodeurs JPEG, PNG et WebP en WebAssembly, chargés au premier fichier de chaque format.
+//
+// Sections : 1. Imports · 2. Fonction exportée · 3. Fonctions privées
 
+// ─── 1. Imports ───
 import type { ImageKind } from "../../media/media.js";
 import type { Pixels } from "../../image/orientation.js";
 
+// ─── 2. Fonction exportée ───
 /**
  * Pixels tels qu'ils sont rangés, orientation EXIF non appliquée. `null` si le format n'a pas de
  * décodeur ici, ou si le fichier est refusé.
@@ -31,6 +35,7 @@ export async function decodeWithWasm(
   }
 }
 
+// ─── 3. Fonctions privées ───
 async function decodeJpeg(bytes: Uint8Array<ArrayBuffer>): Promise<Pixels> {
   const { default: decode, init } = await import("@jsquash/jpeg/decode.js");
   try {

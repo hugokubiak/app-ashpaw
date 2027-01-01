@@ -1,6 +1,9 @@
 // Un fichier déposé : où en est son traitement, et sa vie, de la création au changement de mode. Ne
 // garde que des faits : gains, libellés et totaux se calculent dans view.ts.
+//
+// Sections : 1. Imports · 2. Types sûrs · 3. Fonctions exportées
 
+// ─── 1. Imports ───
 import {
   DEFAULT_VIDEO_OUTPUT,
   planRoute,
@@ -15,6 +18,7 @@ import {
   type VideoOutput,
 } from "@ashpaw/core";
 
+// ─── 2. Types sûrs ───
 export type JobOutcome = {
   /** `original` : le résultat n'était pas plus léger, le fichier de départ est rendu. */
   readonly kept: "result" | "original";
@@ -47,6 +51,7 @@ export type FileJob = {
 /** Résultats de la même image dans d'autres modes. `failed` : la compression a échoué. */
 export type Trials = Readonly<Partial<Record<Mode, JobOutcome | "failed">>>;
 
+// ─── 3. Fonctions exportées ───
 export type NewFile = {
   readonly id: string;
   readonly name: string;

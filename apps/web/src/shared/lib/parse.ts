@@ -1,5 +1,8 @@
 // Outils de lecture d'une donnée inconnue.
+//
+// Sections : 1. Imports (aucun ici) · 2. Constantes (aucune ici) · 4. Fonctions de lecture dérivée
 
+// ─── 4. Fonctions de lecture dérivée ───
 export const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
   typeof value === "object" && value !== null;
 
