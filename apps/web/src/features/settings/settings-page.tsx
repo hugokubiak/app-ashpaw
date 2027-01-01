@@ -5,7 +5,7 @@
 // ─── 1. Imports ───
 import type { ReactNode } from "react";
 import { useParams } from "react-router";
-import { resetAll, setDefaultMode } from "../queue/queue.store";
+import { resetAll, setDefaultMode } from "./mode.store";
 import { setTheme, useTheme } from "./preferences.store";
 import { changeSettings, useSettings } from "./settings.store";
 import { MODES } from "@ashpaw/core";

@@ -1,24 +1,27 @@
 import { MAX_FILES } from "../../../../src/features/queue/limits";
 import { err, ok, type CompressedImage, type FileReject, type Result } from "@ashpaw/core";
+import { downloadFile } from "../../../../src/features/queue/downloads.service";
 import {
   addFiles,
   answerAnimations,
-  chooseMode,
-  chooseTrial,
   clearAll,
-  closeComparison,
-  downloadFile,
   recompressAll,
-  openComparison,
   removeFile,
-  resetAll,
-  setDefaultMode,
+} from "../../../../src/features/queue/files.service";
+import { openComparison } from "../../../../src/features/queue/queue-runner.service";
+import {
   useAnimationNames,
   useComparison,
-  useMode,
   useOutdatedCount,
   useQueueView,
 } from "../../../../src/features/queue/queue.store";
+import { chooseTrial, closeComparison } from "../../../../src/features/queue/trials.service";
+import {
+  chooseMode,
+  resetAll,
+  setDefaultMode,
+  useMode,
+} from "../../../../src/features/settings/mode.store";
 import { readPreferences } from "../../../../src/features/settings/preferences.store";
 import { changeSettings } from "../../../../src/features/settings/settings.store";
 import { useToasts } from "../../../../src/features/toasts/toast.store";

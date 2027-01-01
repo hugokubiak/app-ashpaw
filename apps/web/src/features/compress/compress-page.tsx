@@ -3,20 +3,16 @@
 // Sections : 1. Imports · 2. Composant
 
 // ─── 1. Imports ───
+import { downloadAll, downloadFile } from "../queue/downloads.service";
 import {
   addFiles,
   answerAnimations,
-  chooseMode,
   clearAll,
-  downloadAll,
-  downloadFile,
   recompressAll,
   removeFile,
-  useAnimationNames,
-  useMode,
-  useOutdatedCount,
-  useQueueView,
-} from "../queue/queue.store";
+} from "../queue/files.service";
+import { useAnimationNames, useOutdatedCount, useQueueView } from "../queue/queue.store";
+import { chooseMode, useMode } from "../settings/mode.store";
 import { Button } from "../../shared/ui/button";
 import { fr } from "../../texts/fr";
 import { AnimationDialog } from "./animation-dialog";
