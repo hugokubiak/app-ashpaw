@@ -1,8 +1,5 @@
 // Écran Réglages : un sous-menu sur ordinateur, tout à la suite sur téléphone.
-//
-// Sections : 1. Imports · 2. Sous-menu · 3. Composant
 
-// ─── 1. Imports ───
 import type { ReactNode } from "react";
 import { useParams } from "react-router";
 import { resetAll, setDefaultMode } from "./mode.store";
@@ -20,7 +17,6 @@ import { Setting } from "./setting";
 import { SettingsMenu, type SettingsSection } from "./settings-menu";
 import styles from "./settings-page.module.css";
 
-// ─── 2. Sous-menu ───
 const ROOT = "/reglages";
 const SLUGS: Readonly<Record<SettingsSection, string>> = {
   appearance: "apparence",
@@ -54,7 +50,6 @@ const ANIMATION_OPTIONS = ANIMATION_CHOICES.map((value) => ({
   label: fr.settings.animationChoices[value],
 }));
 
-// ─── 3. Composant ───
 export function SettingsPage() {
   const slug = useParams()["*"];
   const current = SECTIONS.find((section) => SLUGS[section] === slug) ?? "appearance";

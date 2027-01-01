@@ -1,8 +1,5 @@
 // Écran Compresser.
-//
-// Sections : 1. Imports · 2. Composant
 
-// ─── 1. Imports ───
 import { downloadAll, downloadFile } from "../queue/downloads.service";
 import {
   addFiles,
@@ -24,7 +21,6 @@ import { PrivacyPanel } from "./privacy-panel";
 import { TotalsPanel } from "./totals-panel";
 import styles from "./compress-page.module.css";
 
-// ─── 2. Composant ───
 export function CompressPage() {
   const queue = useQueueView();
   const mode = useMode();

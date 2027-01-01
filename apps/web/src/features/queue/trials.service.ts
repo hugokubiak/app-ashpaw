@@ -1,18 +1,13 @@
 // Essais des autres modes sur le fichier ouvert dans la comparaison.
-//
-// Sections : 1. Imports · 2. État en mémoire · 3. Actions
 
-// ─── 1. Imports ───
 import { MODES, type Mode } from "@ashpaw/core";
 import { applyTrial, type FileJob } from "./job";
 import { readQueue, updateJob } from "./queue.store";
 import { readResult, readTrial, saveResult, saveTrial } from "./results.service";
 
-// ─── 2. État en mémoire ───
 /** Fichier ouvert dans la comparaison : ses autres modes sont essayés quand la file est vide. */
 let comparedId: string | null = null;
 
-// ─── 3. Actions ───
 export function setCompared(id: string): void {
   comparedId = id;
 }

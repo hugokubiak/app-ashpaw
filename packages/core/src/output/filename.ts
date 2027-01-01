@@ -1,12 +1,7 @@
 // Noms des fichiers produits.
-//
-// Sections : 1. Imports · 2. Constantes locales (aucune ici) · 3. Préparation (aucune ici)
-// · 4. Fonctions exportées · 5. Fonctions privées
 
-// ─── 1. Imports ───
 import type { ImageOutput, VideoOutput } from "../media/media.js";
 
-// ─── 4. Fonctions exportées ───
 /** `IMG_2041.jpg` devient `IMG_2041.webp`. */
 export const outputName = (name: string, output: ImageOutput | VideoOutput): string =>
   `${splitExtension(name).stem}.${output}`;
@@ -26,7 +21,6 @@ export function dedupeNames(names: readonly string[]): readonly string[] {
   });
 }
 
-// ─── 5. Fonctions privées ───
 /** Un point en tête de nom n'annonce pas une extension : `.photo` n'en a pas. */
 function splitExtension(name: string): { readonly stem: string; readonly extension: string } {
   const dot = name.lastIndexOf(".");

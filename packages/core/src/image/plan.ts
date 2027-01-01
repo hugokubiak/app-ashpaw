@@ -1,9 +1,5 @@
 // Décisions prises avant de traiter un fichier. Le moteur les applique sans rien choisir.
-//
-// Sections : 1. Imports · 2. Constantes locales (aucune ici : les valeurs sont dans limits.ts)
-// · 3. Préparation (aucune ici) · 4. Fonctions exportées · 5. Fonctions privées
 
-// ─── 1. Imports ───
 import type { ImageFacts, ImagePlan } from "./image.js";
 import { MAX_WEBP_SIDE } from "./limits.js";
 import {
@@ -19,7 +15,6 @@ import type { FileReject } from "../media/reject.js";
 import { fitWithin } from "./resize.js";
 import { err, ok, type Result } from "../result.js";
 
-// ─── 4. Fonctions exportées ───
 export type Route =
   | { readonly media: "image"; readonly format: ImageKind }
   | { readonly media: "video"; readonly format: VideoKind };
@@ -58,6 +53,5 @@ export const planOutput = (
 ): "result" | "original" =>
   keepLighterOriginal && resultSize >= originalSize ? "original" : "result";
 
-// ─── 5. Fonctions privées ───
 const isOneOf = <T extends MediaKind>(kinds: readonly T[], kind: MediaKind): kind is T =>
   kinds.some((candidate) => candidate === kind);

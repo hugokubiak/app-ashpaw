@@ -1,8 +1,5 @@
 // Ce dont le site se souvient : thème, dernier mode, dernier écran.
-//
-// Sections : 1. Imports · 2. État privé · 3. Hooks de lecture · 4. Actions
 
-// ─── 1. Imports ───
 import type { Mode } from "@ashpaw/core";
 import { SCREENS } from "../navigation/screens";
 import {
@@ -14,13 +11,11 @@ import {
 import { readStored, writeStored } from "../../shared/platform/storage";
 import { create } from "zustand";
 
-// ─── 2. État privé ───
 const KEY = "preferences";
 const PATHS = SCREENS.map(({ path }) => path);
 
 const usePreferencesStore = create<Preferences>()(() => preparePreferences(readStored(KEY), PATHS));
 
-// ─── 3. Hooks de lecture ───
 export const useTheme = (): Theme => usePreferencesStore((state) => state.theme);
 
 /** `null` : suivre le mode par défaut. */
@@ -31,7 +26,6 @@ export const useLastScreen = (): string | null => usePreferencesStore((state) =>
 /** Lecture hors d'un composant, pour les autres services. */
 export const readPreferences = (): Preferences => usePreferencesStore.getState();
 
-// ─── 4. Actions ───
 export const setTheme = (theme: Theme): void => {
   save({ theme });
 };

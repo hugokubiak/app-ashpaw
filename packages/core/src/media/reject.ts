@@ -1,11 +1,7 @@
 // Codes des erreurs attendues. Chaque outil les traduit en texte pour ses utilisateurs.
-//
-// Sections : 1. Imports · 2. Types sûrs
 
-// ─── 1. Imports ───
 import type { ImageKind, ImageOutput, RefusedKind, VideoKind, VideoOutput } from "./media.js";
 
-// ─── 2. Types sûrs ───
 /** Le fichier ne peut pas être traité. */
 export type FileReject =
   /** Format reconnu, mais jamais pris en charge. */

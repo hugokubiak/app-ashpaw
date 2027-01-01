@@ -1,9 +1,6 @@
 // Ce que les écrans affichent de la file : les fichiers, les GIF en attente d'une réponse, les
 // aperçus et les essais. Le travail et les fichiers produits sont dans les .service.ts.
-//
-// Sections : 1. Imports · 2. État privé · 3. Hooks de lecture · 4. Actions
 
-// ─── 1. Imports ───
 import type { Mode } from "@ashpaw/core";
 import { create } from "zustand";
 import { LOCALE } from "../../texts/fr";
@@ -11,7 +8,6 @@ import { followMode, useMode } from "../settings/mode.store";
 import { changeMode, isOutdated, restartJob, type FileJob, type Trials } from "./job";
 import { buildComparisonView, buildQueueView, type ComparisonView, type QueueView } from "./view";
 
-// ─── 2. État privé ───
 type QueueState = {
   readonly jobs: readonly FileJob[];
   /** GIF animés, gardés à part tant que l'utilisateur n'a pas répondu. */
@@ -37,7 +33,6 @@ followMode((mode) => {
   useQueueStore.setState(({ jobs }) => ({ jobs: jobs.map((job) => changeMode(job, mode)) }));
 });
 
-// ─── 3. Hooks de lecture ───
 export function useQueueView(): QueueView {
   const jobs = useQueueStore((state) => state.jobs);
   return buildQueueView(jobs, LOCALE);
@@ -68,7 +63,6 @@ export function useComparison(
 /** Lecture hors d'un composant, pour les services. */
 export const readQueue = (): QueueState => useQueueStore.getState();
 
-// ─── 4. Actions ───
 export function addJobs(jobs: readonly FileJob[], animations: readonly FileJob[]): void {
   useQueueStore.setState((state) => ({
     jobs: [...state.jobs, ...jobs],

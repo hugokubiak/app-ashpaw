@@ -1,15 +1,10 @@
 // Lecture des données EXIF d'un JPEG, d'un PNG ou d'un WebP.
-//
-// Sections : 1. Imports · 2. Constantes locales · 3. Préparation · 4. Fonctions exportées
-// · 5. Fonctions privées
 
-// ─── 1. Imports ───
 import type { MetadataKind } from "./image.js";
 import type { ImageKind } from "../media/media.js";
 import { findIcc } from "./color-profile.js";
 import { listJpegSegments, listPngChunks } from "./image-header.js";
 
-// ─── 2. Constantes locales ───
 const LITTLE_ENDIAN = 0x4949;
 const EXIF_HEADER = 0x45786966;
 const TAGS = {
@@ -29,14 +24,12 @@ const TAGS = {
 /** De 1 (droite) à 8, selon la norme EXIF. */
 export type Orientation = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
-// ─── 3. Préparation ───
 /** 1 si l'orientation est absente ou illisible. */
 export function readOrientation(bytes: Uint8Array, format: ImageKind): Orientation {
   const value = readTags(bytes, format).get(TAGS.orientation) ?? 1;
   return isOrientation(value) ? value : 1;
 }
 
-// ─── 4. Fonctions exportées ───
 /** Ce que le fichier dit de son auteur, de son appareil ou de son lieu, à montrer une fois retiré. */
 export function listMetadata(
   bytes: Uint8Array<ArrayBuffer>,
@@ -55,7 +48,6 @@ export function listMetadata(
   return found.filter(([, isPresent]) => isPresent).map(([kind]) => kind);
 }
 
-// ─── 5. Fonctions privées ───
 type View = { readonly data: DataView; readonly isLittle: boolean };
 
 /** Étiquettes des deux premiers répertoires, avec leur valeur quand elle tient sur 16 bits. */

@@ -1,11 +1,8 @@
 // Règles de lint du monorepo.
 //
-// Sections : 1. Imports · 2. Briques des frontières · 3. Configuration
-//
 // Une règle ESLint définie deux fois pour un même fichier garde la dernière définition, sans
 // fusion. Chaque bloc de frontière liste donc tout ce qui est interdit à ses fichiers.
 
-// ─── 1. Imports ───
 import { builtinModules } from "node:module";
 import js from "@eslint/js";
 import { defineConfig } from "eslint/config";
@@ -13,7 +10,6 @@ import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
-// ─── 2. Briques des frontières ───
 const banImport = (regex, message) => ({ regex, message });
 const imports = (...patterns) => ({ "no-restricted-imports": ["error", { patterns }] });
 
@@ -93,7 +89,6 @@ const NO_DOMAIN = ["Literal[value=", "TemplateElement[value.raw="].map((start) =
   message: "Aucun nom de domaine dans l'extension : la liste des sites exclus est dans le core.",
 }));
 
-// ─── 3. Configuration ───
 export default defineConfig(
   {
     ignores: [

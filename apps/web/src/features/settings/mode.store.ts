@@ -1,18 +1,13 @@
 // Le mode choisi : le dernier utilisé, sinon celui des réglages. Seule source de ce choix.
-//
-// Sections : 1. Imports · 2. État privé · 3. Hooks de lecture · 4. Actions
 
-// ─── 1. Imports ───
 import type { Mode } from "@ashpaw/core";
 import { readPreferences, rememberMode, resetPreferences, useLastMode } from "./preferences.store";
 import { changeSettings, readSettings, resetSettings, useDefaultMode } from "./settings.store";
 
-// ─── 2. État privé ───
 type Listener = (mode: Mode) => void;
 
 const listeners = new Set<Listener>();
 
-// ─── 3. Hooks de lecture ───
 export function useMode(): Mode {
   const last = useLastMode();
   const byDefault = useDefaultMode();
@@ -27,7 +22,6 @@ export function followMode(listener: Listener): void {
   listeners.add(listener);
 }
 
-// ─── 4. Actions ───
 export function chooseMode(mode: Mode): void {
   rememberMode(mode);
   notify();

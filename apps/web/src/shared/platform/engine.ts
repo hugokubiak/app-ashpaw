@@ -1,8 +1,5 @@
 // Pont vers le Web Worker du moteur.
-//
-// Sections : 1. Imports · 2. Worker · 3. Une fonction par opération · 4. Fonctions privées
 
-// ─── 1. Imports ───
 import type {
   CompressedImage,
   EngineRequest,
@@ -13,7 +10,6 @@ import type {
   Result,
 } from "@ashpaw/core";
 
-// ─── 2. Worker ───
 type Pending = {
   readonly resolve: (result: Result<CompressedImage, FileReject>) => void;
   readonly reject: (error: Error) => void;
@@ -28,7 +24,6 @@ export class EngineStoppedError extends Error {
   override readonly name = "EngineStoppedError";
 }
 
-// ─── 3. Une fonction par opération ───
 /** Compresse une image. `bytes` est transféré au Worker et ne doit plus servir ensuite. */
 export function compressImage(
   bytes: Uint8Array<ArrayBuffer>,
@@ -50,7 +45,6 @@ export function stopEngine(): void {
   shutDown(new EngineStoppedError());
 }
 
-// ─── 4. Fonctions privées ───
 function createWorker(): Worker {
   const created = new Worker(new URL("./engine.worker.ts", import.meta.url), { type: "module" });
   created.addEventListener("message", ({ data }: MessageEvent<EngineResponse>) => {
