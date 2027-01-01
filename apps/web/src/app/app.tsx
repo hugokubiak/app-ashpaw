@@ -15,11 +15,12 @@ import { Sidebar } from "../features/navigation/sidebar";
 import { TabBar } from "../features/navigation/tab-bar";
 import { PlaceholderPage } from "../features/placeholder/placeholder-page";
 import { SettingsPage } from "../features/settings/settings-page";
+import { UpdatesPage } from "../features/updates/updates-page";
 import { ToastList } from "../features/toasts/toast-list";
 import { fr } from "../texts/fr";
 
 // ─── Composant ───
-const BUILT = [HOME, "/reglages"];
+const BUILT = [HOME, "/reglages", "/nouveautes"];
 
 export function App() {
   const { pathname } = useLocation();
@@ -50,6 +51,7 @@ export function App() {
           <Route path={`${HOME}/:id`} element={<ComparePage />} />
           <Route path={HOME} element={<CompressPage />} />
           <Route path="/reglages/*" element={<SettingsPage />} />
+          <Route path="/nouveautes/:version?" element={<UpdatesPage />} />
           {SCREENS.filter(({ path }) => !BUILT.includes(path)).map(({ path, label }) => (
             <Route key={path} path={`${path}/*`} element={<PlaceholderPage title={label} />} />
           ))}

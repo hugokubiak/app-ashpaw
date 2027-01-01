@@ -1,0 +1,44 @@
+.nav {
+  display: flex;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.next {
+  margin-left: auto;
+}
+
+@media (width >= 840px) {
+  .nav {
+    display: contents;
+  }
+
+  .link {
+    position: sticky;
+    top: calc(50dvh - 22px);
+    grid-row: 1;
+    align-self: start;
+    margin-top: calc(50dvh - 50px);
+  }
+
+  .previous {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .next {
+    grid-column: 3;
+    justify-self: end;
+  }
+}

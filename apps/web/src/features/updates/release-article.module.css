@@ -1,0 +1,96 @@
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.version {
+  padding: 2px 9px;
+  border-radius: var(--radius-segment);
+  background: var(--text);
+  color: var(--text-inverted);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.date {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.banner {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+/* Contenu écrit en Markdown : ses balises n'ont pas de classe. */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.body h3,
+.body h4 {
+  margin: 6px 0 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--bg-surface-3);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.body h4 {
+  font-size: 14px;
+}
+
+.body ul,
+.body ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.body a {
+  color: inherit;
+}
+
+.body code {
+  padding: 1px 5px;
+  border-radius: var(--radius-badge);
+  background: var(--bg-surface-2);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.changes {
+  margin-top: 6px;
+  color: var(--text-muted);
+}
+
+.summary {
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+@media (width >= 840px) {
+  .article {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

@@ -1,0 +1,66 @@
+/* Tout est proportionnel à la largeur : 1cqw vaut 8,5 px sur la maquette. */
+.frame {
+  container-type: inline-size;
+}
+
+.banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5cqw;
+  overflow: hidden;
+  aspect-ratio: 850 / 380;
+  border-radius: var(--radius-card);
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    var(--bg-surface-2),
+    var(--bg-surface) 55%,
+    color-mix(in srgb, var(--bg-surface) 50%, var(--bg-content))
+  );
+  box-shadow: inset 0 0 0 1px var(--stroke);
+}
+
+.logo {
+  position: relative;
+  font-size: 17.6cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.bars {
+  position: relative;
+  display: grid;
+  grid-template-columns: 66cqw auto;
+  align-items: center;
+  gap: 1.4cqw 1.9cqw;
+  font-size: max(1.76cqw, 9px);
+  font-weight: 600;
+}
+
+.before,
+.after {
+  height: 1.65cqw;
+  border-radius: 1cqw;
+  background: var(--bg-surface-3);
+}
+
+.after {
+  overflow: hidden;
+  background: var(--bg-surface-2);
+}
+
+.after::before {
+  display: block;
+  width: calc(var(--ratio) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--text);
+  content: "";
+}
+
+.muted {
+  color: var(--text-muted);
+}

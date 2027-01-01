@@ -131,6 +131,13 @@ export const fr = {
     resetNote: "remet aussi le thème et oublie ton dernier mode. tes fichiers ne bougent pas.",
     reset: "rétablir les réglages par défaut",
   },
+  updates: {
+    empty: "aucune version publiée pour l'instant.",
+    versions: "versions",
+    previous: (version: string) => `version précédente, ${version}`,
+    next: (version: string) => `version suivante, ${version}`,
+    allChanges: "tous les changements",
+  },
   toasts: { label: "messages", dismiss: "fermer" },
   placeholder: "cet écran arrive bientôt.",
 } as const;
