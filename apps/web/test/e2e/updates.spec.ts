@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 // Site construit avec les articles du dossier updates/, à côté de ce fichier.
 test.use({ baseURL: "http://localhost:5312" });

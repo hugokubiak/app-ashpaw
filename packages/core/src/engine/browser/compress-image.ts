@@ -4,11 +4,11 @@
 
 // ─── Imports ───
 import type { CompressedImage, ImageOptions } from "../../image/image.js";
-import type { Mode } from "../../mode/mode.js";
-import type { FileReject } from "../../media/reject.js";
-import { ok, type Result } from "../../result.js";
 import { resizeTo } from "../../image/resample.js";
-import { runImage, type ImageEngine } from "../pipeline.js";
+import type { FileReject } from "../../media/reject.js";
+import type { Mode } from "../../mode/mode.js";
+import { ok, type Result } from "../../result.js";
+import { type ImageEngine, runImage } from "../pipeline.js";
 import { decodeImage } from "./decode.js";
 import { encodeImage } from "./encode-image.js";
 

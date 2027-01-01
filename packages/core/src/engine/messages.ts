@@ -4,8 +4,8 @@
 
 // ─── Imports ───
 import type { CompressedImage, ImageOptions } from "../image/image.js";
-import type { Mode } from "../mode/mode.js";
 import type { FileReject } from "../media/reject.js";
+import type { Mode } from "../mode/mode.js";
 import type { Result } from "../result.js";
 
 // ─── Types ───

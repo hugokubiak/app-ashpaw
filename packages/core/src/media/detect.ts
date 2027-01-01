@@ -3,9 +3,9 @@
 // Sections : Imports · Constantes · Préparation · Fonctions exportées · Fonctions privées
 
 // ─── Imports ───
+import { err, ok, type Result } from "../result.js";
 import type { ImageKind, MediaKind } from "./media.js";
 import type { FileReject } from "./reject.js";
-import { err, ok, type Result } from "../result.js";
 
 // ─── Constantes ───
 /** Octets à lire au début d'un fichier pour reconnaître son type. */

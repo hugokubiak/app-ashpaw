@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
+import type { FileReject } from "@ashpaw/core";
+import type { FileJob, JobOutcome, JobStatus } from "../../../../src/features/queue/job";
 import {
   buildComparisonView,
   buildFileView,
   buildQueueView,
 } from "../../../../src/features/queue/view";
-import type { FileJob, JobOutcome, JobStatus } from "../../../../src/features/queue/job";
-import type { FileReject } from "@ashpaw/core";
 
 const plain = (text: string | undefined): string | undefined =>
   text?.replaceAll(/[\u00a0\u202f]/g, " ");

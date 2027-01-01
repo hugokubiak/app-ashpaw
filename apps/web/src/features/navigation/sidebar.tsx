@@ -1,7 +1,7 @@
 import { Logo } from "../../shared/ui/logo";
-import { SidebarTab } from "./sidebar-tab";
 import { fr } from "../../texts/fr";
-import { PAGES, TOOLS, type Screen } from "./screens";
+import { PAGES, type Screen, TOOLS } from "./screens";
+import { SidebarTab } from "./sidebar-tab";
 import styles from "./sidebar.module.css";
 
 const renderTabs = (screens: readonly Screen[]) =>

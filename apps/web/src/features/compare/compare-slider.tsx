@@ -7,18 +7,18 @@
 
 // ─── Imports ───
 import {
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
   useEffect,
   useEffectEvent,
   useRef,
   useState,
-  type CSSProperties,
-  type KeyboardEvent,
-  type PointerEvent,
 } from "react";
+import { classNames } from "../../shared/lib/class-names";
 import { Switcher } from "../../shared/ui/switcher";
 import { fr } from "../../texts/fr";
-import { classNames } from "../../shared/lib/class-names";
-import { START, clampSplit, moveBy, zoomTo, type Framing, type Point } from "./framing";
+import { clampSplit, type Framing, moveBy, type Point, START, zoomTo } from "./framing";
 import styles from "./compare-slider.module.css";
 
 // ─── Props ───

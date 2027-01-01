@@ -1,6 +1,7 @@
 // Les versions présentées dans Nouveautés : lecture d'un article, ordre et voisins.
 //
 // Sections : Imports · Dto · Types · Préparation · Fonctions exportées
+// · Fonctions privées
 
 // ─── Imports ───
 import { err, ok, type Result } from "@ashpaw/core";
@@ -69,11 +70,10 @@ export function findChanges(changelog: string, version: string): string | null {
   return body === "" ? null : body;
 }
 
-/** La plus récente d'abord. `0.10` vient après `0.9`. */
+/** La plus récente d'abord. `0.10` vient après `0.9`, et `1.0.0` après `1.0.0-beta.1`. */
 export const sortReleases = <T extends { readonly version: string }>(
   releases: readonly T[],
-): readonly T[] =>
-  releases.toSorted((a, b) => b.version.localeCompare(a.version, "en", { numeric: true }));
+): readonly T[] => releases.toSorted((a, b) => compareVersions(b.version, a.version));
 
 /** Sans version demandée, la plus récente. `null` si elle n'existe pas. */
 export function findRelease(
@@ -97,3 +97,22 @@ export function findRelease(
 /** « 28 octobre 2026 » */
 export const formatDate = (date: string, locale: string): string =>
   new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(date));
+
+// ─── Fonctions privées ───
+/** Une préversion précède sa version finale. */
+function compareVersions(a: string, b: string): number {
+  const [numbersA = "", labelA] = a.split(/-(.*)/);
+  const [numbersB = "", labelB] = b.split(/-(.*)/);
+  const numbers = compareNumeric(toFullVersion(numbersA), toFullVersion(numbersB));
+  if (numbers !== 0 || labelA === labelB) return numbers;
+  if (labelA === undefined) return 1;
+  if (labelB === undefined) return -1;
+  return compareNumeric(labelA, labelB);
+}
+
+/** `0.3` désigne la même version que `0.3.0`. */
+const toFullVersion = (version: string): string =>
+  version.split(".").length === 2 ? `${version}.0` : version;
+
+const compareNumeric = (a: string, b: string): number =>
+  a.localeCompare(b, "en", { numeric: true });

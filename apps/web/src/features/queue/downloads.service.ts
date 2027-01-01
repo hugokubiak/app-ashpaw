@@ -4,7 +4,7 @@
 
 // ─── Imports ───
 import { buildArchive } from "../../shared/platform/archive";
-import { LOCALE, fr } from "../../texts/fr";
+import { fr, LOCALE } from "../../texts/fr";
 import { showToast } from "../toasts/toast.store";
 import { archiveName } from "./archive-name";
 import { readQueue } from "./queue.store";

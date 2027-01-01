@@ -1,10 +1,10 @@
 import * as fc from "fast-check";
 import sharp from "sharp";
 import { describe, expect, test } from "vitest";
-import { IMAGE_KINDS, type ImageKind } from "../../src/media/media";
+import { readFixture } from "../../../../test/corpus/corpus";
 import { listMetadata } from "../../src/image/exif";
 import { stripMetadata } from "../../src/image/strip-metadata";
-import { readFixture } from "../../../../test/corpus/corpus";
+import { IMAGE_KINDS, type ImageKind } from "../../src/media/media";
 
 const bytesOf = (buffer: Buffer): Uint8Array<ArrayBuffer> => new Uint8Array(buffer);
 const contains = (bytes: Uint8Array, text: string): boolean =>

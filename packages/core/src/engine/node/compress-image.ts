@@ -5,10 +5,10 @@
 // ─── Imports ───
 import type { CompressedImage, ImageOptions } from "../../image/image.js";
 import { NODE_IMAGE_KINDS } from "../../media/media.js";
-import type { Mode } from "../../mode/mode.js";
 import type { FileReject } from "../../media/reject.js";
+import type { Mode } from "../../mode/mode.js";
 import { err, ok, type Result } from "../../result.js";
-import { runImage, type ImageEngine } from "../pipeline.js";
+import { type ImageEngine, runImage } from "../pipeline.js";
 import { encodeImage } from "./encode-image.js";
 import { readImage } from "./read-image.js";
 

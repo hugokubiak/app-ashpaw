@@ -1,5 +1,5 @@
 // Plugin Vite : construit le module virtual:updates à partir des articles et du journal.
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { normalizePath, type Plugin } from "vite";
 import { findChanges, prepareReleaseSource, sortReleases } from "../src/features/updates/release";

@@ -1,10 +1,10 @@
-import type { ComparisonView } from "../queue/view";
 import type { Mode } from "@ashpaw/core";
+import { classNames } from "../../shared/lib/class-names";
 import { Button } from "../../shared/ui/button";
 import { Card } from "../../shared/ui/card";
 import { Icon } from "../../shared/ui/icon";
 import { fr, metadataToText } from "../../texts/fr";
-import { classNames } from "../../shared/lib/class-names";
+import type { ComparisonView } from "../queue/view";
 import styles from "./details-panel.module.css";
 
 type DetailsPanelProps = {

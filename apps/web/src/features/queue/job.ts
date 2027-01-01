@@ -5,15 +5,15 @@
 
 // ─── Imports ───
 import {
-  DEFAULT_VIDEO_OUTPUT,
-  planRoute,
   type CompressedImage,
+  DEFAULT_VIDEO_OUTPUT,
   type Dimensions,
   type FileReject,
   type ImageOutput,
   type MediaKind,
   type MetadataKind,
   type Mode,
+  planRoute,
   type Result,
   type VideoOutput,
 } from "@ashpaw/core";

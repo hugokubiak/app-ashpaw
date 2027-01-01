@@ -3,9 +3,9 @@
 // Sections : Imports · Constantes · Préparation · Fonctions exportées · Fonctions privées
 
 // ─── Imports ───
-import type { MetadataKind } from "./image.js";
 import type { ImageKind } from "../media/media.js";
 import { findIcc } from "./color-profile.js";
+import type { MetadataKind } from "./image.js";
 import { listJpegSegments, listPngChunks } from "./image-header.js";
 
 // ─── Constantes ───

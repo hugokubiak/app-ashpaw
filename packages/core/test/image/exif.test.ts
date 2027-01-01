@@ -1,7 +1,7 @@
 import sharp from "sharp";
 import { expect, test } from "vitest";
-import { listMetadata } from "../../src/image/exif";
 import { readFixture } from "../../../../test/corpus/corpus";
+import { listMetadata } from "../../src/image/exif";
 
 test("toutes les informations personnelles sont nommées", () => {
   expect(listMetadata(readFixture("metadata.jpg"), "jpeg")).toEqual([

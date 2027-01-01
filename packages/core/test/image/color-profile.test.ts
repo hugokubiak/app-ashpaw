@@ -1,15 +1,15 @@
+import { inflateSync } from "node:zlib";
 import * as fc from "fast-check";
 import sharp from "sharp";
-import { inflateSync } from "node:zlib";
 import { describe, expect, test } from "vitest";
+import { readFixture } from "../../../../test/corpus/corpus";
 import {
+  type ColorProfile,
   convertToSrgb,
   findIcc,
   parseColorProfile,
-  type ColorProfile,
 } from "../../src/image/color-profile";
 import type { ImageKind } from "../../src/media/media";
-import { readFixture } from "../../../../test/corpus/corpus";
 
 /** Profil d'une image JPEG ou WebP, où il n'est pas compressé. */
 function readProfile(bytes: Uint8Array<ArrayBuffer>, format: ImageKind): ColorProfile | null {

@@ -4,11 +4,11 @@
 // Sections : Imports · État privé · Hooks de lecture · Actions
 
 // ─── Imports ───
-import type { Mode } from "@ashpaw/core";
 import { create } from "zustand";
+import type { Mode } from "@ashpaw/core";
 import { LOCALE } from "../../texts/fr";
 import { followMode, useMode } from "../settings/mode.store";
-import { changeMode, isOutdated, restartJob, type FileJob, type Trials } from "./job";
+import { changeMode, type FileJob, isOutdated, restartJob, type Trials } from "./job";
 import { buildComparisonView, buildQueueView, type ComparisonView, type QueueView } from "./view";
 
 // ─── État privé ───

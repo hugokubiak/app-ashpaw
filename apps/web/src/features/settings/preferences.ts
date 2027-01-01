@@ -3,7 +3,7 @@
 // Sections : Imports · Dto · Types · Constantes · Préparation
 
 // ─── Imports ───
-import { MODES, type Mode } from "@ashpaw/core";
+import { type Mode, MODES } from "@ashpaw/core";
 import { isRecord, pick } from "../../shared/lib/parse";
 
 // ─── Dto ───

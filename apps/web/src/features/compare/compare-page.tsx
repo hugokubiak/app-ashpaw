@@ -5,18 +5,17 @@
 // ─── Imports ───
 import { useEffect } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router";
-import { downloadFile } from "../queue/downloads.service";
-import { openComparison } from "../queue/queue-runner.service";
-import { useComparison } from "../queue/queue.store";
-import { chooseTrial, closeComparison } from "../queue/trials.service";
 import { Button } from "../../shared/ui/button";
 import { Icon } from "../../shared/ui/icon";
 import { fr } from "../../texts/fr";
+import { PATHS } from "../navigation/screens";
+import { downloadFile } from "../queue/downloads.service";
+import { useComparison } from "../queue/queue.store";
+import { openComparison } from "../queue/queue-runner.service";
+import { chooseTrial, closeComparison } from "../queue/trials.service";
 import { CompareSlider } from "./compare-slider";
 import { DetailsPanel } from "./details-panel";
 import styles from "./compare-page.module.css";
-
-const LIST = "/compresser";
 
 // ─── Composant ───
 export function ComparePage() {
@@ -31,17 +30,17 @@ export function ComparePage() {
   }, [id]);
 
   // La file vit en mémoire : après un rechargement, il n'y a plus rien à comparer.
-  if (comparison === null) return <Navigate to={LIST} replace />;
+  if (comparison === null) return <Navigate to={PATHS.compress} replace />;
 
   const { view, preview } = comparison;
   const { file, result, position, count, previousId, nextId } = view;
   const handleOpen = (target: string | null) => {
-    if (target !== null) void navigate(`${LIST}/${target}`, { replace: true });
+    if (target !== null) void navigate(`${PATHS.compress}/${target}`, { replace: true });
   };
 
   return (
     <div className={styles["page"]}>
-      <Link to={LIST} className={styles["back"]}>
+      <Link to={PATHS.compress} className={styles["back"]}>
         <Icon name="back" />
         {fr.compare.back}
       </Link>

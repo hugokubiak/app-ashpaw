@@ -3,22 +3,23 @@
 // Sections : Imports · État privé · Hooks de lecture · Actions
 
 // ─── Imports ───
+import { create } from "zustand";
 import type { Mode } from "@ashpaw/core";
-import { SCREENS } from "../navigation/screens";
+import { readStored, writeStored } from "../../shared/platform/storage";
+import { PATHS } from "../navigation/screens";
 import {
-  preparePreferences,
   DEFAULT_PREFERENCES,
   type Preferences,
+  preparePreferences,
   type Theme,
 } from "./preferences";
-import { readStored, writeStored } from "../../shared/platform/storage";
-import { create } from "zustand";
 
 // ─── État privé ───
 const KEY = "preferences";
-const PATHS = SCREENS.map(({ path }) => path);
 
-const usePreferencesStore = create<Preferences>()(() => preparePreferences(readStored(KEY), PATHS));
+const usePreferencesStore = create<Preferences>()(() =>
+  preparePreferences(readStored(KEY), Object.values(PATHS)),
+);
 
 // ─── Hooks de lecture ───
 export const useTheme = (): Theme => usePreferencesStore((state) => state.theme);

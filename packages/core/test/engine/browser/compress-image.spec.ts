@@ -1,10 +1,10 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import sharp from "sharp";
-import type { FileReject } from "../../../src/media/reject";
+import { readFixture } from "../../../../../test/corpus/corpus";
 import type { ImageOptions } from "../../../src/image/image";
+import type { FileReject } from "../../../src/media/reject";
 import type { Mode } from "../../../src/mode/mode";
 import { compressImage as compressInNode } from "../../../src/node";
-import { readFixture } from "../../../../../test/corpus/corpus";
 import type { Report } from "./harness/main";
 
 test.use({ baseURL: "http://localhost:5310" });

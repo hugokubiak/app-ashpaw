@@ -6,14 +6,15 @@
 import { useEffect, useEffectEvent } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
 import { releases } from "virtual:updates";
-import { LOCALE, fr } from "../../texts/fr";
+import { fr, LOCALE } from "../../texts/fr";
+import { PATHS } from "../navigation/screens";
 import { findRelease, formatDate } from "./release";
 import { ReleaseArticle } from "./release-article";
 import { ReleaseNav } from "./release-nav";
 import styles from "./updates-page.module.css";
 
 // ─── Constantes ───
-const ROOT = "/nouveautes";
+const ROOT = PATHS.updates;
 
 // ─── Composant ───
 export function UpdatesPage() {

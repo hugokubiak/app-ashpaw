@@ -3,6 +3,8 @@
 // Sections : Imports · Composant
 
 // ─── Imports ───
+import { Button } from "../../shared/ui/button";
+import { fr } from "../../texts/fr";
 import { downloadAll, downloadFile } from "../queue/downloads.service";
 import {
   addFiles,
@@ -13,8 +15,6 @@ import {
 } from "../queue/files.service";
 import { useAnimationNames, useOutdatedCount, useQueueView } from "../queue/queue.store";
 import { chooseMode, useMode } from "../settings/mode.store";
-import { Button } from "../../shared/ui/button";
-import { fr } from "../../texts/fr";
 import { AnimationDialog } from "./animation-dialog";
 import { DropZone } from "./drop-zone";
 import { FileList } from "./file-list";

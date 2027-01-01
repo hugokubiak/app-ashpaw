@@ -3,10 +3,10 @@
 // Sections : Imports · État privé · Hooks de lecture · Actions
 
 // ─── Imports ───
-import type { Mode } from "@ashpaw/core";
 import { create } from "zustand";
-import { prepareSettings, DEFAULT_SETTINGS, type Settings } from "./settings";
+import type { Mode } from "@ashpaw/core";
 import { readStored, writeStored } from "../../shared/platform/storage";
+import { DEFAULT_SETTINGS, prepareSettings, type Settings } from "./settings";
 
 // ─── État privé ───
 const KEY = "settings";

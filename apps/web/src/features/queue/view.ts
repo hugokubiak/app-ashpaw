@@ -4,16 +4,16 @@
 
 // ─── Imports ───
 import {
-  MODES,
   dedupeNames,
+  type FileReject,
   formatBytes,
   formatDimensions,
   formatGain,
-  outputName,
-  type FileReject,
   type MediaKind,
   type MetadataKind,
   type Mode,
+  MODES,
+  outputName,
 } from "@ashpaw/core";
 import type { FileJob, JobOutcome, JobStatus, Trials } from "./job";
 

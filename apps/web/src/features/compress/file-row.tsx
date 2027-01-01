@@ -1,13 +1,14 @@
-import type { FileView } from "../queue/view";
+import { Link } from "react-router";
+import { classNames } from "../../shared/lib/class-names";
 import { Badge } from "../../shared/ui/badge";
 import { Gauge } from "../../shared/ui/gauge";
 import { IconButton } from "../../shared/ui/icon-button";
 import { StatusDot } from "../../shared/ui/status-dot";
 import { WeightBar } from "../../shared/ui/weight-bar";
 import { codeToMessage, fr, statusToText } from "../../texts/fr";
-import { classNames } from "../../shared/lib/class-names";
+import { PATHS } from "../navigation/screens";
+import type { FileView } from "../queue/view";
 import { statusTone } from "./status-tone";
-import { Link } from "react-router";
 import styles from "./file-row.module.css";
 
 type FileRowProps = {
@@ -26,7 +27,10 @@ export function FileRow({ file, onDownload, onRemove }: FileRowProps) {
             {name}
           </span>
         ) : (
-          <Link to={`/compresser/${id}`} className={classNames(styles["name"], styles["link"])}>
+          <Link
+            to={`${PATHS.compress}/${id}`}
+            className={classNames(styles["name"], styles["link"])}
+          >
             {name}
           </Link>
         )}

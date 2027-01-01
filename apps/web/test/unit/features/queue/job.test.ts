@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { type CompressedImage, err, ok } from "@ashpaw/core";
 import {
   applyTrial,
   changeMode,
@@ -7,7 +8,6 @@ import {
   isOutdated,
   restartJob,
 } from "../../../../src/features/queue/job";
-import { err, ok, type CompressedImage } from "@ashpaw/core";
 
 const file = { id: "1", name: "photo.png", size: 100 };
 const waiting = createJob({ ...file, kind: ok("png") }, "balanced");

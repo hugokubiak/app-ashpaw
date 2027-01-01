@@ -5,23 +5,21 @@
 // ─── Imports ───
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
-import styles from "./app.module.css";
-import { rememberScreen, useLastScreen, useTheme } from "../features/settings/preferences.store";
-import { dismissToast, useToasts } from "../features/toasts/toast.store";
 import { ComparePage } from "../features/compare/compare-page";
 import { CompressPage } from "../features/compress/compress-page";
-import { HOME, SCREENS } from "../features/navigation/screens";
+import { HOME, PATHS, SCREENS } from "../features/navigation/screens";
 import { Sidebar } from "../features/navigation/sidebar";
 import { TabBar } from "../features/navigation/tab-bar";
 import { PlaceholderPage } from "../features/placeholder/placeholder-page";
+import { rememberScreen, useLastScreen, useTheme } from "../features/settings/preferences.store";
 import { SettingsPage } from "../features/settings/settings-page";
-import { UpdatesPage } from "../features/updates/updates-page";
+import { dismissToast, useToasts } from "../features/toasts/toast.store";
 import { ToastList } from "../features/toasts/toast-list";
+import { UpdatesPage } from "../features/updates/updates-page";
 import { fr } from "../texts/fr";
+import styles from "./app.module.css";
 
 // ─── Composant ───
-const BUILT = [HOME, "/reglages", "/nouveautes"];
-
 export function App() {
   const { pathname } = useLocation();
   const toasts = useToasts();
@@ -48,13 +46,22 @@ export function App() {
       <Sidebar />
       <main className={styles["main"]}>
         <Routes>
-          <Route path={`${HOME}/:id`} element={<ComparePage />} />
-          <Route path={HOME} element={<CompressPage />} />
-          <Route path="/reglages/*" element={<SettingsPage />} />
-          <Route path="/nouveautes/:version?" element={<UpdatesPage />} />
-          {SCREENS.filter(({ path }) => !BUILT.includes(path)).map(({ path, label }) => (
-            <Route key={path} path={`${path}/*`} element={<PlaceholderPage title={label} />} />
-          ))}
+          <Route path={`${PATHS.compress}/:id`} element={<ComparePage />} />
+          <Route path={PATHS.compress} element={<CompressPage />} />
+          <Route path={`${PATHS.settings}/*`} element={<SettingsPage />} />
+          <Route path={`${PATHS.updates}/:version?`} element={<UpdatesPage />} />
+          <Route
+            path={`${PATHS.save}/*`}
+            element={<PlaceholderPage title={fr.navigation.save} />}
+          />
+          <Route
+            path={`${PATHS.support}/*`}
+            element={<PlaceholderPage title={fr.navigation.support} />}
+          />
+          <Route
+            path={`${PATHS.about}/*`}
+            element={<PlaceholderPage title={fr.navigation.about} />}
+          />
           <Route path="*" element={<Navigate to={lastScreen ?? HOME} replace />} />
         </Routes>
       </main>
