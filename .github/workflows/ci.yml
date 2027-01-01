@@ -24,7 +24,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - name: No em dash in tracked files
-        run: node scripts/check-style.mjs
+        run: node scripts/ci/check-style.mjs
 
   check:
     name: check

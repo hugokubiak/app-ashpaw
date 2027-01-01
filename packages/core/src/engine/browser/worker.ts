@@ -3,7 +3,7 @@
 // Sections : 1. Imports · 2. Fonction exportée
 
 // ─── 1. Imports ───
-import type { EngineRequest, EngineResponse } from "../../entity/engine.js";
+import type { EngineRequest, EngineResponse } from "../messages.js";
 import { compressImage } from "./compress-image.js";
 
 // ─── 2. Fonction exportée ───

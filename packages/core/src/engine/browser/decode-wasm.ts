@@ -3,8 +3,8 @@
 // Sections : 1. Imports · 2. Fonction exportée · 3. Fonctions privées
 
 // ─── 1. Imports ───
-import type { ImageKind } from "../../entity/media.js";
-import type { Pixels } from "../../utils/orientation.js";
+import type { ImageKind } from "../../media/media.js";
+import type { Pixels } from "../../image/orientation.js";
 
 // ─── 2. Fonction exportée ───
 /**

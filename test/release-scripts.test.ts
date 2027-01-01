@@ -15,7 +15,7 @@ const read = (file: string): unknown => JSON.parse(readFileSync(join(root, file)
 const run = (script: string, arg: string): number | null =>
   spawnSync(
     process.execPath,
-    [fileURLToPath(new URL(`../scripts/${script}`, import.meta.url)), arg],
+    [fileURLToPath(new URL(`../scripts/ci/${script}`, import.meta.url)), arg],
     { cwd: root },
   ).status;
 

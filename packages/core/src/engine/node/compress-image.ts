@@ -3,11 +3,11 @@
 // Sections : 1. Imports · 2. Fonction exportée · 3. Moteur
 
 // ─── 1. Imports ───
-import type { CompressedImage, ImageOptions } from "../../entity/image.js";
-import { NODE_IMAGE_KINDS } from "../../entity/media.js";
-import type { Mode } from "../../entity/mode.js";
-import type { FileReject } from "../../entity/reject.js";
-import { err, ok, type Result } from "../../utils/result.js";
+import type { CompressedImage, ImageOptions } from "../../image/image.js";
+import { NODE_IMAGE_KINDS } from "../../media/media.js";
+import type { Mode } from "../../mode/mode.js";
+import type { FileReject } from "../../media/reject.js";
+import { err, ok, type Result } from "../../result.js";
 import { runImage, type ImageEngine } from "../pipeline.js";
 import { encodeImage } from "./encode-image.js";
 import { readImage } from "./read-image.js";

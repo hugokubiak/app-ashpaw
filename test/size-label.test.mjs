@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { countLines, sizeLabel } from "../scripts/size-label.mjs";
+import { countLines, sizeLabel } from "../scripts/ci/size-label.mjs";
 
 const file = (path, additions, deletions = 0) => ({ path, additions, deletions });
 
@@ -12,9 +12,9 @@ test("countLines ignore le lockfile, le corpus et les fichiers binaires", () => 
   expect(
     countLines([
       file("package-lock.json", 900),
-      file("packages/core/test/fixtures/index.json", 300),
+      file("test/corpus/files/index.json", 300),
       file("apps/web/src/banner.webp", 50),
-      file("apps/web/src/app.tsx", 4),
+      file("apps/web/src/app/app.tsx", 4),
     ]),
   ).toBe(4);
 });

@@ -6,4 +6,4 @@ test-results/
 package-lock.json
 
 # Corpus de test
-packages/core/test/fixtures/
+test/corpus/files/

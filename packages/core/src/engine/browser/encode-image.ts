@@ -3,9 +3,9 @@
 // Sections : 1. Imports · 2. Fonction exportée · 3. Fonctions privées
 
 // ─── 1. Imports ───
-import type { ImagePlan } from "../../entity/image.js";
-import type { FileReject } from "../../entity/reject.js";
-import { err, ok, type Result } from "../../utils/result.js";
+import type { ImagePlan } from "../../image/image.js";
+import type { FileReject } from "../../media/reject.js";
+import { err, ok, type Result } from "../../result.js";
 
 // ─── 2. Fonction exportée ───
 /** `pixels` est déjà aux dimensions du plan. */

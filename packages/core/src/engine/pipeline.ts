@@ -4,15 +4,15 @@
 // Sections : 1. Imports · 2. Types d'un moteur · 3. Fonction exportée
 
 // ─── 1. Imports ───
-import type { CompressedImage, ImageFacts, ImageOptions, ImagePlan } from "../entity/image.js";
-import type { ImageKind } from "../entity/media.js";
-import type { Mode } from "../entity/mode.js";
-import type { FileReject } from "../entity/reject.js";
-import { sniffKind } from "../utils/detect.js";
-import { listMetadata } from "../utils/exif.js";
-import { planImage, planOutput, planRoute } from "../utils/plan.js";
-import { err, ok, type Result } from "../utils/result.js";
-import { stripMetadata } from "../utils/strip-metadata.js";
+import type { CompressedImage, ImageFacts, ImageOptions, ImagePlan } from "../image/image.js";
+import type { ImageKind } from "../media/media.js";
+import type { Mode } from "../mode/mode.js";
+import type { FileReject } from "../media/reject.js";
+import { sniffKind } from "../media/detect.js";
+import { listMetadata } from "../image/exif.js";
+import { planImage, planOutput, planRoute } from "../image/plan.js";
+import { err, ok, type Result } from "../result.js";
+import { stripMetadata } from "../image/strip-metadata.js";
 
 // ─── 2. Types d'un moteur ───
 export type OpenedImage = {
