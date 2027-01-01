@@ -5,7 +5,7 @@ import { unzipSync } from "fflate";
 
 test.use({ baseURL: "http://localhost:5311" });
 
-const FIXTURES = join(import.meta.dirname, "../../../packages/core/test/fixtures");
+const FIXTURES = join(import.meta.dirname, "../../../../test/corpus/files");
 const fixture = (name: string): string => join(FIXTURES, name);
 
 const row = (page: Page, name: string) => page.getByRole("listitem").filter({ hasText: name });

@@ -1,9 +1,9 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, test } from "vitest";
-import { App } from "../src/app";
-import { resetAll } from "../src/data/service/queue.service";
-import { SCREENS } from "../src/data/entity/screens";
+import { App } from "../../../src/app/app";
+import { resetAll } from "../../../src/features/queue/queue.store";
+import { SCREENS } from "../../../src/features/navigation/screens";
 
 beforeEach(resetAll);
 

@@ -50,11 +50,11 @@
       - any-glob-to-any-file:
           - "apps/extension/src/manifest.ts"
           - "apps/extension/src/background/**"
-          - "apps/web/src/data/api/**"
-          - "apps/web/src/data/entity/**"
+          - "apps/web/src/shared/platform/**"
+          - "apps/web/src/features/settings/**"
           - "apps/web/src/content/about/**"
 "security":
   - changed-files:
       - any-glob-to-any-file:
           - "apps/extension/src/manifest.ts"
-          - "packages/core/src/utils/detect.ts"
+          - "packages/core/src/media/detect.ts"

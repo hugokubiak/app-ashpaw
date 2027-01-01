@@ -1,12 +1,14 @@
-import { buildQueueView, createJob, finishJob, ok, type FileJob } from "@ashpaw/core";
+import { buildQueueView } from "../../../../src/features/queue/view";
+import { createJob, finishJob, type FileJob } from "../../../../src/features/queue/job";
+import { ok } from "@ashpaw/core";
+import { AnimationDialog } from "../../../../src/features/compress/animation-dialog";
+import { DropZone } from "../../../../src/features/compress/drop-zone";
+import { FileList } from "../../../../src/features/compress/file-list";
+import { OutdatedBanner } from "../../../../src/features/compress/outdated-banner";
+import { TotalsPanel } from "../../../../src/features/compress/totals-panel";
 import { createEvent, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, test, vi } from "vitest";
-import { AnimationDialog } from "../../src/feature/compress/animation-dialog";
-import { DropZone } from "../../src/feature/compress/drop-zone";
-import { FileList } from "../../src/feature/compress/file-list";
-import { OutdatedBanner } from "../../src/feature/compress/outdated-banner";
-import { TotalsPanel } from "../../src/feature/compress/totals-panel";
 
 const facts = { width: 2400, height: 1600, frames: 1 };
 const waiting = (id: string, name: string, size: number): FileJob =>

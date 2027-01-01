@@ -1,8 +1,9 @@
 import * as fc from "fast-check";
 import sharp from "sharp";
 import { describe, expect, test } from "vitest";
-import { applyOrientation, readOrientation, type Orientation } from "../../src/index";
-import { readFixture } from "../corpus";
+import { applyOrientation } from "../../src/image/orientation";
+import { readOrientation, type Orientation } from "../../src/image/exif";
+import { readFixture } from "../../../../test/corpus/corpus";
 
 const ORIENTATIONS: readonly Orientation[] = [1, 2, 3, 4, 5, 6, 7, 8];
 

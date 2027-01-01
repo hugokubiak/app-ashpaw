@@ -4,9 +4,9 @@
 // · 3. Préparation · 4. Fonctions exportées (aucune ici) · 5. Fonctions privées
 
 // ─── 1. Imports ───
-import type { ImageFacts, ImageFactsDto } from "../entity/image.js";
-import type { FileReject } from "../entity/reject.js";
-import { err, ok, type Result } from "./result.js";
+import type { ImageFacts, ImageFactsDto } from "./image.js";
+import type { FileReject } from "../media/reject.js";
+import { err, ok, type Result } from "../result.js";
 
 // ─── 3. Préparation ───
 /** Refuse une image sans dimensions, ou trop grande pour la mémoire de l'appareil. */

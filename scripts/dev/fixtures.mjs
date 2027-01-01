@@ -1,8 +1,8 @@
-// Builds and checks the test corpus in packages/core/test/fixtures.
+// Builds and checks the test corpus in test/corpus/files.
 // Usage:
-//   node scripts/fixtures.mjs import <source> <name>   copy a file without its personal metadata
-//   node scripts/fixtures.mjs make                     rebuild the generated files
-//   node scripts/fixtures.mjs check                    fail if personal metadata is left
+//   node scripts/dev/fixtures.mjs import <source> <name>   copy a file without its personal metadata
+//   node scripts/dev/fixtures.mjs make                     rebuild the generated files
+//   node scripts/dev/fixtures.mjs check                    fail if personal metadata is left
 // Needs exiftool (import, make, check) and ffmpeg (make), in the PATH or in EXIFTOOL and FFMPEG.
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { crc32, deflateSync } from "node:zlib";
 
-const DIR = fileURLToPath(new URL("../packages/core/test/fixtures/", import.meta.url));
+const DIR = fileURLToPath(new URL("../../test/corpus/files/", import.meta.url));
 const EXIFTOOL = process.env.EXIFTOOL ?? "exiftool";
 const FFMPEG = process.env.FFMPEG ?? "ffmpeg";
 
@@ -225,6 +225,6 @@ if (command === "import" && source && name) importFile(source, name);
 else if (command === "make") make();
 else if (command === "check") check();
 else {
-  console.error("Usage: node scripts/fixtures.mjs import <source> <name> | make | check");
+  console.error("Usage: node scripts/dev/fixtures.mjs import <source> <name> | make | check");
   process.exit(1);
 }

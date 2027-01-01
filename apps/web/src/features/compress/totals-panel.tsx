@@ -1,8 +1,8 @@
-import type { QueueView } from "@ashpaw/core";
-import type { CSSProperties } from "react";
+import type { QueueView } from "../queue/view";
 import { Card } from "../../shared/ui/card";
 import { WeightBar } from "../../shared/ui/weight-bar";
 import { fr } from "../../texts/fr";
+import type { CSSProperties } from "react";
 import styles from "./totals-panel.module.css";
 
 type TotalsPanelProps = {

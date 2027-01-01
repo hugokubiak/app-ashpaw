@@ -1,18 +1,16 @@
 import { describe, expect, test } from "vitest";
+import { DEFAULT_MODE, MODES } from "../../src/mode/mode";
 import {
-  DEFAULT_MODE,
   IMAGE_PRESETS,
-  MODES,
   OVERRIDE_RANGES,
   VIDEO_LEVELS,
   VIDEO_PRESETS,
-  err,
-  ok,
   prepareImageOverrides,
   prepareVideoOverrides,
   resolveImagePreset,
   resolveVideoPreset,
-} from "../../src/index";
+} from "../../src/mode/presets";
+import { err, ok } from "../../src/result";
 
 // Seul test qui recopie les valeurs : il les compare à la spécification.
 describe("valeurs de la spécification", () => {

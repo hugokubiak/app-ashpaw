@@ -3,13 +3,11 @@ import {
   applyTrial,
   changeMode,
   createJob,
-  err,
   finishJob,
   isOutdated,
-  ok,
   restartJob,
-  type CompressedImage,
-} from "../../src/index";
+} from "../../../../src/features/queue/job";
+import { err, ok, type CompressedImage } from "@ashpaw/core";
 
 const file = { id: "1", name: "photo.png", size: 100 };
 const waiting = createJob({ ...file, kind: ok("png") }, "balanced");

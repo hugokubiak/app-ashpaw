@@ -10,7 +10,7 @@ export default defineConfig({
     {
       // Banc d'essai du moteur.
       command: "npx vite --config packages/core/test/engine/browser/vite.config.ts",
-      url: "http://localhost:5310/test/engine/browser/harness/index.html",
+      url: "http://localhost:5310/packages/core/test/engine/browser/harness/index.html",
       reuseExistingServer: false,
     },
     {

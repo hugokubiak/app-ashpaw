@@ -8,7 +8,7 @@
 // · 4. Fonctions exportées · 5. Fonctions privées
 
 // ─── 1. Imports ───
-import type { ImageKind } from "../entity/media.js";
+import type { ImageKind } from "../media/media.js";
 import { readOrientation, type Orientation } from "./exif.js";
 
 // ─── 2. Constantes locales ───

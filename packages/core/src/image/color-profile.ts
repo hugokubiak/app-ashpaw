@@ -7,7 +7,7 @@
 // · 5. Fonctions privées
 
 // ─── 1. Imports ───
-import type { ImageKind } from "../entity/media.js";
+import type { ImageKind } from "../media/media.js";
 import { listJpegSegments, listPngChunks } from "./image-header.js";
 
 // ─── 2. Constantes locales ───

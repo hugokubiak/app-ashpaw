@@ -1,8 +1,9 @@
 import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
-import { SNIFF_LENGTH, err, countFrames, ok, sniffKind } from "../../src/index";
+import { SNIFF_LENGTH, countFrames, sniffKind } from "../../src/media/detect";
+import { err, ok } from "../../src/result";
 import { compressImage } from "../../src/node";
-import { FIXTURES, readFixture } from "../corpus";
+import { FIXTURES, readFixture } from "../../../../test/corpus/corpus";
 
 const text = (value: string): Uint8Array => new TextEncoder().encode(value);
 /** Une boîte `ftyp` : taille, type, marque principale, version, marques compatibles. */

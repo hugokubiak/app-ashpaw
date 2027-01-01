@@ -3,10 +3,10 @@
 // Sections : 1. Imports · 2. Types sûrs
 
 // ─── 1. Imports ───
-import type { CompressedImage, ImageOptions } from "./image.js";
-import type { Mode } from "./mode.js";
-import type { FileReject } from "./reject.js";
-import type { Result } from "../utils/result.js";
+import type { CompressedImage, ImageOptions } from "../image/image.js";
+import type { Mode } from "../mode/mode.js";
+import type { FileReject } from "../media/reject.js";
+import type { Result } from "../result.js";
 
 // ─── 2. Types sûrs ───
 export type EngineRequest = {

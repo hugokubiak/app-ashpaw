@@ -10,7 +10,7 @@ export type Fixture = Readonly<
   }
 >;
 
-export const FIXTURES_DIR = new URL("./fixtures/", import.meta.url);
+export const FIXTURES_DIR = new URL("./files/", import.meta.url);
 
 export const { files: FIXTURES } = JSON.parse(
   readFileSync(new URL("index.json", FIXTURES_DIR), "utf8"),

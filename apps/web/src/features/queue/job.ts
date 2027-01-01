@@ -1,18 +1,57 @@
-// Vie d'un fichier déposé : création, résultat, changement de mode.
+// Un fichier déposé : où en est son traitement, et sa vie, de la création au changement de mode. Ne
+// garde que des faits : gains, libellés et totaux se calculent dans view.ts.
 //
-// Sections : 1. Imports · 2. Constantes locales (aucune ici) · 3. Préparation (aucune ici)
-// · 4. Fonctions exportées
+// Sections : 1. Imports · 2. Types sûrs · 3. Fonctions exportées
 
 // ─── 1. Imports ───
-import type { CompressedImage } from "../entity/image.js";
-import type { FileJob, JobOutcome } from "../entity/job.js";
-import { DEFAULT_VIDEO_OUTPUT, type MediaKind } from "../entity/media.js";
-import type { Mode } from "../entity/mode.js";
-import type { FileReject } from "../entity/reject.js";
-import { planRoute } from "./plan.js";
-import type { Result } from "./result.js";
+import {
+  DEFAULT_VIDEO_OUTPUT,
+  planRoute,
+  type CompressedImage,
+  type Dimensions,
+  type FileReject,
+  type ImageOutput,
+  type MediaKind,
+  type MetadataKind,
+  type Mode,
+  type Result,
+  type VideoOutput,
+} from "@ashpaw/core";
 
-// ─── 4. Fonctions exportées ───
+// ─── 2. Types sûrs ───
+export type JobOutcome = {
+  /** `original` : le résultat n'était pas plus léger, le fichier de départ est rendu. */
+  readonly kept: "result" | "original";
+  readonly size: number;
+  readonly before: Dimensions;
+  readonly after: Dimensions;
+  readonly removedMetadata: readonly MetadataKind[];
+};
+
+export type JobStatus =
+  | { readonly kind: "waiting" }
+  /** De 0 à 1, `null` quand l'avancement est inconnu. */
+  | { readonly kind: "running"; readonly progress: number | null }
+  | { readonly kind: "finished"; readonly outcome: JobOutcome }
+  | { readonly kind: "failed"; readonly error: FileReject };
+
+export type FileJob = {
+  readonly id: string;
+  readonly name: string;
+  readonly size: number;
+  readonly mode: Mode;
+  /** Mode choisi pour ce fichier seul, depuis la comparaison. */
+  readonly hasOwnMode: boolean;
+  /** `null` si le contenu n'a pas été reconnu. */
+  readonly format: MediaKind | null;
+  readonly output: ImageOutput | VideoOutput;
+  readonly status: JobStatus;
+};
+
+/** Résultats de la même image dans d'autres modes. `failed` : la compression a échoué. */
+export type Trials = Readonly<Partial<Record<Mode, JobOutcome | "failed">>>;
+
+// ─── 3. Fonctions exportées ───
 export type NewFile = {
   readonly id: string;
   readonly name: string;

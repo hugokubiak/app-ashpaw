@@ -4,7 +4,7 @@
 // · 4. Fonctions exportées · 5. Fonctions privées
 
 // ─── 1. Imports ───
-import type { ImageOutput, VideoOutput } from "../entity/media.js";
+import type { ImageOutput, VideoOutput } from "../media/media.js";
 
 // ─── 4. Fonctions exportées ───
 /** `IMG_2041.jpg` devient `IMG_2041.webp`. */
@@ -24,12 +24,6 @@ export function dedupeNames(names: readonly string[]): readonly string[] {
     used.add(candidate.toLowerCase());
     return candidate;
   });
-}
-
-/** `ashpaw-2026-12-31.zip`, à la date locale de l'utilisateur. */
-export function archiveName(now: Date): string {
-  const pad = (value: number): string => String(value).padStart(2, "0");
-  return `ashpaw-${String(now.getFullYear())}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}.zip`;
 }
 
 // ─── 5. Fonctions privées ───

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { classNames } from "../../utils/class-names.utils";
+import { classNames } from "../lib/class-names";
 import styles from "./gauge.module.css";
 
 type WeightBarProps = {

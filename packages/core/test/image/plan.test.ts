@@ -1,17 +1,10 @@
 import { expect, test } from "vitest";
-import {
-  IMAGE_KINDS,
-  IMAGE_PRESETS,
-  MAX_WEBP_SIDE,
-  MODES,
-  REFUSED_KINDS,
-  VIDEO_KINDS,
-  err,
-  ok,
-  planImage,
-  planOutput,
-  planRoute,
-} from "../../src/index";
+import { IMAGE_KINDS, REFUSED_KINDS, VIDEO_KINDS } from "../../src/media/media";
+import { IMAGE_PRESETS } from "../../src/mode/presets";
+import { MAX_WEBP_SIDE } from "../../src/image/limits";
+import { MODES } from "../../src/mode/mode";
+import { err, ok } from "../../src/result";
+import { planImage, planOutput, planRoute } from "../../src/image/plan";
 
 test.each(IMAGE_KINDS)("%s va au moteur d'images", (format) => {
   expect(planRoute(format)).toEqual(ok({ media: "image", format }));

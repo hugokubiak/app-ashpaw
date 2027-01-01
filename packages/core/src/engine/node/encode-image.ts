@@ -4,11 +4,11 @@
 
 // ─── 1. Imports ───
 import sharp, { type Sharp } from "sharp";
-import type { ImageFacts, ImagePlan } from "../../entity/image.js";
-import { MAX_NODE_MEGAPIXELS } from "../../entity/limits.js";
-import type { FileReject } from "../../entity/reject.js";
-import { resample } from "../../utils/resample.js";
-import { err, ok, type Result } from "../../utils/result.js";
+import type { ImageFacts, ImagePlan } from "../../image/image.js";
+import { MAX_NODE_MEGAPIXELS } from "../../image/limits.js";
+import type { FileReject } from "../../media/reject.js";
+import { resample } from "../../image/resample.js";
+import { err, ok, type Result } from "../../result.js";
 
 // ─── 2. Fonction exportée ───
 /**

@@ -11,13 +11,13 @@ import {
   downloadFile,
   openComparison,
   useComparison,
-} from "../../data/service/queue.service";
+} from "../queue/queue.store";
 import { Button } from "../../shared/ui/button";
 import { Icon } from "../../shared/ui/icon";
 import { fr } from "../../texts/fr";
-import styles from "./compare-page.module.css";
 import { CompareSlider } from "./compare-slider";
 import { DetailsPanel } from "./details-panel";
+import styles from "./compare-page.module.css";
 
 const LIST = "/compresser";
 

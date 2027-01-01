@@ -4,7 +4,7 @@
 // · 4. Fonctions exportées
 
 // ─── 1. Imports ───
-import type { Dimensions } from "../entity/job.js";
+import type { Dimensions } from "../image/image.js";
 
 // ─── 2. Constantes locales ───
 const NO_BREAK_SPACE = "\u00a0";

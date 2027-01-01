@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 test.use({ baseURL: "http://localhost:5311" });
 
-const FIXTURES = join(import.meta.dirname, "../../../packages/core/test/fixtures");
+const FIXTURES = join(import.meta.dirname, "../../../../test/corpus/files");
 
 async function openFirst(page: Page): Promise<void> {
   await page.goto("/compresser");

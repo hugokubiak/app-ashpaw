@@ -1,16 +1,5 @@
-import {
-  MAX_FILES,
-  err,
-  ok,
-  type CompressedImage,
-  type FileReject,
-  type Result,
-} from "@ashpaw/core";
-import { act, renderHook, waitFor } from "@testing-library/react";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { beforeEach, describe, expect, test, vi } from "vitest";
-import * as engine from "../../src/data/api/engine";
+import { MAX_FILES } from "../../../../src/features/queue/limits";
+import { err, ok, type CompressedImage, type FileReject, type Result } from "@ashpaw/core";
 import {
   addFiles,
   answerAnimations,
@@ -29,14 +18,19 @@ import {
   useMode,
   useOutdatedCount,
   useQueueView,
-} from "../../src/data/service/queue.service";
-import { readPreferences } from "../../src/data/service/preferences.service";
-import { changeSettings } from "../../src/data/service/settings.service";
-import { useToasts } from "../../src/data/service/toast.service";
+} from "../../../../src/features/queue/queue.store";
+import { readPreferences } from "../../../../src/features/settings/preferences.store";
+import { changeSettings } from "../../../../src/features/settings/settings.store";
+import { useToasts } from "../../../../src/features/toasts/toast.store";
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { beforeEach, describe, expect, test, vi } from "vitest";
+import * as engine from "../../../../src/shared/platform/engine";
 
 type Answer = Result<CompressedImage, FileReject>;
 
-vi.mock(import("../../src/data/api/engine"), async (importOriginal) => ({
+vi.mock(import("../../../../src/shared/platform/engine"), async (importOriginal) => ({
   ...(await importOriginal()),
   compressImage: vi.fn<typeof engine.compressImage>(),
   stopEngine: vi.fn<typeof engine.stopEngine>(),
@@ -48,9 +42,7 @@ const animatedGif = (name: string): File =>
   new File(
     [
       new Uint8Array(
-        readFileSync(
-          join(import.meta.dirname, "../../../../packages/core/test/fixtures/animated.gif"),
-        ),
+        readFileSync(join(import.meta.dirname, "../../../../../../test/corpus/files/animated.gif")),
       ),
     ],
     name,

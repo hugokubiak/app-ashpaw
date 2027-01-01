@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { START, clampSplit, moveBy, zoomTo } from "../src/utils/compare.utils";
+import { START, clampSplit, moveBy, zoomTo } from "../../../../src/features/compare/framing";
 
 test("le zoom reste entre 100 % et 400 %", () => {
   expect(zoomTo(START, 9).zoom).toBe(4);

@@ -16,17 +16,17 @@ import {
   useMode,
   useOutdatedCount,
   useQueueView,
-} from "../../data/service/queue.service";
+} from "../queue/queue.store";
 import { Button } from "../../shared/ui/button";
 import { fr } from "../../texts/fr";
 import { AnimationDialog } from "./animation-dialog";
-import styles from "./compress-page.module.css";
 import { DropZone } from "./drop-zone";
 import { FileList } from "./file-list";
 import { ModeSwitcher } from "./mode-switcher";
 import { OutdatedBanner } from "./outdated-banner";
 import { PrivacyPanel } from "./privacy-panel";
 import { TotalsPanel } from "./totals-panel";
+import styles from "./compress-page.module.css";
 
 // ─── 2. Composant ───
 export function CompressPage() {

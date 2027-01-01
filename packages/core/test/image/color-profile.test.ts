@@ -7,9 +7,9 @@ import {
   findIcc,
   parseColorProfile,
   type ColorProfile,
-  type ImageKind,
-} from "../../src/index";
-import { readFixture } from "../corpus";
+} from "../../src/image/color-profile";
+import type { ImageKind } from "../../src/media/media";
+import { readFixture } from "../../../../test/corpus/corpus";
 
 /** Profil d'une image JPEG ou WebP, où il n'est pas compressé. */
 function readProfile(bytes: Uint8Array<ArrayBuffer>, format: ImageKind): ColorProfile | null {

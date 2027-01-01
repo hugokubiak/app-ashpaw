@@ -5,17 +5,17 @@
 // ─── 1. Imports ───
 import type { ReactNode } from "react";
 import { useParams } from "react-router";
-import { resetAll, setDefaultMode } from "../../data/service/queue.service";
-import { setTheme, useTheme } from "../../data/service/preferences.service";
-import { changeSettings, useSettings } from "../../data/service/settings.service";
+import { resetAll, setDefaultMode } from "../queue/queue.store";
+import { setTheme, useTheme } from "./preferences.store";
+import { changeSettings, useSettings } from "./settings.store";
 import { MODES } from "@ashpaw/core";
-import { ANIMATION_CHOICES } from "../../data/entity/settings";
-import { THEMES } from "../../data/entity/preferences";
+import { ANIMATION_CHOICES } from "./settings";
+import { THEMES } from "./preferences";
 import { Button } from "../../shared/ui/button";
 import { Switcher } from "../../shared/ui/switcher";
 import { Toggle } from "../../shared/ui/toggle";
 import { fr } from "../../texts/fr";
-import { classNames } from "../../utils/class-names.utils";
+import { classNames } from "../../shared/lib/class-names";
 import { Setting } from "./setting";
 import { SettingsMenu, type SettingsSection } from "./settings-menu";
 import styles from "./settings-page.module.css";

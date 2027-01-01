@@ -3,11 +3,9 @@ import {
   buildComparisonView,
   buildFileView,
   buildQueueView,
-  type FileJob,
-  type FileReject,
-  type JobOutcome,
-  type JobStatus,
-} from "../../src/index";
+} from "../../../../src/features/queue/view";
+import type { FileJob, JobOutcome, JobStatus } from "../../../../src/features/queue/job";
+import type { FileReject } from "@ashpaw/core";
 
 const plain = (text: string | undefined): string | undefined =>
   text?.replaceAll(/[\u00a0\u202f]/g, " ");

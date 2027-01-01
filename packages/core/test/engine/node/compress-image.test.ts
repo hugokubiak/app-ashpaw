@@ -1,16 +1,12 @@
 import sharp, { type SharpOptions } from "sharp";
 import { describe, expect, test } from "vitest";
-import {
-  DEFAULT_MODE,
-  MAX_NODE_MEGAPIXELS,
-  NODE_IMAGE_KINDS,
-  err,
-  type CompressedImage,
-  type ImageOptions,
-  type Mode,
-} from "../../../src/index";
+import { DEFAULT_MODE, type Mode } from "../../../src/mode/mode";
+import { MAX_NODE_MEGAPIXELS } from "../../../src/image/limits";
+import { NODE_IMAGE_KINDS } from "../../../src/media/media";
+import { err } from "../../../src/result";
+import type { CompressedImage, ImageOptions } from "../../../src/image/image";
 import { compressImage } from "../../../src/node";
-import { FIXTURES, readFixture } from "../../corpus";
+import { FIXTURES, readFixture } from "../../../../../test/corpus/corpus";
 
 /** Compresse un fichier du corpus, et échoue s'il est refusé. */
 async function compress(

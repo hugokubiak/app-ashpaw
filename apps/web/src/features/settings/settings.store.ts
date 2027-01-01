@@ -4,9 +4,8 @@
 
 // ─── 1. Imports ───
 import { create } from "zustand";
-import { prepareSettings } from "../../utils/settings.utils";
-import { readStored, writeStored } from "../api/storage";
-import { DEFAULT_SETTINGS, type Settings } from "../entity/settings";
+import { prepareSettings, DEFAULT_SETTINGS, type Settings } from "./settings";
+import { readStored, writeStored } from "../../shared/platform/storage";
 
 // ─── 2. État privé ───
 const KEY = "settings";

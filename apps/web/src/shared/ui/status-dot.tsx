@@ -1,7 +1,8 @@
-import { classNames } from "../../utils/class-names.utils";
-import type { StatusTone } from "../../utils/status.utils";
+import { classNames } from "../lib/class-names";
 import { Icon } from "./icon";
 import styles from "./status-dot.module.css";
+
+export type StatusTone = "neutral" | "success" | "warning" | "danger";
 
 type StatusDotProps = {
   readonly tone: StatusTone;

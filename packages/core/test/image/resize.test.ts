@@ -1,6 +1,6 @@
 import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
-import { fitWithin } from "../../src/index";
+import { fitWithin } from "../../src/image/resize";
 
 describe("fitWithin", () => {
   test.each([

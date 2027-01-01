@@ -6,17 +6,17 @@
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import styles from "./app.module.css";
-import { rememberScreen, useLastScreen, useTheme } from "./data/service/preferences.service";
-import { dismissToast, useToasts } from "./data/service/toast.service";
-import { ComparePage } from "./feature/compare/compare-page";
-import { CompressPage } from "./feature/compress/compress-page";
-import { HOME, SCREENS } from "./data/entity/screens";
-import { Sidebar } from "./feature/navigation/sidebar";
-import { TabBar } from "./feature/navigation/tab-bar";
-import { PlaceholderPage } from "./feature/placeholder/placeholder-page";
-import { SettingsPage } from "./feature/settings/settings-page";
-import { ToastList } from "./feature/toasts/toast-list";
-import { fr } from "./texts/fr";
+import { rememberScreen, useLastScreen, useTheme } from "../features/settings/preferences.store";
+import { dismissToast, useToasts } from "../features/toasts/toast.store";
+import { ComparePage } from "../features/compare/compare-page";
+import { CompressPage } from "../features/compress/compress-page";
+import { HOME, SCREENS } from "../features/navigation/screens";
+import { Sidebar } from "../features/navigation/sidebar";
+import { TabBar } from "../features/navigation/tab-bar";
+import { PlaceholderPage } from "../features/placeholder/placeholder-page";
+import { SettingsPage } from "../features/settings/settings-page";
+import { ToastList } from "../features/toasts/toast-list";
+import { fr } from "../texts/fr";
 
 // ─── 2. Composant ───
 const BUILT = [HOME, "/reglages"];

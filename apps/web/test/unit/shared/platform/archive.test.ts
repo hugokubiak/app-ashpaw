@@ -1,6 +1,6 @@
 import { unzipSync } from "fflate";
 import { expect, test } from "vitest";
-import { buildArchive } from "../src/utils/archive.utils";
+import { buildArchive } from "../../../../src/shared/platform/archive";
 
 test("l'archive rend chaque fichier à l'identique", async () => {
   const contents = [new Uint8Array([1, 2, 3]), new Uint8Array(200_000).fill(7), new Uint8Array()];

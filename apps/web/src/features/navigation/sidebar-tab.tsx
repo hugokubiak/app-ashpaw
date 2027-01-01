@@ -1,6 +1,6 @@
 import { NavLink } from "react-router";
-import { classNames } from "../../utils/class-names.utils";
-import { Icon, type IconName } from "./icon";
+import { classNames } from "../../shared/lib/class-names";
+import { Icon, type IconName } from "../../shared/ui/icon";
 import styles from "./nav-tab.module.css";
 
 type SidebarTabProps = {

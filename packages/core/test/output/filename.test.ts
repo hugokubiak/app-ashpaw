@@ -1,6 +1,6 @@
 import * as fc from "fast-check";
 import { expect, test } from "vitest";
-import { archiveName, dedupeNames, outputName } from "../../src/index";
+import { dedupeNames, outputName } from "../../src/output/filename";
 
 test.each([
   ["IMG_2041.jpg", "webp", "IMG_2041.webp"],
@@ -11,10 +11,6 @@ test.each([
   ["clip-plage.mov", "mp4", "clip-plage.mp4"],
 ] as const)("%s en %s donne %s", (name, output, expected) => {
   expect(outputName(name, output)).toBe(expected);
-});
-
-test("l'archive porte la date du jour", () => {
-  expect(archiveName(new Date(2027, 0, 5, 23, 59))).toBe("ashpaw-2027-01-05.zip");
 });
 
 test("les doublons reçoivent un suffixe, dans l'ordre", () => {

@@ -78,9 +78,9 @@ Icon sidebar on desktop, scrollable tab bar at the bottom on phones. Tools on to
 
 npm workspaces monorepo, TypeScript everywhere:
 
-- `packages/core`: the engine. Pure decisions in `entity/` and `utils/` (presets, plans, file names, display views), no I/O. Execution in `engine/browser` (WebAssembly libwebp for images, Mediabunny and WebCodecs for videos) and `engine/node` (sharp, images only).
+- `packages/core`: the engine. Pure decisions, one folder per subject: `media/`, `mode/`, `image/`, `output/` (formats, presets, plans, file names, number formatting), no I/O. Execution in `engine/browser` (WebAssembly libwebp for images, Mediabunny and WebCodecs for videos) and `engine/node` (sharp, images only).
 - `packages/input`, `packages/vite-plugin`, `packages/cli`: thin layers that plug the engine into a form, a build or a terminal.
-- `apps/web`: the React website. Displays what the engine computed, sends user actions back, nothing more.
+- `apps/web`: the React website. One folder per feature in `features/`, generic parts in `shared/`. The engine makes every compression decision.
 - `apps/extension`: the browser extension (Manifest V3, one codebase for Chrome, Edge and Firefox). Collects what the page loaded and runs downloads; every decision (classifying, grouping, protected media, excluded sites) lives in the engine.
 
 ## Development

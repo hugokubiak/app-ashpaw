@@ -3,8 +3,8 @@
 // Sections : 1. Imports · 2. Dto · 3. Types sûrs
 
 // ─── 1. Imports ───
-import type { ImageOutput } from "./media.js";
-import type { ImageOverrides } from "./presets.js";
+import type { ImageOutput } from "../media/media.js";
+import type { ImageOverrides } from "../mode/presets.js";
 
 // ─── 2. Dto ───
 export type ImageFactsDto = {
@@ -14,6 +14,8 @@ export type ImageFactsDto = {
 };
 
 // ─── 3. Types sûrs ───
+export type Dimensions = { readonly width: number; readonly height: number };
+
 /** Ce qu'on sait d'une image, une fois l'orientation EXIF appliquée. */
 export type ImageFacts = {
   readonly width: number;

@@ -7,17 +7,17 @@
 // Sections : 1. Imports · 2. Fonction exportée · 3. Fonctions privées
 
 // ─── 1. Imports ───
-import type { ImageFacts } from "../../entity/image.js";
-import { MAX_BROWSER_MEGAPIXELS } from "../../entity/limits.js";
-import { BROWSER_IMAGE_KINDS, type ImageKind } from "../../entity/media.js";
-import type { FileReject } from "../../entity/reject.js";
-import { convertToSrgb, findIcc, parseColorProfile } from "../../utils/color-profile.js";
-import { countFrames } from "../../utils/detect.js";
-import { readOrientation } from "../../utils/exif.js";
-import { prepareImageFacts } from "../../utils/image-facts.js";
-import { isTruncated, readDeclaredSize } from "../../utils/image-header.js";
-import { applyOrientation, type Pixels } from "../../utils/orientation.js";
-import { err, ok, type Result } from "../../utils/result.js";
+import type { ImageFacts } from "../../image/image.js";
+import { MAX_BROWSER_MEGAPIXELS } from "../../image/limits.js";
+import { BROWSER_IMAGE_KINDS, type ImageKind } from "../../media/media.js";
+import type { FileReject } from "../../media/reject.js";
+import { convertToSrgb, findIcc, parseColorProfile } from "../../image/color-profile.js";
+import { countFrames } from "../../media/detect.js";
+import { readOrientation } from "../../image/exif.js";
+import { prepareImageFacts } from "../../image/image-facts.js";
+import { isTruncated, readDeclaredSize } from "../../image/image-header.js";
+import { applyOrientation, type Pixels } from "../../image/orientation.js";
+import { err, ok, type Result } from "../../result.js";
 import { decodeWithWasm } from "./decode-wasm.js";
 import { inflate } from "./inflate.js";
 

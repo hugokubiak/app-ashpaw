@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { codeToMessage } from "../src/texts/fr";
+import { codeToMessage } from "../../../src/texts/fr";
 
 test.each([
   [

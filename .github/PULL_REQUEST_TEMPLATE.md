@@ -7,7 +7,7 @@
 
 ## Packages and files
 
-<!-- packages/core (entity/, utils/, engine/), packages/input, vite-plugin, cli, apps/web (data/, feature/, shared/), apps/extension (background/, offscreen/, content/, popup/): files added, changed or removed -->
+<!-- packages/core (media/, mode/, image/, output/, engine/), packages/input, vite-plugin, cli, apps/web (app/, features/, shared/, texts/), apps/extension (background/, offscreen/, content/, popup/): files added, changed or removed -->
 
 ## Engine
 

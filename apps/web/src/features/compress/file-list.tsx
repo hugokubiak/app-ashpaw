@@ -1,4 +1,4 @@
-import type { QueueView } from "@ashpaw/core";
+import type { QueueView } from "../queue/view";
 import { Card } from "../../shared/ui/card";
 import { fr } from "../../texts/fr";
 import { FileRow } from "./file-row";

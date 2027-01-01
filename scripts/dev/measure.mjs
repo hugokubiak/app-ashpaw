@@ -4,13 +4,14 @@
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { MODES, NODE_IMAGE_KINDS, resample } from "../packages/core/dist/index.js";
-import { compressImage } from "../packages/core/dist/node.js";
+import { resample } from "../../packages/core/dist/image/resample.js";
+import { MODES, NODE_IMAGE_KINDS } from "../../packages/core/dist/index.js";
+import { compressImage } from "../../packages/core/dist/node.js";
 
-const sharp = createRequire(new URL("../packages/core/package.json", import.meta.url))("sharp");
+const sharp = createRequire(new URL("../../packages/core/package.json", import.meta.url))("sharp");
 
-const CORPUS = new URL("../packages/core/test/fixtures/", import.meta.url);
-const OUTPUT = new URL("../calibration/", import.meta.url);
+const CORPUS = new URL("../../test/corpus/files/", import.meta.url);
+const OUTPUT = new URL("../../calibration/", import.meta.url);
 const BLOCK = 8;
 
 /** RGBA pixels, upright and in sRGB. */

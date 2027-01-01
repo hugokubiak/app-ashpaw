@@ -1,8 +1,9 @@
 import { describe, expect, test } from "vitest";
-import { DEFAULT_PREFERENCES } from "../src/data/entity/preferences";
-import { DEFAULT_SETTINGS } from "../src/data/entity/settings";
-import { preparePreferences } from "../src/utils/preferences.utils";
-import { prepareSettings } from "../src/utils/settings.utils";
+import {
+  DEFAULT_PREFERENCES,
+  preparePreferences,
+} from "../../../../src/features/settings/preferences";
+import { DEFAULT_SETTINGS, prepareSettings } from "../../../../src/features/settings/settings";
 
 const BROKEN = [null, undefined, 42, "texte", [], {}, { mode: 3, theme: "rose", animations: null }];
 

@@ -1,12 +1,8 @@
 // Page de test : envoie un fichier du corpus au moteur, dans un vrai Worker.
-import type {
-  CompressedImage,
-  EngineRequest,
-  EngineResponse,
-  FileReject,
-  ImageOptions,
-  Mode,
-} from "../../../../src/index";
+import type { CompressedImage, ImageOptions } from "../../../../src/image/image";
+import type { EngineRequest, EngineResponse } from "../../../../src/engine/messages";
+import type { FileReject } from "../../../../src/media/reject";
+import type { Mode } from "../../../../src/mode/mode";
 
 export type Report =
   | { ok: true; image: Omit<CompressedImage, "bytes">; base64: string; milliseconds: number }
@@ -45,7 +41,7 @@ const toBase64 = (bytes: Uint8Array<ArrayBuffer>): Promise<string> =>
   });
 
 globalThis.compress = async (file, mode, options = {}) => {
-  const bytes = new Uint8Array(await (await fetch(`/test/fixtures/${file}`)).arrayBuffer());
+  const bytes = new Uint8Array(await (await fetch(`/test/corpus/files/${file}`)).arrayBuffer());
   lastId += 1;
   const start = performance.now();
   const response = await send({ id: lastId, bytes, mode, options });

@@ -4,9 +4,9 @@
 // · 5. Fonctions privées
 
 // ─── 1. Imports ───
-import type { ImageKind, MediaKind } from "../entity/media.js";
-import type { FileReject } from "../entity/reject.js";
-import { err, ok, type Result } from "./result.js";
+import type { ImageKind, MediaKind } from "./media.js";
+import type { FileReject } from "./reject.js";
+import { err, ok, type Result } from "../result.js";
 
 // ─── 2. Constantes locales ───
 /** Octets à lire au début d'un fichier pour reconnaître son type. */

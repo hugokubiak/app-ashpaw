@@ -4,7 +4,6 @@
 
 // ─── 1. Imports ───
 import type { ImageKind, ImageOutput, RefusedKind, VideoKind, VideoOutput } from "./media.js";
-import type { ImagePreset, VideoPreset } from "./presets.js";
 
 // ─── 2. Types sûrs ───
 /** Le fichier ne peut pas être traité. */
@@ -22,11 +21,3 @@ export type FileReject =
   /** Le moteur s'est arrêté pendant ce fichier, souvent par manque de mémoire. */
   | { readonly kind: "crashed" }
   | { readonly kind: "too-large"; readonly megapixels: number; readonly max: number };
-
-/** Une surcharge de preset a une valeur impossible. */
-export type OverrideReject = {
-  readonly kind: "invalid-override";
-  readonly field: keyof ImagePreset | keyof VideoPreset;
-};
-
-export type Reject = FileReject | OverrideReject;

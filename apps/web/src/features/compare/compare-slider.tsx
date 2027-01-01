@@ -17,15 +17,8 @@ import {
 } from "react";
 import { Switcher } from "../../shared/ui/switcher";
 import { fr } from "../../texts/fr";
-import { classNames } from "../../utils/class-names.utils";
-import {
-  START,
-  clampSplit,
-  moveBy,
-  zoomTo,
-  type Framing,
-  type Point,
-} from "../../utils/compare.utils";
+import { classNames } from "../../shared/lib/class-names";
+import { START, clampSplit, moveBy, zoomTo, type Framing, type Point } from "./framing";
 import styles from "./compare-slider.module.css";
 
 // ─── 2. Props ───

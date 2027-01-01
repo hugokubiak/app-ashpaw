@@ -3,11 +3,11 @@
 // Sections : 1. Imports · 2. Props · 3. Composant
 
 // ─── 1. Imports ───
-import { MAX_FILES } from "@ashpaw/core";
-import { useEffect, useEffectEvent, useState, type ChangeEvent } from "react";
+import { MAX_FILES } from "../queue/limits";
 import { Icon } from "../../shared/ui/icon";
 import { fr } from "../../texts/fr";
-import { classNames } from "../../utils/class-names.utils";
+import { classNames } from "../../shared/lib/class-names";
+import { useEffect, useEffectEvent, useState, type ChangeEvent } from "react";
 import styles from "./drop-zone.module.css";
 
 // ─── 2. Props ───

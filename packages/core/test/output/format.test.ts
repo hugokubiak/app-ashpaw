@@ -1,5 +1,10 @@
 import { expect, test } from "vitest";
-import { formatBytes, formatDimensions, formatGain, formatMegapixels } from "../../src/index";
+import {
+  formatBytes,
+  formatDimensions,
+  formatGain,
+  formatMegapixels,
+} from "../../src/output/format";
 
 /** Les espaces insécables se lisent mal dans un test. */
 const plain = (text: string): string => text.replaceAll(/[\u00a0\u202f]/g, " ");

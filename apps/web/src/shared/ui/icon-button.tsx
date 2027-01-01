@@ -1,4 +1,4 @@
-import { classNames } from "../../utils/class-names.utils";
+import { classNames } from "../lib/class-names";
 import { Icon, type IconName } from "./icon";
 import styles from "./icon-button.module.css";
 

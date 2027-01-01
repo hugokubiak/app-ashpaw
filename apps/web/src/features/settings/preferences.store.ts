@@ -4,11 +4,15 @@
 
 // ─── 1. Imports ───
 import type { Mode } from "@ashpaw/core";
+import { SCREENS } from "../navigation/screens";
+import {
+  preparePreferences,
+  DEFAULT_PREFERENCES,
+  type Preferences,
+  type Theme,
+} from "./preferences";
+import { readStored, writeStored } from "../../shared/platform/storage";
 import { create } from "zustand";
-import { SCREENS } from "../entity/screens";
-import { preparePreferences } from "../../utils/preferences.utils";
-import { readStored, writeStored } from "../api/storage";
-import { DEFAULT_PREFERENCES, type Preferences, type Theme } from "../entity/preferences";
 
 // ─── 2. État privé ───
 const KEY = "preferences";

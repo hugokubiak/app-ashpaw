@@ -1,8 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
-import type { FileReject, ImageOptions, Mode } from "../../../src/index";
+import type { FileReject } from "../../../src/media/reject";
+import type { ImageOptions } from "../../../src/image/image";
+import type { Mode } from "../../../src/mode/mode";
 import { compressImage as compressInNode } from "../../../src/node";
-import { readFixture } from "../../corpus";
+import { readFixture } from "../../../../../test/corpus/corpus";
 import type { Report } from "./harness/main";
 
 test.use({ baseURL: "http://localhost:5310" });
@@ -27,7 +29,7 @@ const noNativeDecoder = (): boolean =>
   test.info().project.name === "webkit" && process.platform === "win32";
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/test/engine/browser/harness/index.html");
+  await page.goto("/packages/core/test/engine/browser/harness/index.html");
   await page.waitForFunction(() => typeof globalThis.compress === "function");
 });
 

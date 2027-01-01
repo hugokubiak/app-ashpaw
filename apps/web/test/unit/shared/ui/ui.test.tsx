@@ -1,16 +1,16 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
-import { Badge } from "../../src/shared/ui/badge";
-import { Button } from "../../src/shared/ui/button";
-import { Card } from "../../src/shared/ui/card";
-import { Field } from "../../src/shared/ui/field";
-import { Gauge } from "../../src/shared/ui/gauge";
-import { IconButton } from "../../src/shared/ui/icon-button";
-import { Logo } from "../../src/shared/ui/logo";
-import { StatusDot } from "../../src/shared/ui/status-dot";
-import { Switcher } from "../../src/shared/ui/switcher";
-import { Toggle } from "../../src/shared/ui/toggle";
-import { WeightBar } from "../../src/shared/ui/weight-bar";
+import { Badge } from "../../../../src/shared/ui/badge";
+import { Button } from "../../../../src/shared/ui/button";
+import { Card } from "../../../../src/shared/ui/card";
+import { Field } from "../../../../src/shared/ui/field";
+import { Gauge } from "../../../../src/shared/ui/gauge";
+import { IconButton } from "../../../../src/shared/ui/icon-button";
+import { Logo } from "../../../../src/shared/ui/logo";
+import { StatusDot } from "../../../../src/shared/ui/status-dot";
+import { Switcher } from "../../../../src/shared/ui/switcher";
+import { Toggle } from "../../../../src/shared/ui/toggle";
+import { WeightBar } from "../../../../src/shared/ui/weight-bar";
 
 test("Logo est lu par son nom, pas par ses symboles", () => {
   render(<Logo />);

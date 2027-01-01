@@ -3,40 +3,39 @@
 // Sections : 1. Imports · 2. État privé · 3. Hooks de lecture · 4. Actions · 5. Fonctions privées
 
 // ─── 1. Imports ───
+import { MAX_FILES } from "./limits";
 import {
-  MAX_FILES,
   MODES,
   SNIFF_LENGTH,
-  applyTrial,
-  archiveName,
-  buildComparisonView,
-  buildQueueView,
-  changeMode,
   countFrames,
-  createJob,
   err,
+  sniffKind,
+  type CompressedImage,
+  type FileReject,
+  type MediaKind,
+  type Mode,
+  type Result,
+} from "@ashpaw/core";
+import {
+  applyTrial,
+  changeMode,
+  createJob,
   finishJob,
   isOutdated,
   restartJob,
-  sniffKind,
-  type ComparisonView,
-  type CompressedImage,
   type FileJob,
-  type FileReject,
   type JobOutcome,
-  type MediaKind,
-  type Mode,
-  type QueueView,
-  type Result,
   type Trials,
-} from "@ashpaw/core";
-import { create } from "zustand";
+} from "./job";
+import { archiveName } from "./archive-name";
+import { buildComparisonView, buildQueueView, type ComparisonView, type QueueView } from "./view";
 import { LOCALE, fr } from "../../texts/fr";
-import { buildArchive } from "../../utils/archive.utils";
-import { EngineStoppedError, compressImage, stopEngine } from "../api/engine";
-import { readPreferences, rememberMode, resetPreferences } from "./preferences.service";
-import { changeSettings, readSettings, resetSettings } from "./settings.service";
-import { showToast } from "./toast.service";
+import { buildArchive } from "../../shared/platform/archive";
+import { EngineStoppedError, compressImage, stopEngine } from "../../shared/platform/engine";
+import { readPreferences, rememberMode, resetPreferences } from "../settings/preferences.store";
+import { changeSettings, readSettings, resetSettings } from "../settings/settings.store";
+import { showToast } from "../toasts/toast.store";
+import { create } from "zustand";
 
 // ─── 2. État privé ───
 type QueueState = {

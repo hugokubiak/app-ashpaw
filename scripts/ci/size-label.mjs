@@ -1,14 +1,14 @@
 // Sets exactly one "size: …" label on a pull request, from the lines changed.
 // Test fixtures, lockfiles and binary files are not counted.
 // Usage (CI): GH_TOKEN, PR_NUMBER and REPO set; uses the gh CLI.
-// Usage (test): node scripts/size-label.mjs --dry-run < files.json
+// Usage (test): node scripts/ci/size-label.mjs --dry-run < files.json
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const IGNORED = [
   /(^|\/)package-lock\.json$/,
-  /(^|\/)test\/fixtures\//,
+  /^test\/corpus\/files\//,
   /(^|\/)fixtures\//,
   /\.(png|jpe?g|webp|gif|avif|heic|mp4|mov|webm|wasm)$/,
 ];

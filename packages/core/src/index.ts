@@ -1,26 +1,22 @@
-// Entrée pure du moteur : entity/ et utils/, sans entrée-sortie.
-export * from "./entity/engine.js";
-export * from "./entity/image.js";
-export * from "./entity/job.js";
-export * from "./entity/limits.js";
-export * from "./entity/media.js";
-export * from "./entity/mode.js";
-export * from "./entity/presets.js";
-export * from "./entity/reject.js";
-export * from "./entity/view.js";
-export * from "./utils/color-profile.js";
-export * from "./utils/detect.js";
-export * from "./utils/exif.js";
-export * from "./utils/filename.js";
-export * from "./utils/format.js";
-export * from "./utils/image-facts.js";
-export * from "./utils/image-header.js";
-export * from "./utils/job.js";
-export * from "./utils/orientation.js";
-export * from "./utils/plan.js";
-export * from "./utils/presets.js";
-export * from "./utils/resample.js";
-export * from "./utils/resize.js";
-export * from "./utils/result.js";
-export * from "./utils/strip-metadata.js";
-export * from "./utils/view.js";
+// Entrée pure du moteur, sans entrée-sortie. N'exporte que ce qui sert hors du core.
+export type { EngineRequest, EngineResponse } from "./engine/messages.js";
+
+export type { CompressedImage, Dimensions, ImageOptions, MetadataKind } from "./image/image.js";
+export { planRoute } from "./image/plan.js";
+
+export { SNIFF_LENGTH, countFrames, sniffKind } from "./media/detect.js";
+export {
+  DEFAULT_VIDEO_OUTPUT,
+  NODE_IMAGE_KINDS,
+  type ImageOutput,
+  type MediaKind,
+  type VideoOutput,
+} from "./media/media.js";
+export type { FileReject } from "./media/reject.js";
+
+export { DEFAULT_MODE, MODES, type Mode } from "./mode/mode.js";
+
+export { dedupeNames, outputName } from "./output/filename.js";
+export { formatBytes, formatDimensions, formatGain, formatMegapixels } from "./output/format.js";
+
+export { err, ok, type Result } from "./result.js";

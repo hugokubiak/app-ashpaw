@@ -3,11 +3,10 @@
 // Sections : 1. Imports · 2. Constantes · 4. Fonctions de lecture dérivée
 
 // ─── 1. Imports ───
-import type { ViewStatus } from "@ashpaw/core";
+import type { StatusTone } from "../../shared/ui/status-dot";
+import type { ViewStatus } from "../queue/view";
 
 // ─── 2. Constantes ───
-export type StatusTone = "neutral" | "success" | "warning" | "danger";
-
 const TONES: Readonly<Record<ViewStatus, StatusTone>> = {
   waiting: "neutral",
   running: "neutral",

@@ -1,6 +1,6 @@
 // Fails when the release tag (vX.Y.Z) does not match the version of the root package.json
 // and of every workspace package.json (one version for the whole monorepo).
-// Usage: node scripts/check-version.mjs v1.2.3
+// Usage: node scripts/ci/check-version.mjs v1.2.3
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 

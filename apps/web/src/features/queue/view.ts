@@ -1,27 +1,105 @@
-// Vues prêtes à afficher, calculées à partir des faits.
+// Vues prêtes à afficher, calculées à partir des faits d'un fichier.
 //
-// Sections : 1. Imports · 2. Constantes locales · 3. Préparation (aucune ici)
-// · 4. Fonctions exportées · 5. Fonctions privées
+// Sections : 1. Imports · 2. Types sûrs · 3. Constantes · 4. Fonctions exportées
+// · 5. Fonctions privées
 
 // ─── 1. Imports ───
-import type { FileJob, JobOutcome, JobStatus, Trials } from "../entity/job.js";
-import type { MediaKind } from "../entity/media.js";
-import { MODES, type Mode } from "../entity/mode.js";
-import type { FileReject } from "../entity/reject.js";
-import type {
-  ComparisonView,
-  FileResultView,
-  FileView,
-  ModeChoiceView,
-  QueueView,
-  TowerView,
-  ViewStatus,
-  WeightView,
-} from "../entity/view.js";
-import { dedupeNames, outputName } from "./filename.js";
-import { formatBytes, formatDimensions, formatGain } from "./format.js";
+import {
+  MODES,
+  dedupeNames,
+  formatBytes,
+  formatDimensions,
+  formatGain,
+  outputName,
+  type FileReject,
+  type MediaKind,
+  type MetadataKind,
+  type Mode,
+} from "@ashpaw/core";
+import type { FileJob, JobOutcome, JobStatus, Trials } from "./job";
 
-// ─── 2. Constantes locales ───
+// ─── 2. Types sûrs ───
+export type ViewStatus =
+  "waiting" | "running" | "done" | "kept-original" | "failed" | "unsupported";
+
+/** Poids avant et après, et leur rapport. */
+export type WeightView = {
+  /** « 10,7 Mo » */
+  readonly before: string;
+  /** « 1,3 Mo » */
+  readonly after: string;
+  /** « −88 % » */
+  readonly gain: string;
+  /** Partie pleine de la barre de poids, de 0 à 1. */
+  readonly ratio: number;
+};
+
+export type FileView = {
+  readonly id: string;
+  readonly name: string;
+  readonly mode: Mode;
+  readonly status: ViewStatus;
+  /** « PNG → WEBP », ou le format seul quand le fichier ne change pas. */
+  readonly conversion: string;
+  /** « 10,7 Mo → 1,3 Mo », ou le poids seul tant que le résultat n'existe pas. */
+  readonly weight: string;
+  /** `null` tant que le résultat n'existe pas. */
+  readonly result: FileResultView | null;
+  readonly progress: number | null;
+  /** À traduire en texte par l'écran. */
+  readonly error: FileReject | null;
+};
+
+export type FileResultView = {
+  /** Nom du fichier à télécharger, unique dans la file. */
+  readonly name: string;
+  readonly weight: WeightView;
+  /** « 4032 × 3024 » */
+  readonly dimensionsBefore: string;
+  readonly dimensionsAfter: string;
+  readonly removedMetadata: readonly MetadataKind[];
+};
+
+/** Une tour du panneau de gain : hauteurs de 0 à 1, rapportées au fichier le plus lourd. */
+export type TowerView = {
+  readonly id: string;
+  readonly name: string;
+  readonly before: number;
+  /** `null` tant que le résultat n'existe pas. */
+  readonly after: number | null;
+};
+
+export type QueueView = {
+  readonly files: readonly FileView[];
+  readonly doneCount: number;
+  readonly totalCount: number;
+  /** Total des fichiers qui ont un résultat, `null` s'il n'y en a aucun. */
+  readonly total: (WeightView & { readonly saved: string }) | null;
+  /** Les fichiers les plus lourds, dans l'ordre de la file. */
+  readonly towers: readonly TowerView[];
+};
+
+/** Un des trois modes, pour une seule image. */
+export type ModeChoiceView = {
+  readonly mode: Mode;
+  readonly status: "current" | "ready" | "pending" | "failed";
+  /** `null` tant que le poids n'est pas connu. */
+  readonly weight: string | null;
+  readonly gain: string | null;
+};
+
+export type ComparisonView = {
+  readonly file: FileView;
+  readonly result: FileResultView;
+  readonly choices: readonly ModeChoiceView[];
+  /** Place parmi les fichiers comparables, à partir de 1. */
+  readonly position: number;
+  readonly count: number;
+  readonly previousId: string | null;
+  readonly nextId: string | null;
+};
+
+// ─── 3. Constantes ───
 const ARROW = " → ";
 const MAX_TOWERS = 5;
 /** Un fichier minuscule reste visible à côté d'un énorme. */

@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { resample, resizeTo, type Size } from "../../src/index";
+import { resample, resizeTo } from "../../src/image/resample";
+import type { Size } from "../../src/image/resize";
 
 const fill = ({ width, height }: Size, color: (x: number, y: number) => number[]) =>
   Uint8ClampedArray.from({ length: width * height * 4 }, (_, index) => {

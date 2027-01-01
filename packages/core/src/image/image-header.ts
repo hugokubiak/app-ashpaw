@@ -5,7 +5,7 @@
 // illisible rend null) · 4. Fonctions exportées · 5. Fonctions privées
 
 // ─── 1. Imports ───
-import type { ImageKind } from "../entity/media.js";
+import type { ImageKind } from "../media/media.js";
 import type { Size } from "./resize.js";
 
 // ─── 2. Constantes locales ───

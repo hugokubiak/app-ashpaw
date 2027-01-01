@@ -9,8 +9,8 @@ import {
   type MediaKind,
   type MetadataKind,
   type Mode,
-  type ViewStatus,
 } from "@ashpaw/core";
+import type { ViewStatus } from "../features/queue/view";
 
 export const LOCALE = "fr";
 
