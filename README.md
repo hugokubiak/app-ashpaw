@@ -15,7 +15,7 @@
 
 🗜️ Lighter images and videos, everywhere you need them. A website where you drop files and get them back small • a library that compresses images in the browser before a form sends them • a Vite plugin and a CLI that compress a project's images before it ships • and a browser extension that spots the videos on a page and saves them, lighter if you want. One engine, three modes: quality, balanced, performance. Your files never leave your device.
 
-⚙️ Status: design done, development starting. A working prototype of the engine exists. Roadmap below.
+⚙️ Status: images work, the rest is coming. The engine compresses them in the browser and in Node, and the website runs locally with Compress, Compare and settings. Not built yet: videos, developer tools, browser extension. Nothing is online or on npm. Roadmap below.
 
 🐾 The name is a nod to Crimson Desert, where you can adopt an Ashen Cat: an ash-white paw that keeps things light. The mascot is a white cat.
 
@@ -37,13 +37,17 @@ Rules that hold everywhere: never heavier than the original (the original is kep
 
 ### Compress
 
-Drop, pick or paste up to 50 files. Each one shows its conversion, its weight before and after, and a weight bar. Images are compressed in the browser, in a Web Worker, one at a time. Videos are compressed in the browser too, with its own encoder, on desktop only. If it can't encode a format, the page says so before starting. Download one by one or all in a `.zip`.
+Drop, pick or paste up to 50 files. Each one shows its conversion, its weight before and after, and a weight bar. Images are compressed in the browser, in a Web Worker, one at a time. Download one by one or all in a `.zip`.
+
+Planned: videos, compressed in the browser too, with its own encoder, on desktop only. If it can't encode a format, the page says so before starting.
 
 ### Compare
 
 Original and result side by side, split by a slider, with synchronized zoom up to 400 %. The panel lists what changed, which metadata was removed, and what the other two modes would give for this one image.
 
 ### Save, the browser extension
+
+Planned, not built yet.
 
 Open the extension on a tab and it lists the videos and sounds the page has loaded: plain files and HLS or DASH streams, one entry per media with its qualities. Save the video with sound, the sound only, or the video without sound, straight to your downloads. Or save it lighter: the engine compresses it locally first. Chrome, Edge and Firefox, on desktop.
 
@@ -56,11 +60,15 @@ The Save tab of the website introduces the extension and links to your browser's
 
 ### For developers
 
+Planned, not built yet.
+
 - **`@ashpaw/input`**: `compressFile(file)`, `attach(input)` or `<compressed-input>`. Images are compressed in the user's browser before upload. The encoder loads on the first file only.
 - **`@ashpaw/vite-plugin`**: imported images become WebP at build time, references rewritten, unchanged files cached.
 - **`@ashpaw/cli`**: `ashpaw ./images --mode performance --out ./dist/images`. Never overwrites an original without `--in-place`.
 
 ### Updates, about, support
+
+Planned, not built yet.
 
 Each release gets its own article: version badge, date, title, banner, sections, and arrows to the previous and next release. About is split into sub-pages (what it is • privacy • terms and ethics • legal notice • thanks and licenses), every heading with a copyable link. If donations are the chosen model, a Support page offers one-time or monthly donations with concrete amounts and a QR code to share the site. Payment happens on the donation platform, never on the site, and the site never asks for money anywhere else.
 
@@ -78,10 +86,11 @@ Icon sidebar on desktop, scrollable tab bar at the bottom on phones. Tools on to
 
 npm workspaces monorepo, TypeScript everywhere:
 
-- `packages/core`: the engine. Pure decisions, one folder per subject: `media/`, `mode/`, `image/`, `output/` (formats, presets, plans, file names, number formatting), no I/O. Execution in `engine/browser` (WebAssembly libwebp for images, Mediabunny and WebCodecs for videos) and `engine/node` (sharp, images only).
-- `packages/input`, `packages/vite-plugin`, `packages/cli`: thin layers that plug the engine into a form, a build or a terminal.
+- `packages/core`: the engine. Pure decisions, one folder per subject: `media/`, `mode/`, `image/`, `output/` (formats, presets, plans, file names, number formatting), no I/O. Execution in `engine/browser` (WebAssembly libwebp for images, later Mediabunny and WebCodecs for videos) and `engine/node` (sharp, images only).
+- `packages/input`, `packages/vite-plugin`, `packages/cli`: thin layers that plug the engine into a form, a build or a terminal. Empty for now.
 - `apps/web`: the React website. One folder per feature in `features/`, generic parts in `shared/`. The engine makes every compression decision.
-- `apps/extension`: the browser extension (Manifest V3, one codebase for Chrome, Edge and Firefox). Collects what the page loaded and runs downloads; every decision (classifying, grouping, protected media, excluded sites) lives in the engine.
+- `apps/extension`: the browser extension, empty for now. Manifest V3, one codebase for Chrome, Edge and Firefox. It will collect what the page loaded and run downloads. Every decision (classifying, grouping, protected media, excluded sites) will live in the engine.
+- `test/corpus`: the images and videos every test runs on.
 
 ## Development
 
@@ -90,16 +99,15 @@ Prerequisites: Node.js LTS (pinned in `.nvmrc`).
 ```
 npm install
 npm run dev -w apps/web     # the website with hot reload
-npm run dev -w apps/extension  # the extension, loaded unpacked in Chrome or Firefox
 npm run verify              # everything CI checks: style, format, typecheck, lint, tests
 npm run test:browser        # engine and website in Chromium, Firefox and WebKit
 ```
 
 ## Roadmap
 
-- [ ] Foundations: monorepo, lints, CI/CD, test corpus, final name, labels and tags
-- [ ] Engine: presets, detection, Node and browser images, views, calibration, videos in the browser
-- [ ] Website: theme and navigation, Compress, zip, Compare, settings, updates, about, support, audit, deployment
+- [ ] Foundations. Done: monorepo, lints, CI/CD, test corpus, labels and tags. Left: reserving the name
+- [ ] Engine. Done: presets, detection, images in Node and in the browser, calibration, metadata removal. Left: videos in the browser, BMP and HEIC in Node
+- [ ] Website. Done: theme and navigation, Compress, zip, Compare, settings. Left: updates, about, support, audit, deployment, videos
 - [ ] Developer tools: CLI, input library, web component, Vite plugin, npm release
 - [ ] Browser extension: legal review, technical study, scaffold, detection, permissions, download, download and compress, excluded sites, popup, Save page, store release
 - [ ] v1.0.0: monitoring, release
@@ -107,17 +115,17 @@ npm run test:browser        # engine and website in Chromium, Firefox and WebKit
 
 ## Limits
 
-- Animated GIFs lose their animation in the browser (the user is asked first). The CLI keeps it.
-- HEIC photos are compressed in the browser only when the browser can decode them (Safari). Elsewhere they need the CLI.
+- Animated GIFs lose their animation in the browser (the user is asked first). The CLI will keep it.
+- HEIC photos are compressed in the browser only when the browser can decode them (Safari). Nothing else reads them yet.
 - Images above 50 megapixels are refused in the browser to protect phone memory.
-- Videos are for desktop. No size limit, but your browser must be able to read and encode the format.
+- Videos are not supported yet. They will be for desktop, with no size limit, but your browser must be able to read and encode the format.
 - The extension only sees what a page loads: start playback if nothing shows up. DRM-protected media can't be saved.
 - On a phone, the website compresses images only. The extension is for desktop, and not for Safari.
 - The extension's legal footing depends on the country. It is reviewed by a lawyer before any store release.
 
 ## Workflow
 
-`main` stays releasable. Everything else happens on `feat/*` / `fix/*` / `chore/*` / `docs/*` branches, merged via PR once CI is green. Pull requests get their type, scope and size labels automatically, and their title is checked against Conventional Commits. Releases get built by CI from a `v*` tag on `main`, with release notes grouped by label. No pressure to knock out the whole roadmap in one sitting.
+`main` stays releasable. Everything else happens on `feat/*` / `fix/*` / `refactor/*` / `chore/*` / `docs/*` branches, merged via PR once CI is green. Pull requests get their type, scope and size labels automatically, and their title is checked against Conventional Commits. Releases get built by CI from a `v*` tag on `main`, with release notes grouped by label. No pressure to knock out the whole roadmap in one sitting.
 
 ## License
 
